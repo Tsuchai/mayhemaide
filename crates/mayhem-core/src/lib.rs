@@ -1,0 +1,38 @@
+#![deny(clippy::all)]
+
+pub mod engine;
+pub mod models;
+
+use models::{AugmentRecommendation, AugmentTier, LiveMatchSnapshot};
+use napi::bindgen_prelude::*;
+use napi_derive::napi;
+
+/// Health-check function to confirm the Rust napi-rs addon loaded in Electron.
+#[napi]
+pub fn core_version() -> String {
+    env!("CARGO_PKG_VERSION").to_string()
+}
+
+/// Score and filter ARAM: Mayhem augments for the active champion.
+#[napi]
+pub fn recommend_augments(
+    champion_name: String,
+    search_query: Option<String>,
+    tier_filter: Option<AugmentTier>,
+    already_picked_tags: Option<Vec<String>>,
+) -> Vec<AugmentRecommendation> {
+    let tags = already_picked_tags.unwrap_or_default();
+    engine::score_augments_for_champion(
+        &champion_name,
+        search_query.as_deref(),
+        tier_filter,
+        &tags,
+    )
+}
+
+/// Parse raw JSON from Riot's local Live Client Data endpoint (`127.0.0.1:2999`).
+#[napi]
+pub fn parse_live_client_snapshot(raw_json: String) -> Result<LiveMatchSnapshot> {
+    engine::parse_live_client_data(&raw_json)
+        .map_err(|err| Error::new(Status::InvalidArg, err))
+}

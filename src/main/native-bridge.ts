@@ -1,0 +1,68 @@
+import path from 'node:path';
+import type { AugmentRecommendation, LiveMatchSnapshot, RecommendRequest } from '../shared/types';
+
+interface MayhemCoreModule {
+  coreVersion: () => string;
+  recommendAugments: (
+    championName: string,
+    searchQuery?: string | null,
+    tierFilter?: string | null,
+    alreadyPickedTags?: string[] | null
+  ) => AugmentRecommendation[];
+  parseLiveClientSnapshot: (rawJson: string) => LiveMatchSnapshot;
+}
+
+export class NativeBridge {
+  private core: MayhemCoreModule | null = null;
+  private loadError: string | null = null;
+
+  constructor() {
+    this.tryLoad();
+  }
+
+  private tryLoad(): void {
+    try {
+      const addonPath = path.resolve(__dirname, '..', '..', 'crates', 'mayhem-core');
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      this.core = require(addonPath) as MayhemCoreModule;
+      this.loadError = null;
+    } catch (error) {
+      this.core = null;
+      this.loadError =
+        error instanceof Error
+          ? error.message
+          : 'Failed to load Rust native addon. Run `npm run build:native` first.';
+    }
+  }
+
+  public isLoaded(): boolean {
+    return this.core !== null;
+  }
+
+  public getVersion(): string | null {
+    return this.core ? this.core.coreVersion() : null;
+  }
+
+  public getError(): string | null {
+    return this.loadError;
+  }
+
+  public recommendAugments(req: RecommendRequest): AugmentRecommendation[] {
+    if (!this.core) {
+      return [];
+    }
+    return this.core.recommendAugments(
+      req.championName,
+      req.searchQuery ?? null,
+      req.tierFilter ?? null,
+      req.alreadyPickedTags ?? null
+    );
+  }
+
+  public parseLiveClientSnapshot(rawJson: string): LiveMatchSnapshot | null {
+    if (!this.core) {
+      return null;
+    }
+    return this.core.parseLiveClientSnapshot(rawJson);
+  }
+}

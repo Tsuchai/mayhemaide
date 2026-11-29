@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+crates/*/node_modules/
+
+# Build outputs
+dist/
+target/
+*.node
+crates/mayhem-core/index.js
+crates/mayhem-core/index.d.ts
+crates/mayhem-core/npm/
+
+# Overwolf / Electron packaging
+release/
+out/
+*.log
+
+# Environment & secrets
+.env
+.env.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

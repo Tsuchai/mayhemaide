@@ -1,0 +1,54 @@
+export type AugmentTier = 'Silver' | 'Gold' | 'Prismatic';
+
+export interface AugmentRecommendation {
+  id: string;
+  name: string;
+  tier: AugmentTier;
+  summary: string;
+  score: number;
+  grade: string;
+  matchedTags: string[];
+  warnings: string[];
+}
+
+export interface RecommendRequest {
+  championName: string;
+  searchQuery?: string;
+  tierFilter?: AugmentTier;
+  alreadyPickedTags?: string[];
+}
+
+export interface LiveMatchSnapshot {
+  championName: string;
+  gameMode: string;
+  isMayhemOrAram: boolean;
+  gameTimeSeconds: number;
+  currentGold: number;
+  level: number;
+}
+
+export interface AppStatus {
+  rustCoreLoaded: boolean;
+  rustCoreVersion: string | null;
+  rustCoreError: string | null;
+  overwolfActive: boolean;
+  gameDetected: boolean;
+  overlayInjected: boolean;
+  overlayVisible: boolean;
+  activeChampion: string;
+  activeGameMode: string;
+}
+
+export interface MayhemApi {
+  getStatus: () => Promise<AppStatus>;
+  recommendAugments: (req: RecommendRequest) => Promise<AugmentRecommendation[]>;
+  toggleOverlay: () => Promise<boolean>;
+  onStatusUpdated: (callback: (status: AppStatus) => void) => () => void;
+}
+
+export const IPC_CHANNELS = {
+  GET_STATUS: 'mayhem:get-status',
+  RECOMMEND_AUGMENTS: 'mayhem:recommend-augments',
+  TOGGLE_OVERLAY: 'mayhem:toggle-overlay',
+  STATUS_UPDATED: 'mayhem:status-updated'
+} as const;

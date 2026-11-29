@@ -1,0 +1,35 @@
+{
+  "name": "mayhem-aide",
+  "productName": "Mayhem Aide",
+  "version": "0.1.0",
+  "description": "Compliant ARAM: Mayhem overlay built with @overwolf/ow-electron and Rust (napi-rs)",
+  "main": "dist/main/index.js",
+  "author": {
+    "name": "MayhemAide"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build:native": "npm --prefix crates/mayhem-core run build",
+    "build:native:debug": "npm --prefix crates/mayhem-core run build:debug",
+    "build:ts": "tsc && tsc -p tsconfig.renderer.json && node scripts/copy-assets.mjs",
+    "build": "npm run build:native && npm run build:ts",
+    "start": "ow-electron .",
+    "build:ow-electron": "ow-electron-builder --publish=never"
+  },
+  "overwolf": {
+    "packages": [
+      "gep",
+      "overlay"
+    ]
+  },
+  "devDependencies": {
+    "@overwolf/ow-electron": "^44.10.1",
+    "@overwolf/ow-electron-builder": "^26.9.0",
+    "@overwolf/ow-electron-packages-types": "^1.0.0",
+    "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "@overwolf/ow-electron@39.8.13": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mayhem Aide — ARAM: Mayhem Companion</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Mayhem Aide</h1>
+          <p class="subtitle">Compliant ARAM: Mayhem Overlay &amp; Augment Explorer</p>
+        </div>
+        <button id="toggle-overlay-btn" type="button">Toggle Overlay (Alt+M)</button>
+      </header>
+
+      <section class="status-grid" id="status-grid">
+        <div class="pill" id="pill-rust">Rust Core: checking...</div>
+        <div class="pill" id="pill-ow">Overwolf: checking...</div>
+        <div class="pill" id="pill-game">LoL Game: idle</div>
+        <div class="pill" id="pill-mode">Mode: IDLE</div>
+      </section>
+
+      <section class="controls">
+        <label>
+          Champion
+          <input id="champion-input" type="text" value="Brand" placeholder="e.g. Brand, Ezreal, Jinx" />
+        </label>
+        <label>
+          Search Augment / Tag
+          <input id="search-input" type="text" placeholder="Search name or tag (burn, on-hit...)" />
+        </label>
+        <label>
+          Tier
+          <select id="tier-select">
+            <option value="">All Tiers</option>
+            <option value="Prismatic">Prismatic</option>
+            <option value="Gold">Gold</option>
+            <option value="Silver">Silver</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="results" id="results"></section>
+
+      <footer class="disclaimer">
+        Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games
+        or anyone officially involved in producing or managing Riot Games properties. Riot Games, and
+        all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+      </footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
