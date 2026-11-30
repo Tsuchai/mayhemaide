@@ -1,4 +1,4 @@
-import type { AppStatus, AugmentRecommendation } from '../../shared/types';
+import type { AppStatus, AugmentRecommendation, AugmentTier } from '../../shared/types';
 
 const champEl = document.getElementById('hud-champion')!;
 const searchEl = document.getElementById('hud-search') as HTMLInputElement;
@@ -6,28 +6,49 @@ const listEl = document.getElementById('hud-list')!;
 
 let activeChampion = 'Brand';
 
+function tierMeta(tier: AugmentTier): { letter: string; cls: string } {
+  if (tier === 'Prismatic') return { letter: 'P', cls: 'prismatic' };
+  if (tier === 'Gold') return { letter: 'G', cls: 'gold' };
+  return { letter: 'S', cls: 'silver' };
+}
+
 function renderList(items: AugmentRecommendation[]): void {
   listEl.replaceChildren();
   for (const item of items.slice(0, 8)) {
     const row = document.createElement('div');
-    row.className = 'hud-item';
+    row.className = 'overlay-item';
 
     const left = document.createElement('div');
+    left.className = 'overlay-item-left';
+
     const title = document.createElement('div');
-    title.className = 'hud-item-title';
-    title.textContent = item.name;
+    title.className = 'overlay-item-title';
+
+    const { letter, cls } = tierMeta(item.tier);
+    const tierSpan = document.createElement('span');
+    tierSpan.className = `tier-char ${cls}`;
+    tierSpan.textContent = letter;
+
+    const sep = document.createElement('span');
+    sep.textContent = '·';
+    sep.style.color = 'var(--text-muted)';
+
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = item.name;
+
+    title.append(tierSpan, sep, nameSpan);
 
     const sub = document.createElement('div');
-    sub.className = 'hud-item-sub';
-    sub.textContent = `${item.tier} · ${item.matchedTags.join(', ') || 'General'}`;
+    sub.className = 'overlay-item-sub';
+    sub.textContent = item.matchedTags.join(', ') || item.tier;
 
     left.append(title, sub);
 
-    const grade = document.createElement('div');
-    grade.className = 'hud-grade';
-    grade.textContent = item.grade;
+    const score = document.createElement('span');
+    score.className = 'score-pill';
+    score.textContent = `${Math.round(item.score)}`;
 
-    row.append(left, grade);
+    row.append(left, score);
     listEl.appendChild(row);
   }
 }
@@ -42,7 +63,7 @@ async function refresh(): Promise<void> {
 
 function applyStatus(status: AppStatus): void {
   activeChampion = status.activeChampion || 'Brand';
-  champEl.textContent = `${activeChampion} · ${status.activeGameMode || 'Mayhem Aide'}`;
+  champEl.textContent = `${activeChampion} · ${status.activeGameMode || 'ARAM: Mayhem'}`;
 }
 
 async function init(): Promise<void> {

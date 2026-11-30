@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayhem Aide — Design System & Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Default Background Theme: Abyssal Navy (ARAM Client Top/Mid) */
+      --bg-base: #091420;
+      --bg-surface: #0f1e2e;
+      --bg-elevated: #15283c;
+      --bg-overlay: rgba(9, 20, 32, 0.84);
+      --border-subtle: rgba(143, 163, 179, 0.16);
+      --border-strong: rgba(200, 170, 110, 0.38);
+
+      /* Typography */
+      --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Text */
+      --text-primary: #eef3f7;
+      --text-secondary: #9cb0c2;
+      --text-muted: #657b8f;
+
+      /* League / Hextech Accents (color-matched to ARAM: Mayhem client) */
+      --gold: #c8aa6e;
+      --gold-bright: #e2c78c;
+      --bronze: #785a28;
+      --hextech-cyan: #0ac8b9;
+      --hextech-blue: #1ca3c4;
+
+      /* Augment Tiers */
+      --tier-prismatic: #c084fc;
+      --tier-prismatic-bg: rgba(192, 132, 252, 0.12);
+      --tier-gold: #d6b25e;
+      --tier-gold-bg: rgba(214, 178, 94, 0.12);
+      --tier-silver: #a8bac9;
+      --tier-silver-bg: rgba(168, 186, 198, 0.12);
+
+      /* Semantic */
+      --warn: #e06c65;
+      --warn-bg: rgba(224, 108, 101, 0.1);
+      --good: #34d399;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    /* Background Presets */
+    [data-bg="abyss"] {
+      --bg-base: #091420;
+      --bg-surface: #0f1e2e;
+      --bg-elevated: #15283c;
+      --bg-overlay: rgba(9, 20, 32, 0.84);
+    }
+    [data-bg="glacial"] {
+      --bg-base: #0d1d2d;
+      --bg-surface: #13283d;
+      --bg-elevated: #1a344e;
+      --bg-overlay: rgba(13, 29, 45, 0.84);
+    }
+    [data-bg="obsidian"] {
+      --bg-base: #060d14;
+      --bg-surface: #0c1621;
+      --bg-elevated: #132130;
+      --bg-overlay: rgba(6, 13, 20, 0.88);
+    }
+
+    /* Font Presets */
+    [data-font="instrument"] { --font-sans: "Instrument Sans", system-ui, sans-serif; }
+    [data-font="figtree"]    { --font-sans: "Figtree", system-ui, sans-serif; }
+    [data-font="barlow"]     { --font-sans: "Barlow", system-ui, sans-serif; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(28, 163, 196, 0.08), transparent 60%),
+        radial-gradient(900px 500px at 10% 10%, rgba(200, 170, 110, 0.05), transparent 55%),
+        var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease;
+    }
+
+    /* Sticky Top Control Bar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 13, 20, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(200, 170, 110, 0.6);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pill-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: rgba(200, 170, 110, 0.4);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: rgba(200, 170, 110, 0.14);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 28px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 680px;
+      font-size: 15px;
+    }
+
+    section > h2 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section > h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .swatch:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .swatch-color {
+      height: 54px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .swatch-meta {
+      padding: 10px 12px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Typography Showcase */
+    .type-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .type-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+    /* Badges & Tags */
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tier-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+
+    .tier-prismatic {
+      color: var(--tier-prismatic);
+      background: var(--tier-prismatic-bg);
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+
+    .tier-gold {
+      color: var(--tier-gold);
+      background: var(--tier-gold-bg);
+      border-color: rgba(214, 178, 94, 0.35);
+    }
+
+    .tier-silver {
+      color: var(--tier-silver);
+      background: var(--tier-silver-bg);
+      border-color: rgba(168, 186, 198, 0.3);
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-bright);
+      background: rgba(200, 170, 110, 0.1);
+      border: 1px solid rgba(200, 170, 110, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      background: rgba(6, 13, 20, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .search-box::placeholder { color: var(--text-muted); }
+
+    /* Augment Card */
+    .augment-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .augment-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .augment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .augment-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hextech-cyan);
+    }
+
+    .augment-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .warning-note {
+      font-size: 12px;
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-left: 2px solid var(--warn);
+      padding: 6px 10px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Layout Previews */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .preview-grid { grid-template-columns: 1fr; }
+    }
+
+    .window-frame {
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .window-bar {
+      background: rgba(6, 13, 20, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--hextech-cyan);
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--hextech-cyan);
+    }
+
+    .desktop-body {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      min-height: 380px;
+    }
+
+    .sidebar {
+      background: rgba(6, 13, 20, 0.45);
+      border-right: 1px solid var(--border-subtle);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      background: rgba(200, 170, 110, 0.12);
+      color: var(--gold-bright);
+      border-left: 2px solid var(--gold);
+    }
+
+    .desktop-main {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Overlay Preview */
+    .overlay-stage {
+      background:
+        linear-gradient(135deg, rgba(16, 42, 66, 0.7), rgba(7, 16, 25, 0.9)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0 12px, transparent 12px 24px);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .overlay-hud {
+      background: var(--bg-overlay);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .overlay-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+    }
+
+    .overlay-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body data-bg="abyss" data-font="figtree">
+
+  <!-- Interactive Theme Switcher -->
+  <header class="toolbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      Mayhem Aide · Style Guide
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <span>Background:</span>
+        <button class="pill-btn active" onclick="setBg('abyss', this)">Abyssal Navy</button>
+        <button class="pill-btn" onclick="setBg('glacial', this)">Glacial ARAM</button>
+        <button class="pill-btn" onclick="setBg('obsidian', this)">Deep Obsidian</button>
+      </div>
+      <div class="control-group">
+        <span>Typeface:</span>
+        <button class="pill-btn" onclick="setFont('instrument', this)">Instrument Sans</button>
+        <button class="pill-btn active" onclick="setFont('figtree', this)">Figtree</button>
+        <button class="pill-btn" onclick="setFont('barlow', this)">Barlow</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Minimal Hextech Design System</h1>
+      <p>
+        Color-matched to the ARAM: Mayhem client lobby — deep glacial blues, crisp off-white typography,
+        and restrained League gold/cyan accents. Click any color swatch to copy its hex code, or toggle
+        the background and typeface options above.
+      </p>
+    </div>
+
+    <!-- 1. Color Palette -->
+    <section>
+      <h2>01 · Color Palette (Click to Copy)</h2>
+      <div class="swatch-grid">
+        <div class="swatch" onclick="copyHex('#091420')">
+          <div class="swatch-color" style="background:#091420"></div>
+          <div class="swatch-meta"><div class="swatch-name">Abyssal Navy</div><div class="swatch-hex">#091420 · Base</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#0F1E2E')">
+          <div class="swatch-color" style="background:#0F1E2E"></div>
+          <div class="swatch-meta"><div class="swatch-name">Howling Slate</div><div class="swatch-hex">#0F1E2E · Surface</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#15283C')">
+          <div class="swatch-color" style="background:#15283C"></div>
+          <div class="swatch-meta"><div class="swatch-name">Glacial Panel</div><div class="swatch-hex">#15283C · Elevated</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#C8AA6E')">
+          <div class="swatch-color" style="background:#C8AA6E"></div>
+          <div class="swatch-meta"><div class="swatch-name">Hextech Gold</div><div class="swatch-hex">#C8AA6E · Accent</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#785A28')">
+          <div class="swatch-color" style="background:#785A28"></div>
+          <div class="swatch-meta"><div class="swatch-name">Antique Bronze</div><div class="swatch-hex">#785A28 · Border</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#0AC8B9')">
+          <div class="swatch-color" style="background:#0AC8B9"></div>
+          <div class="swatch-meta"><div class="swatch-name">Hextech Cyan</div><div class="swatch-hex">#0AC8B9 · Highlight</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#C084FC')">
+          <div class="swatch-color" style="background:#C084FC"></div>
+          <div class="swatch-meta"><div class="swatch-name">Prismatic Tier</div><div class="swatch-hex">#C084FC · Tier</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#E06C65')">
+          <div class="swatch-color" style="background:#E06C65"></div>
+          <div class="swatch-meta"><div class="swatch-name">Anti-Synergy</div><div class="swatch-hex">#E06C65 · Warning</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Typography -->
+    <section>
+      <h2>02 · Typography</h2>
+      <div class="type-card">
+        <div class="type-row">
+          <span class="type-label">Display / 24px 600</span>
+          <div style="font-size:24px; font-weight:600; letter-spacing:-0.02em;">Jinx · ARAM: Mayhem Augments</div>
+        </div>
+        <div class="type-row">
+          <span class="type-label">Card Title / 14px 600</span>
+          <div style="font-size:14px; font-weight:600;">Symphony of War — Prismatic On-Hit &amp; Tempo</div>
+        </div>
+        <div class="type-row">
+          <span class="type-label">Body / 13px 400</span>
+          <div style="font-size:13px; color:var(--text-secondary);">Gain both Lethal Tempo and Conqueror keystones. Scales rapidly with Fishbones splash attacks in cramped lane fights.</div>
+        </div>
+        <div class="type-row">
+          <span class="type-label">Mono / 12px 600</span>
+          <div style="font-family:var(--font-mono); font-size:12px; color:var(--hextech-cyan);">S+ · 94 SCORE · ALT+M TOGGLE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Components -->
+    <section>
+      <h2>03 · Core Components</h2>
+      <div class="component-row">
+        <span class="tier-badge tier-prismatic">Prismatic</span>
+        <span class="tier-badge tier-gold">Gold</span>
+        <span class="tier-badge tier-silver">Silver</span>
+        <span class="tag">On-Hit</span>
+        <span class="tag">Crit</span>
+        <span class="tag">Ability Haste</span>
+        <span class="tag">Burn</span>
+        <span class="kbd">Alt + M</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:14px;">
+        <div class="augment-card">
+          <div class="augment-head">
+            <div class="augment-title">
+              <span class="tier-badge tier-prismatic">Prismatic</span>
+              Symphony of War
+            </div>
+            <span class="score-pill">S+ · 95</span>
+          </div>
+          <p class="augment-desc">Grants Lethal Tempo &amp; Conqueror. Best-in-slot for extended ARAM front-to-back teamfights.</p>
+          <div class="component-row" style="margin:0;">
+            <span class="tag">Attack Speed</span>
+            <span class="tag">On-Hit</span>
+            <span class="tag">DPS</span>
+          </div>
+        </div>
+
+        <div class="augment-card">
+          <div class="augment-head">
+            <div class="augment-title">
+              <span class="tier-badge tier-gold">Gold</span>
+              Jeweled Gauntlet
+            </div>
+            <span class="score-pill">A · 78</span>
+          </div>
+          <p class="augment-desc">Abilities can critically strike. Strong with W/R poke builds, weaker on pure on-hit.</p>
+          <div class="warning-note">Anti-synergy: Does not proc on DoT ticks without bonus crit scaling.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Surface Previews -->
+    <section>
+      <h2>04 · Dual-Surface Preview (Desktop Explorer + In-Game Overlay)</h2>
+      <div class="preview-grid">
+
+        <!-- Desktop Companion Window -->
+        <div class="window-frame">
+          <div class="window-bar">
+            <span><span class="status-dot"></span>Mayhem Aide — Desktop Explorer</span>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">GEP: Ready · Rust Core v0.1</span>
+          </div>
+          <div class="desktop-body">
+            <aside class="sidebar">
+              <div class="nav-item active">Augment Explorer</div>
+              <div class="nav-item">Champions</div>
+              <div class="nav-item">Synergy Matrix</div>
+              <div class="nav-item" style="margin-top:auto; font-size:12px; color:var(--text-muted);">Settings &amp; Legal</div>
+            </aside>
+            <div class="desktop-main">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <div style="font-size:16px; font-weight:600;">Jinx</div>
+                  <div style="font-size:12px; color:var(--text-muted);">Marksman · High-tempo Crit / On-Hit</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <span class="tier-badge tier-prismatic">Prismatic</span>
+                  <span class="tier-badge tier-gold">Gold</span>
+                  <span class="tier-badge tier-silver">Silver</span>
+                </div>
+              </div>
+              <input class="search-box" type="text" placeholder="Filter augments by name or tag (e.g. 'symph', 'on-hit')..." />
+              <div class="augment-card">
+                <div class="augment-head">
+                  <div class="augment-title"><span class="tier-badge tier-prismatic">Prismatic</span> Tap Dancer</div>
+                  <span class="score-pill">S · 91</span>
+                </div>
+                <div class="augment-desc">Attacks grant stacking Move Speed; converts MS into Attack Speed.</div>
+              </div>
+              <div class="augment-card">
+                <div class="augment-head">
+                  <div class="augment-title"><span class="tier-badge tier-silver">Silver</span> Deft</div>
+                  <span class="score-pill">A · 82</span>
+                </div>
+                <div class="augment-desc">Flat +60% Attack Speed. Reliable early tempo spike.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- In-Game Overlay HUD -->
+        <div class="overlay-stage">
+          <div style="font-size:11px; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.08em;">
+            In-Game Overlay HUD (Compact · Translucent)
+          </div>
+          <div class="overlay-hud">
+            <div class="overlay-header">
+              <div>
+                <div style="font-size:13px; font-weight:600; color:var(--gold-bright);">Jinx · ARAM: Mayhem</div>
+                <div style="font-size:11px; color:var(--text-muted);">Top Augments</div>
+              </div>
+              <span class="kbd">Alt+M</span>
+            </div>
+            <input class="search-box" type="text" placeholder="Quick search (2-3 letters)..." style="padding:7px 10px; font-size:12px;" />
+            <div class="overlay-item">
+              <span><strong style="color:var(--tier-prismatic);">P</strong> · Symphony of War</span>
+              <span class="score-pill">95</span>
+            </div>
+            <div class="overlay-item">
+              <span><strong style="color:var(--tier-prismatic);">P</strong> · Tap Dancer</span>
+              <span class="score-pill">91</span>
+            </div>
+            <div class="overlay-item">
+              <span><strong style="color:var(--tier-gold);">G</strong> · Scoped Weapons</span>
+              <span class="score-pill">89</span>
+            </div>
+            <div class="overlay-item">
+              <span><strong style="color:var(--tier-silver);">S</strong> · Deft</span>
+              <span class="score-pill">82</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copied</div>
+
+  <script>
+    function setBg(theme, btn) {
+      document.body.setAttribute("data-bg", theme);
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function setFont(font, btn) {
+      document.body.setAttribute("data-font", font);
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      const toast = document.getElementById("toast");
+      toast.textContent = `Copied ${hex}`;
+      toast.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toast.classList.remove("show"), 1400);
+    }
+  </script>
+</body>
+</html>

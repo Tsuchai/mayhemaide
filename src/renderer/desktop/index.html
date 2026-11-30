@@ -4,57 +4,105 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self'; script-src 'self'"
+      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mayhem Aide — ARAM: Mayhem Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="shell">
+    <div class="app-shell">
+      <!-- Top Window Bar -->
       <header class="topbar">
-        <div>
-          <h1>Mayhem Aide</h1>
-          <p class="subtitle">Compliant ARAM: Mayhem Overlay &amp; Augment Explorer</p>
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Mayhem Aide</span>
+          <span class="brand-divider">·</span>
+          <span class="brand-sub">Desktop Explorer</span>
         </div>
-        <button id="toggle-overlay-btn" type="button">Toggle Overlay (Alt+M)</button>
+
+        <div class="topbar-right">
+          <div class="status-strip" id="status-grid">
+            <span class="status-pill" id="pill-rust">Rust Core: checking...</span>
+            <span class="status-pill" id="pill-ow">Overwolf: checking...</span>
+            <span class="status-pill" id="pill-game">LoL: idle</span>
+            <span class="status-pill" id="pill-mode">Mode: IDLE</span>
+          </div>
+          <button id="toggle-overlay-btn" class="action-btn" type="button">
+            <span>Toggle Overlay</span>
+            <span class="kbd">Alt+M</span>
+          </button>
+        </div>
       </header>
 
-      <section class="status-grid" id="status-grid">
-        <div class="pill" id="pill-rust">Rust Core: checking...</div>
-        <div class="pill" id="pill-ow">Overwolf: checking...</div>
-        <div class="pill" id="pill-game">LoL Game: idle</div>
-        <div class="pill" id="pill-mode">Mode: IDLE</div>
-      </section>
+      <!-- Dual-Column Desktop Explorer -->
+      <div class="desktop-body">
+        <aside class="sidebar" aria-label="Champion Selector">
+          <div class="sidebar-section-label">Champions</div>
+          <input
+            id="champion-input"
+            class="search-box sidebar-search"
+            type="text"
+            placeholder="Filter or type champion..."
+            autocomplete="off"
+          />
+          <nav id="champion-list" class="champion-list" aria-label="Available champions"></nav>
+          <div class="sidebar-footer">
+            <div class="sidebar-hint">Select a champion or type any name to score augments.</div>
+          </div>
+        </aside>
 
-      <section class="controls">
-        <label>
-          Champion
-          <input id="champion-input" type="text" value="Brand" placeholder="e.g. Brand, Ezreal, Jinx" />
-        </label>
-        <label>
-          Search Augment / Tag
-          <input id="search-input" type="text" placeholder="Search name or tag (burn, on-hit...)" />
-        </label>
-        <label>
-          Tier
-          <select id="tier-select">
-            <option value="">All Tiers</option>
-            <option value="Prismatic">Prismatic</option>
-            <option value="Gold">Gold</option>
-            <option value="Silver">Silver</option>
-          </select>
-        </label>
-      </section>
+        <main class="desktop-main">
+          <section class="champion-header">
+            <div class="champion-heading">
+              <div class="champion-title-row">
+                <h1 id="active-champion-name">Brand</h1>
+                <span id="live-badge" class="live-badge hidden">LIVE MATCH</span>
+              </div>
+              <div id="active-champion-tags" class="tag-row"></div>
+            </div>
 
-      <section class="results" id="results"></section>
+            <div class="tier-filters" role="group" aria-label="Filter by augment tier">
+              <button class="pill-btn active" type="button" data-tier="">All</button>
+              <button class="pill-btn tier-filter-prismatic" type="button" data-tier="Prismatic">
+                Prismatic
+              </button>
+              <button class="pill-btn tier-filter-gold" type="button" data-tier="Gold">Gold</button>
+              <button class="pill-btn tier-filter-silver" type="button" data-tier="Silver">
+                Silver
+              </button>
+            </div>
+          </section>
 
+          <section class="search-bar-row">
+            <input
+              id="search-input"
+              class="search-box"
+              type="text"
+              placeholder="Quick-search augments by name or synergy tag (e.g. 'burn', 'on-hit', 'mystic')..."
+              autocomplete="off"
+            />
+            <span id="results-meta" class="results-meta">0 augments</span>
+          </section>
+
+          <section class="results" id="results" aria-live="polite"></section>
+        </main>
+      </div>
+
+      <!-- Required Riot Games Non-Endorsement Disclaimer -->
       <footer class="disclaimer">
-        Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games
-        or anyone officially involved in producing or managing Riot Games properties. Riot Games, and
-        all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+        Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot
+        Games or anyone officially involved in producing or managing Riot Games properties. Riot
+        Games, and all associated properties are trademarks or registered trademarks of Riot Games,
+        Inc.
       </footer>
-    </main>
+    </div>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

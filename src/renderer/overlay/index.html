@@ -4,19 +4,34 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self'; script-src 'self'"
+      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mayhem Aide HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <aside class="hud">
-      <header class="hud-header">
-        <span id="hud-champion">Mayhem Aide</span>
-        <span class="hotkey">Alt+M</span>
+    <aside class="overlay-hud">
+      <header class="overlay-header">
+        <div>
+          <div id="hud-champion" class="hud-title">Mayhem Aide</div>
+          <div class="hud-subtitle">Top Augments</div>
+        </div>
+        <span class="kbd">Alt+M</span>
       </header>
-      <input id="hud-search" type="text" placeholder="Filter augment..." />
+      <input
+        id="hud-search"
+        class="search-box"
+        type="text"
+        placeholder="Quick search (2-3 letters)..."
+        autocomplete="off"
+      />
       <div id="hud-list" class="hud-list"></div>
     </aside>
     <script type="module" src="./main.js"></script>

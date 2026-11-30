@@ -49,7 +49,7 @@ function createDesktopWindow(): void {
     minWidth: 760,
     minHeight: 560,
     title: 'Mayhem Aide',
-    backgroundColor: '#0e1117',
+    backgroundColor: '#091420',
     webPreferences: {
       preload: path.resolve(__dirname, '..', 'preload', 'preload.js'),
       contextIsolation: true,
@@ -66,6 +66,10 @@ function createDesktopWindow(): void {
 
 function registerIpcHandlers(): void {
   ipcMain.handle(IPC_CHANNELS.GET_STATUS, (): AppStatus => appStatus);
+
+  ipcMain.handle(IPC_CHANNELS.LIST_CHAMPIONS, () => {
+    return nativeBridge.listChampions();
+  });
 
   ipcMain.handle(IPC_CHANNELS.RECOMMEND_AUGMENTS, (_event, req: RecommendRequest) => {
     return nativeBridge.recommendAugments(req);

@@ -1,5 +1,12 @@
 export type AugmentTier = 'Silver' | 'Gold' | 'Prismatic';
 
+export interface ChampionProfile {
+  id: string;
+  name: string;
+  preferredTags: string[];
+  antiSynergyTags: string[];
+}
+
 export interface AugmentRecommendation {
   id: string;
   name: string;
@@ -41,6 +48,7 @@ export interface AppStatus {
 
 export interface MayhemApi {
   getStatus: () => Promise<AppStatus>;
+  listChampions: () => Promise<ChampionProfile[]>;
   recommendAugments: (req: RecommendRequest) => Promise<AugmentRecommendation[]>;
   toggleOverlay: () => Promise<boolean>;
   onStatusUpdated: (callback: (status: AppStatus) => void) => () => void;
@@ -48,6 +56,7 @@ export interface MayhemApi {
 
 export const IPC_CHANNELS = {
   GET_STATUS: 'mayhem:get-status',
+  LIST_CHAMPIONS: 'mayhem:list-champions',
   RECOMMEND_AUGMENTS: 'mayhem:recommend-augments',
   TOGGLE_OVERLAY: 'mayhem:toggle-overlay',
   STATUS_UPDATED: 'mayhem:status-updated'

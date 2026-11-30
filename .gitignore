@@ -24,3 +24,6 @@ out/
 Thumbs.db
 .vscode/
 .idea/
+
+# Notes
+notes.md

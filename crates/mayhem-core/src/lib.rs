@@ -3,7 +3,7 @@
 pub mod engine;
 pub mod models;
 
-use models::{AugmentRecommendation, AugmentTier, LiveMatchSnapshot};
+use models::{AugmentRecommendation, AugmentTier, ChampionProfile, LiveMatchSnapshot};
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 
@@ -11,6 +11,12 @@ use napi_derive::napi;
 #[napi]
 pub fn core_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
+}
+
+/// Return the curated champion profiles available in the local dataset.
+#[napi]
+pub fn list_champions() -> Vec<ChampionProfile> {
+    engine::starter_champions()
 }
 
 /// Score and filter ARAM: Mayhem augments for the active champion.

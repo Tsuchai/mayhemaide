@@ -1,55 +1,105 @@
 :root {
   color-scheme: dark;
+
+  --bg-overlay: rgba(9, 20, 32, 0.84);
+  --border-subtle: rgba(143, 163, 179, 0.16);
+  --border-strong: rgba(200, 170, 110, 0.38);
+
+  --font-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --text-primary: #eef3f7;
+  --text-secondary: #9cb0c2;
+  --text-muted: #657b8f;
+
+  --gold: #c8aa6e;
+  --gold-bright: #e2c78c;
+  --hextech-cyan: #0ac8b9;
+
+  --tier-prismatic: #c084fc;
+  --tier-gold: #d6b25e;
+  --tier-silver: #a8bac9;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html,
 body {
-  margin: 0;
-  padding: 0;
   background: transparent;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  color: #f0f6fc;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
 }
 
-.hud {
-  background: rgba(14, 17, 23, 0.88);
-  border: 1px solid rgba(200, 155, 60, 0.45);
-  border-radius: 10px;
-  padding: 10px 12px;
+.overlay-hud {
+  background: var(--bg-overlay);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 8px;
   gap: 8px;
 }
 
-.hud-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.88rem;
+.hud-title {
+  font-size: 13px;
   font-weight: 600;
-  color: #c89b3c;
+  color: var(--gold-bright);
 }
 
-.hotkey {
-  font-size: 0.72rem;
-  color: #8b949e;
-  border: 1px solid #30363d;
+.hud-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold-bright);
+  background: rgba(200, 170, 110, 0.1);
+  border: 1px solid rgba(200, 170, 110, 0.3);
+  padding: 2px 6px;
   border-radius: 4px;
-  padding: 1px 6px;
 }
 
-#hud-search {
+.search-box {
   width: 100%;
-  background: rgba(22, 27, 34, 0.95);
-  color: #f0f6fc;
-  border: 1px solid #30363d;
-  border-radius: 6px;
-  padding: 6px 8px;
-  font-size: 0.84rem;
+  background: rgba(6, 13, 20, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-box:focus {
+  border-color: var(--gold);
+}
+
+.search-box::placeholder {
+  color: var(--text-muted);
 }
 
 .hud-list {
@@ -60,29 +110,65 @@ body {
   overflow-y: auto;
 }
 
-.hud-item {
+.overlay-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: rgba(22, 27, 34, 0.85);
-  border: 1px solid #262c36;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
 }
 
-.hud-item-title {
-  font-size: 0.82rem;
-  font-weight: 600;
+.overlay-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
 }
 
-.hud-item-sub {
-  font-size: 0.72rem;
-  color: #8b949e;
+.overlay-item-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.hud-grade {
+.tier-char {
+  font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.95rem;
-  color: #c89b3c;
+  font-size: 11px;
+}
+
+.tier-char.prismatic {
+  color: var(--tier-prismatic);
+}
+
+.tier-char.gold {
+  color: var(--tier-gold);
+}
+
+.tier-char.silver {
+  color: var(--tier-silver);
+}
+
+.overlay-item-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hextech-cyan);
+  white-space: nowrap;
 }

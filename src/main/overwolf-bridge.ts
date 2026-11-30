@@ -1,7 +1,8 @@
+/// <reference types="@overwolf/ow-electron" />
+/// <reference types="@overwolf/ow-electron-packages-types" />
+
 import path from 'node:path';
 import { app, BrowserWindow } from 'electron';
-import '@overwolf/ow-electron';
-import '@overwolf/ow-electron-packages-types';
 import type { NativeBridge } from './native-bridge';
 
 /** Overwolf Game ID for League of Legends (includes ARAM / Mayhem). */

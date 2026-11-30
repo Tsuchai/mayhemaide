@@ -1,8 +1,14 @@
 import path from 'node:path';
-import type { AugmentRecommendation, LiveMatchSnapshot, RecommendRequest } from '../shared/types';
+import type {
+  AugmentRecommendation,
+  ChampionProfile,
+  LiveMatchSnapshot,
+  RecommendRequest
+} from '../shared/types';
 
 interface MayhemCoreModule {
   coreVersion: () => string;
+  listChampions: () => ChampionProfile[];
   recommendAugments: (
     championName: string,
     searchQuery?: string | null,
@@ -45,6 +51,13 @@ export class NativeBridge {
 
   public getError(): string | null {
     return this.loadError;
+  }
+
+  public listChampions(): ChampionProfile[] {
+    if (!this.core) {
+      return [];
+    }
+    return this.core.listChampions();
   }
 
   public recommendAugments(req: RecommendRequest): AugmentRecommendation[] {
