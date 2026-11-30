@@ -4,8 +4,8 @@ pub mod engine;
 pub mod models;
 
 use models::{
-    AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile, ItemDefinition,
-    LiveMatchSnapshot,
+    AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionBuild, ChampionProfile,
+    ItemDefinition, LiveMatchSnapshot,
 };
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
@@ -40,6 +40,12 @@ pub fn list_items(
 #[napi]
 pub fn get_item(item_id: String) -> Option<ItemDefinition> {
     engine::get_item_by_id(&item_id)
+}
+
+/// Recommend a generic ARAM: Mayhem item build (boots + 5 core + 3 situational) for a champion.
+#[napi]
+pub fn recommend_build(champion_name: String) -> ChampionBuild {
+    engine::recommend_build_for_champion(&champion_name)
 }
 
 /// Score and filter ARAM: Mayhem augments for the active champion.

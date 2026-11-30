@@ -77,6 +77,10 @@ function registerIpcHandlers(): void {
     return nativeBridge.recommendAugments(req);
   });
 
+  ipcMain.handle(IPC_CHANNELS.RECOMMEND_BUILD, (_event, championName: string) => {
+    return nativeBridge.recommendBuild(championName);
+  });
+
   ipcMain.handle(IPC_CHANNELS.TOGGLE_OVERLAY, () => {
     return overwolfBridge ? overwolfBridge.toggleOverlay() : false;
   });

@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type {
   AppStatus,
   AugmentRecommendation,
+  ChampionBuild,
   ChampionProfile,
   MayhemApi,
   RecommendRequest
@@ -13,6 +14,7 @@ const CHANNELS = {
   GET_STATUS: 'mayhem:get-status',
   LIST_CHAMPIONS: 'mayhem:list-champions',
   RECOMMEND_AUGMENTS: 'mayhem:recommend-augments',
+  RECOMMEND_BUILD: 'mayhem:recommend-build',
   TOGGLE_OVERLAY: 'mayhem:toggle-overlay',
   STATUS_UPDATED: 'mayhem:status-updated'
 } as const;
@@ -23,6 +25,8 @@ const mayhemApi: MayhemApi = {
     ipcRenderer.invoke(CHANNELS.LIST_CHAMPIONS),
   recommendAugments: (req: RecommendRequest): Promise<AugmentRecommendation[]> =>
     ipcRenderer.invoke(CHANNELS.RECOMMEND_AUGMENTS, req),
+  recommendBuild: (championName: string): Promise<ChampionBuild | null> =>
+    ipcRenderer.invoke(CHANNELS.RECOMMEND_BUILD, championName),
   toggleOverlay: (): Promise<boolean> => ipcRenderer.invoke(CHANNELS.TOGGLE_OVERLAY),
   onStatusUpdated: (callback: (status: AppStatus) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, status: AppStatus) => callback(status);

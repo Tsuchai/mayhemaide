@@ -1,7 +1,14 @@
-import type { AppStatus, AugmentRecommendation, AugmentTier } from '../../shared/types';
+import type {
+  AppStatus,
+  AugmentRecommendation,
+  AugmentTier,
+  ChampionBuild,
+  ItemDefinition
+} from '../../shared/types';
 import { createIconElement } from '../assets.js';
 
 const champEl = document.getElementById('hud-champion')!;
+const buildEl = document.getElementById('hud-build')!;
 const searchEl = document.getElementById('hud-search') as HTMLInputElement;
 const listEl = document.getElementById('hud-list')!;
 
@@ -59,11 +66,108 @@ function renderList(items: AugmentRecommendation[]): void {
   }
 }
 
+const hudTooltipEl = document.createElement('div');
+hudTooltipEl.className = 'hud-item-tooltip hidden';
+hudTooltipEl.setAttribute('role', 'tooltip');
+document.body.appendChild(hudTooltipEl);
+
+function formatItemCost(item: ItemDefinition): string {
+  if (item.goldBase > 0 && item.goldBase < item.goldTotal) {
+    return `Cost: ${item.goldTotal} (${item.goldBase})`;
+  }
+  return `Cost: ${item.goldTotal}`;
+}
+
+function showHudItemTooltip(item: ItemDefinition, anchor: HTMLElement): void {
+  hudTooltipEl.replaceChildren();
+
+  const nameEl = document.createElement('div');
+  nameEl.className = 'hud-tooltip-name';
+  nameEl.textContent = item.name;
+  hudTooltipEl.appendChild(nameEl);
+
+  if (item.summary) {
+    const summaryEl = document.createElement('div');
+    summaryEl.className = 'hud-tooltip-summary';
+    summaryEl.textContent = item.summary;
+    hudTooltipEl.appendChild(summaryEl);
+  }
+
+  const costEl = document.createElement('div');
+  costEl.className = 'hud-tooltip-cost';
+  costEl.textContent = formatItemCost(item);
+  hudTooltipEl.appendChild(costEl);
+
+  hudTooltipEl.classList.remove('hidden');
+
+  const anchorRect = anchor.getBoundingClientRect();
+  const tipRect = hudTooltipEl.getBoundingClientRect();
+  const pad = 8;
+
+  let left = anchorRect.left + anchorRect.width / 2 - tipRect.width / 2;
+  left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
+
+  let top = anchorRect.bottom + 6;
+  if (top + tipRect.height > window.innerHeight - pad) {
+    top = Math.max(pad, anchorRect.top - tipRect.height - 6);
+  }
+
+  hudTooltipEl.style.left = `${Math.round(left)}px`;
+  hudTooltipEl.style.top = `${Math.round(top)}px`;
+}
+
+function hideHudItemTooltip(): void {
+  hudTooltipEl.classList.add('hidden');
+}
+
+function renderBuild(build: ChampionBuild | null): void {
+  buildEl.replaceChildren();
+  const slotItems = [
+    ...(build?.boots ? [build.boots] : []),
+    ...(build?.core ?? [])
+  ].slice(0, 6);
+
+  if (slotItems.length === 0) {
+    buildEl.classList.add('hidden');
+    return;
+  }
+
+  buildEl.classList.remove('hidden');
+
+  const label = document.createElement('span');
+  label.className = 'hud-build-label';
+  label.textContent = 'Build';
+
+  const row = document.createElement('div');
+  row.className = 'hud-build-icons';
+
+  for (const item of slotItems) {
+    const slot = document.createElement('div');
+    slot.className = 'hud-build-slot';
+
+    const iconEl = createIconElement(item.icon, item.name, 'hud-build-icon');
+    if (iconEl) {
+      slot.appendChild(iconEl);
+    } else {
+      slot.textContent = item.name.slice(0, 2).toUpperCase();
+    }
+    slot.addEventListener('mouseenter', () => showHudItemTooltip(item, slot));
+    slot.addEventListener('mouseleave', hideHudItemTooltip);
+    row.appendChild(slot);
+  }
+
+  buildEl.append(label, row);
+}
+
 async function refresh(): Promise<void> {
-  const items = await window.mayhemApi.recommendAugments({
-    championName: activeChampion,
-    searchQuery: searchEl.value.trim() || undefined
-  });
+  const [items, build] = await Promise.all([
+    window.mayhemApi.recommendAugments({
+      championName: activeChampion,
+      searchQuery: searchEl.value.trim() || undefined
+    }),
+    window.mayhemApi.recommendBuild(activeChampion)
+  ]);
+  renderBuild(build);
   renderList(items);
 }
 

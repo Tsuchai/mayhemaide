@@ -1,10 +1,10 @@
 use crate::models::{
-    AugmentDefinition, AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile,
-    ItemDefinition, LiveMatchSnapshot,
+    AugmentDefinition, AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionBuild,
+    ChampionProfile, ItemDefinition, LiveMatchSnapshot,
 };
 use serde::Deserialize;
 use std::borrow::Cow;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
 const BUNDLE_JSON: &str = include_str!("../../../data/bundle.json");
@@ -17,9 +17,23 @@ struct DataBundle {
     #[serde(default)]
     items: Vec<ItemDefinition>,
     #[serde(default)]
+    builds: HashMap<String, CuratedBuild>,
+    #[serde(default)]
     overrides: Vec<AugmentOverride>,
     #[serde(default)]
     stats: HashMap<String, ChampionStats>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+struct CuratedBuild {
+    #[serde(default)]
+    boots: Option<String>,
+    #[serde(default)]
+    core: Vec<String>,
+    #[serde(default)]
+    situational: Vec<String>,
+    #[serde(default)]
+    note: String,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -209,6 +223,257 @@ pub fn get_item_by_id(item_id: &str) -> Option<ItemDefinition> {
         .iter()
         .find(|item| item.id.eq_ignore_ascii_case(trimmed))
         .cloned()
+}
+
+fn is_primary_role_tag(tag: &str) -> bool {
+    matches!(
+        tag,
+        "ap" | "ad"
+            | "crit"
+            | "on-hit"
+            | "attack-speed"
+            | "tank"
+            | "heal-shield"
+            | "burn"
+            | "lethality"
+    )
+}
+
+fn score_boots_for_champion(item: &ItemDefinition, champ: Option<&ChampionProfile>) -> f64 {
+    let mut score = 0.0;
+    let Some(c) = champ else {
+        // Fallback: Ionian Boots / Mercury's Treads are broadly useful.
+        if item.tags.iter().any(|t| t == "ability-haste") {
+            score += 12.0;
+        }
+        return score;
+    };
+
+    let prefers = |tag: &str| c.preferred_tags.iter().any(|t| t.eq_ignore_ascii_case(tag));
+    let avoids = |tag: &str| {
+        c.anti_synergy_tags
+            .iter()
+            .any(|t| t.eq_ignore_ascii_case(tag))
+    };
+
+    for tag in &item.tags {
+        if tag == "boots" {
+            continue;
+        }
+        if prefers(tag) {
+            score += 20.0;
+        }
+        if avoids(tag) {
+            score -= 25.0;
+        }
+    }
+
+    // Archetype-specific boot affinities.
+    if (prefers("ap") || prefers("burn")) && item.tags.iter().any(|t| t == "magic-pen") {
+        score += 28.0;
+    }
+    if (prefers("attack-speed") || prefers("crit") || prefers("on-hit"))
+        && item.tags.iter().any(|t| t == "attack-speed")
+    {
+        score += 28.0;
+    }
+    if (prefers("heal-shield") || prefers("support") || prefers("ability-haste"))
+        && item.tags.iter().any(|t| t == "ability-haste")
+    {
+        score += 20.0;
+    }
+    if (prefers("tank") || prefers("cc") || prefers("bruiser"))
+        && item.tags.iter().any(|t| t == "tenacity" || t == "tank")
+    {
+        score += 22.0;
+    }
+
+    score
+}
+
+fn score_item_for_champion(item: &ItemDefinition, champ: Option<&ChampionProfile>) -> f64 {
+    let mut score = 0.0;
+
+    if item.gold_total >= 2200 && item.gold_total <= 3600 {
+        score += 4.0;
+    }
+
+    let Some(c) = champ else {
+        return score;
+    };
+
+    let prefers = |tag: &str| c.preferred_tags.iter().any(|t| t.eq_ignore_ascii_case(tag));
+    let avoids = |tag: &str| {
+        c.anti_synergy_tags
+            .iter()
+            .any(|t| t.eq_ignore_ascii_case(tag))
+    };
+
+    for tag in &item.tags {
+        if prefers(tag) {
+            score += if is_primary_role_tag(tag) { 24.0 } else { 14.0 };
+        }
+        if avoids(tag) {
+            score -= 26.0;
+        }
+    }
+
+    let prefers_ap = prefers("ap") || prefers("burn");
+    let prefers_ad = prefers("ad") || prefers("crit") || prefers("lethality") || prefers("on-hit");
+    let item_has = |tag: &str| item.tags.iter().any(|t| t.eq_ignore_ascii_case(tag));
+
+    if prefers_ap && !prefers_ad {
+        if item_has("ad") || item_has("crit") || item_has("lethality") {
+            score -= 22.0;
+        }
+        if item_has("magic-pen") {
+            score += 12.0;
+        }
+    }
+
+    if prefers_ad && !prefers_ap {
+        if item_has("ap") || item_has("magic-pen") {
+            score -= 22.0;
+        }
+        if item_has("armor-pen") {
+            score += 10.0;
+        }
+    }
+
+    if (prefers("heal-shield") || prefers("support")) && item_has("heal-shield") {
+        score += 14.0;
+    }
+
+    score
+}
+
+/// Recommend a generic ARAM: Mayhem build (boots + 5 core + 3 situational) for a champion.
+/// Uses `data/curated/builds.json` overrides when present, otherwise auto-scores from tags.
+pub fn recommend_build_for_champion(champion_name: &str) -> ChampionBuild {
+    let bundle = load_bundle();
+    let champ_key = normalize(champion_name);
+    let champ = bundle
+        .champions
+        .iter()
+        .find(|c| normalize(&c.id) == champ_key || normalize(&c.name) == champ_key);
+
+    let champion_id = champ
+        .map(|c| c.id.clone())
+        .unwrap_or_else(|| champ_key.clone());
+    let champion_display = champ
+        .map(|c| c.name.clone())
+        .unwrap_or_else(|| champion_name.trim().to_string());
+
+    let item_by_id: HashMap<&str, &ItemDefinition> = bundle
+        .items
+        .iter()
+        .map(|item| (item.id.as_str(), item))
+        .collect();
+
+    // 1. Check curated override first.
+    if let Some((_, curated)) = bundle
+        .builds
+        .iter()
+        .find(|(k, _)| normalize(k) == normalize(&champion_id))
+    {
+        let boots = curated
+            .boots
+            .as_deref()
+            .and_then(|id| item_by_id.get(id).copied().cloned());
+        let core: Vec<ItemDefinition> = curated
+            .core
+            .iter()
+            .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
+            .take(5)
+            .collect();
+        let situational: Vec<ItemDefinition> = curated
+            .situational
+            .iter()
+            .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
+            .take(3)
+            .collect();
+        let total_gold = boots.as_ref().map_or(0, |b| b.gold_total)
+            + core.iter().map(|i| i.gold_total).sum::<u32>();
+
+        return ChampionBuild {
+            champion_id,
+            champion_name: champion_display,
+            is_curated: true,
+            boots,
+            core,
+            situational,
+            total_gold,
+            note: curated.note.clone(),
+        };
+    }
+
+    // 2. Auto-generate generic build from champion & item tags.
+    let mut boot_candidates: Vec<(&ItemDefinition, f64)> = bundle
+        .items
+        .iter()
+        .filter(|item| {
+            item.is_boots && item.is_completed && item.purchasable && item.gold_total >= 900
+        })
+        .map(|item| (item, score_boots_for_champion(item, champ)))
+        .collect();
+
+    boot_candidates.sort_by(|a, b| {
+        b.1.total_cmp(&a.1)
+            .then_with(|| b.0.gold_total.cmp(&a.0.gold_total))
+            .then_with(|| a.0.name.cmp(&b.0.name))
+    });
+    let boots = boot_candidates.first().map(|(item, _)| (*item).clone());
+
+    let mut item_candidates: Vec<(&ItemDefinition, f64)> = bundle
+        .items
+        .iter()
+        .filter(|item| {
+            item.is_completed
+                && !item.is_boots
+                && !item.is_starter
+                && item.purchasable
+                && item.gold_total >= 2000
+                && !item
+                    .tags
+                    .iter()
+                    .any(|t| t == "consumable" || t == "trinket")
+        })
+        .map(|item| (item, score_item_for_champion(item, champ)))
+        .collect();
+
+    item_candidates.sort_by(|a, b| {
+        b.1.total_cmp(&a.1)
+            .then_with(|| b.0.gold_total.cmp(&a.0.gold_total))
+            .then_with(|| a.0.name.cmp(&b.0.name))
+    });
+
+    let mut seen_names: HashSet<String> = HashSet::new();
+    let mut selected: Vec<ItemDefinition> = Vec::with_capacity(8);
+    for (item, _) in item_candidates {
+        let key = normalize(&item.name);
+        if seen_names.insert(key) {
+            selected.push(item.clone());
+            if selected.len() == 8 {
+                break;
+            }
+        }
+    }
+
+    let core: Vec<ItemDefinition> = selected.iter().take(5).cloned().collect();
+    let situational: Vec<ItemDefinition> = selected.into_iter().skip(5).take(3).collect();
+    let total_gold = boots.as_ref().map_or(0, |b| b.gold_total)
+        + core.iter().map(|i| i.gold_total).sum::<u32>();
+
+    ChampionBuild {
+        champion_id,
+        champion_name: champion_display,
+        is_curated: false,
+        boots,
+        core,
+        situational,
+        total_gold,
+        note: String::new(),
+    }
 }
 
 /// Normalize free-form champion or query names for case-insensitive matching.
@@ -684,5 +949,40 @@ mod tests {
             "get_item_by_id should find existing item"
         );
         assert!(get_item_by_id("nonexistent-item-999999").is_none());
+    }
+
+    #[test]
+    fn recommends_generic_build_for_champions() {
+        let brand = recommend_build_for_champion("Brand");
+        assert!(brand.boots.is_some(), "Brand should have recommended boots");
+        assert_eq!(brand.core.len(), 5, "Brand should have 5 core items");
+        assert_eq!(
+            brand.situational.len(),
+            3,
+            "Brand should have 3 situational items"
+        );
+        assert!(brand.total_gold > 10_000);
+        assert!(
+            brand
+                .core
+                .iter()
+                .all(|item| item.tags.iter().any(|t| t == "ap" || t == "burn" || t == "magic-pen")),
+            "Brand core items should be AP/burn/magic-pen oriented"
+        );
+
+        let jinx = recommend_build_for_champion("Jinx");
+        assert!(jinx.boots.is_some());
+        assert_eq!(jinx.core.len(), 5);
+        assert!(
+            jinx.core.iter().any(|item| item
+                .tags
+                .iter()
+                .any(|t| t == "crit" || t == "attack-speed" || t == "ad")),
+            "Jinx core items should be AD/crit/attack-speed oriented"
+        );
+
+        let unknown = recommend_build_for_champion("UnknownChampXYZ");
+        assert_eq!(unknown.core.len(), 5);
+        assert_eq!(unknown.situational.len(), 3);
     }
 }

@@ -89,6 +89,34 @@ function stripHtml(text) {
     .trim();
 }
 
+function decodeHtmlEntities(text) {
+  return String(text ?? '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'");
+}
+
+function formatItemDescription(description, plaintext) {
+  const raw = String(description ?? '').trim();
+  if (!raw) {
+    return stripHtml(plaintext || '');
+  }
+  const withBreaks = raw
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '\n• ')
+    .replace(/<[^>]+>/g, '');
+  const decoded = decodeHtmlEntities(withBreaks);
+  return decoded
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function mapCdragonTier(rarity) {
   if (rarity === 2 || rarity === 'kPrismatic' || rarity === 'Prismatic') return 'Prismatic';
   if (rarity === 1 || rarity === 'kGold' || rarity === 'Gold') return 'Gold';
@@ -416,7 +444,7 @@ function buildItems(rawItems, curatedItems, patch, iconTasks) {
 
       const summary =
         curated?.summary ??
-        stripHtml(item.plaintext || item.description || '');
+        formatItemDescription(item.description, item.plaintext);
       const goldTotal = Number(curated?.goldTotal ?? item?.gold?.total ?? 0);
       const goldBase = Number(curated?.goldBase ?? item?.gold?.base ?? 0);
       const depth = Number(curated?.depth ?? item?.depth ?? 1);
@@ -518,6 +546,10 @@ async function main() {
     path.join(CURATED_DIR, 'items.json'),
     { excludedIds: [], items: {} }
   );
+  const curatedBuilds = await readJsonIfExists(
+    path.join(CURATED_DIR, 'builds.json'),
+    { builds: {} }
+  );
   const curatedOverrides = await readJsonIfExists(
     path.join(CURATED_DIR, 'overrides.json'),
     { overrides: [] }
@@ -556,19 +588,32 @@ async function main() {
     note: String(o.note ?? '')
   }));
 
+  const builds = {};
+  for (const [rawChampId, entry] of Object.entries(curatedBuilds.builds ?? {})) {
+    const champId = slugify(rawChampId);
+    if (!champId || !entry || typeof entry !== 'object') continue;
+    builds[champId] = {
+      boots: entry.boots ? String(entry.boots) : null,
+      core: Array.isArray(entry.core) ? entry.core.map(String) : [],
+      situational: Array.isArray(entry.situational) ? entry.situational.map(String) : [],
+      note: entry.note ? String(entry.note) : ''
+    };
+  }
+
   const bundle = {
     version: patch,
     generated_at: new Date().toISOString(),
     champions,
     augments,
     items,
+    builds,
     overrides,
     stats: empiricalStats.stats ?? {}
   };
 
   await fs.writeFile(BUNDLE_PATH, JSON.stringify(bundle, null, 2));
   console.log(
-    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${items.length} items, ${overrides.length} overrides)`
+    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${items.length} items, ${Object.keys(builds).length} curated builds, ${overrides.length} overrides)`
   );
 }
 
