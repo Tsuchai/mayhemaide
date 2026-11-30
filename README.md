@@ -53,6 +53,19 @@ A compliant, open-source in-game overlay for **League of Legends — ARAM: Mayhe
    npm start
    ```
 
+### Common Commands (When to Run What)
+
+| When you change... | Command | What it does |
+| --- | --- | --- |
+| New League patch / icons / `data/curated/*.json` | `npm run sync:data` | Fetches DDragon/CDragon data, downloads missing icons to `assets/icons/`, and rebuilds `data/bundle.json`. |
+| `data/curated/*.json` (no internet) | `npm run sync:data:offline` | Rebuilds `data/bundle.json` from cached `data/raw/*.json` without network calls. |
+| `src/` (TypeScript, HTML, CSS) | `npm run build:ts` | Compiles main/preload/renderer TS and copies HTML/CSS/icons to `dist/renderer/`. |
+| `crates/mayhem-core/` (Rust) | `npm run build:native` | Recompiles the `.node` native addon *(close the running app first on Windows to avoid `EPERM` lock)*. |
+| Both Rust + TypeScript | `npm run build` | Runs `build:native` followed by `build:ts`. |
+| Iterating on `src/` or `data/curated/` | `npm run dev` | Watches `src/` and `data/curated/` and auto-runs `build:ts` / `sync:data:offline` on save. |
+| Before committing Rust changes | `cargo test --manifest-path crates/mayhem-core/Cargo.toml` | Runs Rust unit tests (scoring, filtering, Live Client parsing). |
+| Before committing Rust changes | `cargo clippy --manifest-path crates/mayhem-core/Cargo.toml -- -D warnings` | Runs Rust linter with warnings as errors. |
+
 ---
 
 ## Best Practices for Staying Ban-Safe

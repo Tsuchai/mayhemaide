@@ -20,6 +20,8 @@ struct BundleAugment {
     id: String,
     name: String,
     tier: AugmentTier,
+    #[serde(default)]
+    icon: String,
     summary: String,
     #[serde(default)]
     base_power: Option<f64>,
@@ -102,6 +104,7 @@ pub fn starter_augments() -> Vec<AugmentDefinition> {
             id: aug.id.clone(),
             name: aug.name.clone(),
             tier: aug.tier,
+            icon: aug.icon.clone(),
             summary: aug.summary.clone(),
             tags: aug.tags.clone(),
             warnings: aug.warnings.clone(),
@@ -220,6 +223,7 @@ pub fn score_augments_for_champion(
                 id: aug.id.clone(),
                 name: aug.name.clone(),
                 tier: aug.tier,
+                icon: aug.icon.clone(),
                 summary: aug.summary.clone(),
                 score: clamped,
                 grade: score_to_grade(clamped),

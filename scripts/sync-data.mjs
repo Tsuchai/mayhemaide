@@ -8,12 +8,15 @@ const DATA_DIR = path.join(ROOT, 'data');
 const RAW_DIR = path.join(DATA_DIR, 'raw');
 const CURATED_DIR = path.join(DATA_DIR, 'curated');
 const BUNDLE_PATH = path.join(DATA_DIR, 'bundle.json');
+const ICONS_DIR = path.join(ROOT, 'assets', 'icons');
 
 const OFFLINE = process.argv.includes('--offline');
+const SKIP_ICONS = process.argv.includes('--no-icons');
 
 const DDRAGON_VERSIONS_URL = 'https://ddragon.leagueoflegends.com/api/versions.json';
 const CDRAGON_ARENA_URL =
   'https://raw.communitydragon.org/latest/cdragon/arena/en_us.json';
+const CDRAGON_GAME_BASE = 'https://raw.communitydragon.org/latest/game/';
 
 /** Map DDragon champion class tags to baseline synergy tags. */
 const CLASS_TO_TAGS = {
@@ -125,7 +128,72 @@ async function syncRawData() {
   return { patch, rawChampions, rawArena };
 }
 
-function buildChampions(rawChampions, curatedChampions) {
+async function fileExists(filePath) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function downloadIcon(url, destPath) {
+  if (await fileExists(destPath)) {
+    return 'cached';
+  }
+  if (!url || OFFLINE || SKIP_ICONS) {
+    return 'missing';
+  }
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      return 'failed';
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    await fs.writeFile(destPath, buf);
+    return 'downloaded';
+  } catch {
+    return 'failed';
+  }
+}
+
+async function syncIcons(tasks) {
+  await fs.mkdir(path.join(ICONS_DIR, 'champions'), { recursive: true });
+  await fs.mkdir(path.join(ICONS_DIR, 'augments'), { recursive: true });
+
+  const available = new Set();
+  let downloaded = 0;
+  let cached = 0;
+  let failed = 0;
+
+  const concurrency = 16;
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < tasks.length) {
+      const task = tasks[cursor++];
+      const destPath = path.join(ICONS_DIR, task.iconKey);
+      const status = await downloadIcon(task.url, destPath);
+      if (status === 'downloaded') {
+        downloaded++;
+        available.add(task.iconKey);
+      } else if (status === 'cached') {
+        cached++;
+        available.add(task.iconKey);
+      } else if (status === 'failed') {
+        failed++;
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  console.log(
+    `[sync-data] Icons: ${downloaded} downloaded, ${cached} cached, ${failed} failed`
+  );
+  return available;
+}
+
+function buildChampions(rawChampions, curatedChampions, patch, iconTasks) {
   const curatedMap = curatedChampions?.champions ?? {};
   const byId = new Map();
 
@@ -139,9 +207,19 @@ function buildChampions(rawChampions, curatedChampions) {
         }
       }
       const curated = curatedMap[id];
+      const iconKey = `champions/${id}.png`;
+      if (champ.image?.full && patch && patch !== 'unknown' && patch !== 'offline') {
+        iconTasks.push({
+          iconKey,
+          url: `https://ddragon.leagueoflegends.com/cdn/${patch}/img/champion/${champ.image.full}`
+        });
+      } else {
+        iconTasks.push({ iconKey, url: '' });
+      }
       byId.set(id, {
         id,
         name: champ.name,
+        icon: iconKey,
         preferred_tags: curated?.preferredTags ?? Array.from(baseTags),
         anti_synergy_tags: curated?.antiSynergyTags ?? []
       });
@@ -151,9 +229,12 @@ function buildChampions(rawChampions, curatedChampions) {
   // Ensure any curated-only champions are included even if raw cache is empty.
   for (const [id, curated] of Object.entries(curatedMap)) {
     if (!byId.has(id)) {
+      const iconKey = `champions/${id}.png`;
+      iconTasks.push({ iconKey, url: '' });
       byId.set(id, {
         id,
         name: id.charAt(0).toUpperCase() + id.slice(1),
+        icon: iconKey,
         preferred_tags: curated.preferredTags ?? [],
         anti_synergy_tags: curated.antiSynergyTags ?? []
       });
@@ -163,7 +244,7 @@ function buildChampions(rawChampions, curatedChampions) {
   return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function buildAugments(rawArena, curatedAugments) {
+function buildAugments(rawArena, curatedAugments, iconTasks) {
   const curatedMap = curatedAugments?.augments ?? {};
   const byId = new Map();
 
@@ -175,11 +256,19 @@ function buildAugments(rawArena, curatedAugments) {
     const summary = stripHtml(aug.desc || aug.tooltip || '');
     const curated = curatedMap[id];
 
+    const iconKey = `augments/${id}.png`;
+    const rawIconPath = aug.iconSmall || aug.iconLarge || '';
+    const iconUrl = rawIconPath
+      ? `${CDRAGON_GAME_BASE}${String(rawIconPath).replace(/^\/+/, '').toLowerCase()}`
+      : '';
+    iconTasks.push({ iconKey, url: iconUrl });
+
     const defaultPower = tier === 'Prismatic' ? 55 : tier === 'Gold' ? 48 : 42;
     byId.set(id, {
       id,
       name: curated?.name ?? aug.name,
       tier: curated?.tier ?? tier,
+      icon: iconKey,
       summary: curated?.summary ?? (summary || 'Arena / Mayhem augment.'),
       base_power: curated?.basePower ?? defaultPower,
       tags: curated?.tags ?? inferAugmentTags(aug.name, summary),
@@ -193,10 +282,13 @@ function buildAugments(rawArena, curatedAugments) {
     if (!byId.has(id)) {
       const tier = curated.tier ?? 'Gold';
       const defaultPower = tier === 'Prismatic' ? 55 : tier === 'Gold' ? 48 : 42;
+      const iconKey = `augments/${id}.png`;
+      iconTasks.push({ iconKey, url: '' });
       byId.set(id, {
         id,
         name: curated.name ?? id,
         tier,
+        icon: iconKey,
         summary: curated.summary ?? '',
         base_power: curated.basePower ?? defaultPower,
         tags: curated.tags ?? [],
@@ -224,8 +316,21 @@ async function main() {
   );
 
   const { patch, rawChampions, rawArena } = await syncRawData();
-  const champions = buildChampions(rawChampions, curatedChampions);
-  const augments = buildAugments(rawArena, curatedAugments);
+  const iconTasks = [];
+  const champions = buildChampions(rawChampions, curatedChampions, patch, iconTasks);
+  const augments = buildAugments(rawArena, curatedAugments, iconTasks);
+  const availableIcons = await syncIcons(iconTasks);
+
+  for (const champ of champions) {
+    if (!availableIcons.has(champ.icon)) {
+      champ.icon = '';
+    }
+  }
+  for (const aug of augments) {
+    if (!availableIcons.has(aug.icon)) {
+      aug.icon = '';
+    }
+  }
   const overrides = (curatedOverrides.overrides ?? []).map((o) => ({
     champion_id: slugify(o.championId),
     augment_id: slugify(o.augmentId),

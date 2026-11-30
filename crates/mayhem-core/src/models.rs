@@ -17,6 +17,8 @@ pub struct AugmentDefinition {
     pub id: String,
     pub name: String,
     pub tier: AugmentTier,
+    #[serde(default)]
+    pub icon: String,
     pub summary: String,
     /// Synergy tags such as "on-hit", "ability-haste", "burn", "heal-shield", "crit".
     pub tags: Vec<String>,
@@ -30,6 +32,8 @@ pub struct AugmentDefinition {
 pub struct ChampionProfile {
     pub id: String,
     pub name: String,
+    #[serde(default)]
+    pub icon: String,
     pub preferred_tags: Vec<String>,
     pub anti_synergy_tags: Vec<String>,
 }
@@ -41,6 +45,8 @@ pub struct AugmentRecommendation {
     pub id: String,
     pub name: String,
     pub tier: AugmentTier,
+    #[serde(default)]
+    pub icon: String,
     pub summary: String,
     pub score: f64,
     pub grade: String,

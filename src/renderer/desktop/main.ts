@@ -4,6 +4,7 @@ import type {
   AugmentTier,
   ChampionProfile
 } from '../../shared/types';
+import { createIconElement } from '../assets.js';
 
 const pillRust = document.getElementById('pill-rust')!;
 const pillOw = document.getElementById('pill-ow')!;
@@ -107,6 +108,10 @@ function renderChampionList(): void {
     const isActive = normalizeKey(champ.name) === selectedKey || normalizeKey(champ.id) === selectedKey;
     btn.className = `champ-item${isActive ? ' active' : ''}`;
 
+    const iconEl = createIconElement(champ.icon, champ.name, 'champ-icon');
+    const textWrap = document.createElement('span');
+    textWrap.className = 'champ-item-text';
+
     const nameEl = document.createElement('span');
     nameEl.className = 'champ-item-name';
     nameEl.textContent = champ.name;
@@ -115,7 +120,12 @@ function renderChampionList(): void {
     tagsEl.className = 'champ-item-tags';
     tagsEl.textContent = champ.preferredTags.join(' · ');
 
-    btn.append(nameEl, tagsEl);
+    textWrap.append(nameEl, tagsEl);
+    if (iconEl) {
+      btn.append(iconEl, textWrap);
+    } else {
+      btn.append(textWrap);
+    }
     btn.addEventListener('click', () => {
       selectedChampion = champ.name;
       renderChampionList();
@@ -174,6 +184,7 @@ function renderRecommendations(items: AugmentRecommendation[]): void {
     const title = document.createElement('div');
     title.className = 'augment-title';
 
+    const iconEl = createIconElement(item.icon, item.name, 'augment-icon');
     const badge = document.createElement('span');
     badge.className = `tier-badge ${tierClass(item.tier)}`;
     badge.textContent = item.tier;
@@ -181,7 +192,11 @@ function renderRecommendations(items: AugmentRecommendation[]): void {
     const nameSpan = document.createElement('span');
     nameSpan.textContent = item.name;
 
-    title.append(badge, nameSpan);
+    if (iconEl) {
+      title.append(iconEl, badge, nameSpan);
+    } else {
+      title.append(badge, nameSpan);
+    }
 
     const score = document.createElement('span');
     score.className = 'score-pill';

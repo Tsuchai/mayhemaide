@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,4 +14,11 @@ for (const [srcRel, destRel] of assetPairs) {
   const dest = resolve(root, destRel);
   mkdirSync(dirname(dest), { recursive: true });
   cpSync(resolve(root, srcRel), dest);
+}
+
+const iconsSrc = resolve(root, 'assets/icons');
+if (existsSync(iconsSrc)) {
+  const iconsDest = resolve(root, 'dist/renderer/assets/icons');
+  mkdirSync(dirname(iconsDest), { recursive: true });
+  cpSync(iconsSrc, iconsDest, { recursive: true });
 }

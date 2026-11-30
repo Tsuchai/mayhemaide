@@ -547,3 +547,34 @@ body {
   border-top: 1px solid var(--border-subtle);
   line-height: 1.45;
 }
+
+.champ-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.champ-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.champ-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.augment-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}

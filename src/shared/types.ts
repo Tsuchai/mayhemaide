@@ -3,6 +3,7 @@ export type AugmentTier = 'Silver' | 'Gold' | 'Prismatic';
 export interface ChampionProfile {
   id: string;
   name: string;
+  icon: string;
   preferredTags: string[];
   antiSynergyTags: string[];
 }
@@ -11,6 +12,7 @@ export interface AugmentRecommendation {
   id: string;
   name: string;
   tier: AugmentTier;
+  icon: string;
   summary: string;
   score: number;
   grade: string;

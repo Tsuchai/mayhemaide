@@ -1,4 +1,5 @@
 import type { AppStatus, AugmentRecommendation, AugmentTier } from '../../shared/types';
+import { createIconElement } from '../assets.js';
 
 const champEl = document.getElementById('hud-champion')!;
 const searchEl = document.getElementById('hud-search') as HTMLInputElement;
@@ -24,6 +25,7 @@ function renderList(items: AugmentRecommendation[]): void {
     const title = document.createElement('div');
     title.className = 'overlay-item-title';
 
+    const iconEl = createIconElement(item.icon, item.name, 'overlay-augment-icon');
     const { letter, cls } = tierMeta(item.tier);
     const tierSpan = document.createElement('span');
     tierSpan.className = `tier-char ${cls}`;
@@ -36,7 +38,11 @@ function renderList(items: AugmentRecommendation[]): void {
     const nameSpan = document.createElement('span');
     nameSpan.textContent = item.name;
 
-    title.append(tierSpan, sep, nameSpan);
+    if (iconEl) {
+      title.append(iconEl, tierSpan, sep, nameSpan);
+    } else {
+      title.append(tierSpan, sep, nameSpan);
+    }
 
     const sub = document.createElement('div');
     sub.className = 'overlay-item-sub';

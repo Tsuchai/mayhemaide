@@ -28,5 +28,6 @@ Thumbs.db
 # Notes
 notes.md
 
-# Raw DDragon / CDragon cache (regenerated via npm run sync:data)
+# Raw DDragon / CDragon cache & downloaded icons (regenerated via npm run sync:data)
 data/raw/
+assets/icons/
