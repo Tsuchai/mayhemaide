@@ -27,6 +27,17 @@ export interface ItemDefinition {
   isStarter: boolean;
 }
 
+export interface ChampionBuild {
+  championId: string;
+  championName: string;
+  isCurated: boolean;
+  boots?: ItemDefinition;
+  core: ItemDefinition[];
+  situational: ItemDefinition[];
+  totalGold: number;
+  note: string;
+}
+
 export interface AugmentRecommendation {
   id: string;
   name: string;
@@ -77,6 +88,7 @@ export interface MayhemApi {
   getStatus: () => Promise<AppStatus>;
   listChampions: () => Promise<ChampionProfile[]>;
   recommendAugments: (req: RecommendRequest) => Promise<AugmentRecommendation[]>;
+  recommendBuild: (championName: string) => Promise<ChampionBuild | null>;
   toggleOverlay: () => Promise<boolean>;
   onStatusUpdated: (callback: (status: AppStatus) => void) => () => void;
 }
@@ -85,6 +97,7 @@ export const IPC_CHANNELS = {
   GET_STATUS: 'mayhem:get-status',
   LIST_CHAMPIONS: 'mayhem:list-champions',
   RECOMMEND_AUGMENTS: 'mayhem:recommend-augments',
+  RECOMMEND_BUILD: 'mayhem:recommend-build',
   TOGGLE_OVERLAY: 'mayhem:toggle-overlay',
   STATUS_UPDATED: 'mayhem:status-updated'
 } as const;

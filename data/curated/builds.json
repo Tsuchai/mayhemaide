@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional curated generic ARAM: Mayhem build overrides per champion ID (e.g. \"brand\"). Item entries are DDragon item IDs (strings). Any champion omitted here automatically receives a tag-scored generic build from the Rust core.",
+  "builds": {}
+}

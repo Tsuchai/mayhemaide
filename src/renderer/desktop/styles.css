@@ -387,6 +387,7 @@ body {
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
 }
 
@@ -756,4 +757,242 @@ body {
   object-fit: cover;
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Generic Build Strip */
+.build-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(11, 21, 33, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 10px);
+}
+
+.build-strip.hidden {
+  display: none;
+}
+
+.build-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.build-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.build-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.build-source-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.build-source-badge.curated {
+  color: var(--gold-bright, #f0d78c);
+  border-color: rgba(214, 178, 94, 0.45);
+  background: rgba(214, 178, 94, 0.12);
+}
+
+.build-gold {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold-bright, #e6c674);
+}
+
+.build-groups {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.build-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.build-group-situational {
+  padding-left: 16px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.build-group-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.build-items-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.build-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 72px;
+}
+
+.build-item-icon-wrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 13, 20, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.build-item-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.build-item-fallback {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.build-item-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 1px 0;
+  background: rgba(6, 13, 20, 0.85);
+  color: var(--gold-bright, #e6c674);
+}
+
+.build-item-name {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  text-align: center;
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.build-note {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Build Item Hover & Rich Tooltip Popover */
+.build-item {
+  cursor: default;
+  outline: none;
+}
+
+.build-item:hover .build-item-icon-wrap,
+.build-item:focus-visible .build-item-icon-wrap {
+  border-color: var(--gold, #c8aa6e);
+  box-shadow: 0 0 0 1px rgba(200, 170, 110, 0.35), 0 4px 12px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1px);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.build-item:hover .build-item-name,
+.build-item:focus-visible .build-item-name {
+  color: var(--text-primary);
+}
+
+.item-tooltip {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: 340px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(18, 17, 38, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-tooltip.hidden {
+  display: none;
+}
+
+.item-tooltip-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b82f6;
+  line-height: 1.25;
+}
+
+.item-tooltip-summary {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f3f4f6;
+  white-space: pre-line;
+}
+
+.item-tooltip-cost {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f59e0b;
+  line-height: 1.25;
+}
+
+/* Situational group wrapped onto its own line: drop the divider and keep it wrapped */
+@container (max-width: 736px) {
+  .build-group-situational {
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* Narrow: core build in centered rows of 3 (3x3 with situational) */
+@container (max-width: 480px) {
+  .build-group {
+    width: 100%;
+    align-items: center;
+  }
+  .build-items-row {
+    justify-content: center;
+    max-width: 248px;
+  }
 }

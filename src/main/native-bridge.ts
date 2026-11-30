@@ -1,6 +1,7 @@
 import path from 'node:path';
 import type {
   AugmentRecommendation,
+  ChampionBuild,
   ChampionProfile,
   LiveMatchSnapshot,
   RecommendRequest
@@ -16,6 +17,7 @@ interface MayhemCoreModule {
     alreadyPickedTags?: string[] | null,
     availabilityFilter?: string | null
   ) => AugmentRecommendation[];
+  recommendBuild: (championName: string) => ChampionBuild;
   parseLiveClientSnapshot: (rawJson: string) => LiveMatchSnapshot;
 }
 
@@ -72,6 +74,13 @@ export class NativeBridge {
       req.alreadyPickedTags ?? null,
       req.availabilityFilter ?? null
     );
+  }
+
+  public recommendBuild(championName: string): ChampionBuild | null {
+    if (!this.core) {
+      return null;
+    }
+    return this.core.recommendBuild(championName);
   }
 
   public parseLiveClientSnapshot(rawJson: string): LiveMatchSnapshot | null {
