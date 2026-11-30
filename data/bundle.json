@@ -1,6 +1,6 @@
 {
   "version": "offline",
-  "generated_at": "2026-11-30T06:16:54.509Z",
+  "generated_at": "2026-11-30T07:15:53.045Z",
   "champions": [
     {
       "id": "aatrox",
@@ -6705,6 +6705,4933 @@
       "allowed_champions": [],
       "excluded_champions": [],
       "warnings": []
+    }
+  ],
+  "items": [
+    {
+      "id": "8020",
+      "name": "Abyssal Mask",
+      "icon": "items/8020.png",
+      "summary": "350 Health 45 Magic Resist 15 Ability Haste Unmake Nearby enemy champions take 12% more magic damage .",
+      "gold_total": 2650,
+      "gold_base": 1000,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "magicresist",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "1057"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2522",
+      "name": "Actualizer",
+      "icon": "items/2522.png",
+      "summary": "90 Ability Power 300 Mana 10 Ability Haste Mana Made Real (0s) For 8 seconds, your mana is Empowered. While Empowered, your spells cost 100% more Mana, you gain increased Ability damage, Shielding, and Healing, and your basic ability cooldowns progress 30% faster.",
+      "gold_total": 2800,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "3802",
+        "1026"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3113",
+      "name": "Aether Wisp",
+      "icon": "items/3113.png",
+      "summary": "Increases Ability Power and Move Speed",
+      "gold_total": 900,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap",
+        "movement"
+      ],
+      "from_items": [
+        "1052"
+      ],
+      "into_items": [
+        "123430",
+        "3100",
+        "2065",
+        "3087",
+        "3504",
+        "4629",
+        "4646"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1052",
+      "name": "Amplifying Tome",
+      "icon": "items/1052.png",
+      "summary": "Slightly increases Ability Power",
+      "gold_total": 400,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ap"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3113",
+        "2421",
+        "2420",
+        "3145",
+        "124011",
+        "3916",
+        "3147",
+        "3146",
+        "3802",
+        "4005",
+        "2508",
+        "3108",
+        "3116",
+        "3124",
+        "4630",
+        "4628",
+        "4632",
+        "4642"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3003",
+      "name": "Archangel's Staff",
+      "icon": "items/3003.png",
+      "summary": "Increases Ability Power based on maximum Mana",
+      "gold_total": 2900,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "3070",
+        "3802",
+        "3108"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3504",
+      "name": "Ardent Censer",
+      "icon": "items/3504.png",
+      "summary": "Shield and heal effects on other units grant both of you Attack Speed and their attacks deal additional on-hit magic damage.",
+      "gold_total": 2200,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "attack-speed",
+        "mana",
+        "movement",
+        "on-hit"
+      ],
+      "from_items": [
+        "3113",
+        "3114"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3039",
+      "name": "Atma's Reckoning",
+      "icon": "items/3039.png",
+      "summary": "700 Health 20% Critical Strike Chance 10 Ability Haste Big Hands Gain 0-30% Critical Strike Chance, scaling with your bonus Health .",
+      "gold_total": 2900,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "crit",
+        "tank"
+      ],
+      "from_items": [
+        "1011",
+        "1018",
+        "1011"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6696",
+      "name": "Axiom Arc",
+      "icon": "items/6696.png",
+      "summary": "55 Attack Damage 18 Lethality 20 Ability Haste Flux When a champion that you damaged within 3 seconds dies, refund some of your Ultimate Ability's total cooldown.",
+      "gold_total": 2750,
+      "gold_base": 363,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "armor-pen",
+        "lethality"
+      ],
+      "from_items": [
+        "2020",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1038",
+      "name": "B. F. Sword",
+      "icon": "items/1038.png",
+      "summary": "Greatly increases Attack Damage",
+      "gold_total": 1300,
+      "gold_base": 1300,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3031",
+        "3032",
+        "3072",
+        "3095"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6660",
+      "name": "Bami's Cinder",
+      "icon": "items/6660.png",
+      "summary": "150 Health 5 Ability Haste Immolate After taking or dealing damage, deal magic damage to nearby enemies for 3 seconds.",
+      "gold_total": 900,
+      "gold_base": 250,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "tank"
+      ],
+      "from_items": [
+        "1028",
+        "2022"
+      ],
+      "into_items": [
+        "3068",
+        "6664"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4642",
+      "name": "Bandleglass Mirror",
+      "icon": "items/4642.png",
+      "summary": "20 Ability Power 100% Base Mana Regen 10 Ability Haste",
+      "gold_total": 900,
+      "gold_base": 50,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "1004",
+        "1052",
+        "2022"
+      ],
+      "into_items": [
+        "2065",
+        "6620",
+        "4005",
+        "6617"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2524",
+      "name": "Bandlepipes",
+      "icon": "items/2524.png",
+      "summary": "200 Health 15 Ability Haste 20 Armor 20 Magic Resist Fanfare Slowing or Immobilizing an enemy champion grants Fanfare for seconds. Fanfare grants you 20 Move Speed . While you have Fanfare, nearby allies, including yourself, gain Attack Speed .",
+      "gold_total": 2300,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "attack-speed",
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "1029",
+        "1033"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3102",
+      "name": "Banshee's Veil",
+      "icon": "items/3102.png",
+      "summary": "Periodically blocks enemy abilities",
+      "gold_total": 3000,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "tank"
+      ],
+      "from_items": [
+        "1058",
+        "4632"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3006",
+      "name": "Berserker's Greaves",
+      "icon": "items/3006.png",
+      "summary": "Enhances Move Speed and Attack Speed",
+      "gold_total": 1100,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "attack-speed",
+        "boots"
+      ],
+      "from_items": [
+        "1001",
+        "1042",
+        "1042"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "3071",
+      "name": "Black Cleaver",
+      "icon": "items/3071.png",
+      "summary": "Dealing physical damage to enemy champions reduces their Armor",
+      "gold_total": 3000,
+      "gold_base": 225,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "armor-pen",
+        "movement",
+        "on-hit",
+        "tank"
+      ],
+      "from_items": [
+        "3044",
+        "3067",
+        "1037"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2503",
+      "name": "Blackfire Torch",
+      "icon": "items/2503.png",
+      "summary": "80 Ability Power 600 Mana 20 Ability Haste Baleful Blaze Damaging Abilities deals bonus magic damage for 3 seconds. Blackfire For each enemy champion, epic and large monster affected by your Baleful Blaze , gain 4% Ability Power .",
+      "gold_total": 2800,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "3802",
+        "2508"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3153",
+      "name": "Blade of The Ruined King",
+      "icon": "items/3153.png",
+      "summary": "Deals damage based on target's Health, can steal Move Speed",
+      "gold_total": 3200,
+      "gold_base": 725,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "attack-speed",
+        "cc",
+        "on-hit",
+        "sustain"
+      ],
+      "from_items": [
+        "1053",
+        "1043",
+        "1037"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1026",
+      "name": "Blasting Wand",
+      "icon": "items/1026.png",
+      "summary": "Moderately increases Ability Power",
+      "gold_total": 850,
+      "gold_base": 850,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ap"
+      ],
+      "from_items": [],
+      "into_items": [
+        "2522",
+        "3100",
+        "3135",
+        "3165",
+        "3115",
+        "2510",
+        "3116",
+        "3118",
+        "6621",
+        "6657"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4630",
+      "name": "Blighting Jewel",
+      "icon": "items/4630.png",
+      "summary": "25 Ability Power 13% Magic Penetration",
+      "gold_total": 1100,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap",
+        "magic-pen"
+      ],
+      "from_items": [
+        "1052"
+      ],
+      "into_items": [
+        "3135",
+        "3137"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "8010",
+      "name": "Bloodletter's Curse",
+      "icon": "items/8010.png",
+      "summary": "65 Ability Power 400 Health 15 Ability Haste Vile Decay Dealing magic damage with abilities or passives to champions reduces their Magic Resist by 7.5% for 6 seconds. (Stacks 4 times).",
+      "gold_total": 2900,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "magic-pen",
+        "tank"
+      ],
+      "from_items": [
+        "3147",
+        "3108"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3072",
+      "name": "Bloodthirster",
+      "icon": "items/3072.png",
+      "summary": "Grants Attack Damage, Life Steal and Life Steal now overheals",
+      "gold_total": 3400,
+      "gold_base": 325,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "sustain"
+      ],
+      "from_items": [
+        "1038",
+        "1037",
+        "1053"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1001",
+      "name": "Boots",
+      "icon": "items/1001.png",
+      "summary": "Slightly increases Move Speed",
+      "gold_total": 300,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "boots"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3047",
+        "3008",
+        "3006",
+        "3009",
+        "3020",
+        "3111",
+        "3158"
+      ],
+      "is_completed": false,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "3009",
+      "name": "Boots of Swiftness",
+      "icon": "items/3009.png",
+      "summary": "Enhances Move Speed and reduces the effect of slows",
+      "gold_total": 1000,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "boots"
+      ],
+      "from_items": [
+        "1001"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "3076",
+      "name": "Bramble Vest",
+      "icon": "items/3076.png",
+      "summary": "30 Armor Thorns When hit by an Attack, deal magic damage to the attacker and apply 40% Wounds for 3 seconds if they are a champion.",
+      "gold_total": 800,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [
+        "1029",
+        "1029"
+      ],
+      "into_items": [
+        "3075"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2141",
+      "name": "Cappa Juice",
+      "icon": "items/2141.png",
+      "summary": "Helps you get on a head. Active - Consume: This juice does nothing.",
+      "gold_total": 300,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad",
+        "consumable"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3803",
+      "name": "Catalyst of Aeons",
+      "icon": "items/3803.png",
+      "summary": "300 Health 375 Mana Eternity Restores 10% of the damage taken from champions as Mana . Casting an Ability heals for 25% of Mana spent.",
+      "gold_total": 1300,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "mana",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "1028",
+        "1028",
+        "1027"
+      ],
+      "into_items": [
+        "6657"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3133",
+      "name": "Caulfield's Warhammer",
+      "icon": "items/3133.png",
+      "summary": "Attack Damage and Cooldown Reduction",
+      "gold_total": 1050,
+      "gold_base": 100,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "ad"
+      ],
+      "from_items": [
+        "1036",
+        "2022",
+        "1036"
+      ],
+      "into_items": [
+        "6333",
+        "126697",
+        "3156",
+        "2517",
+        "3004",
+        "3508",
+        "3074",
+        "3179",
+        "6609",
+        "6610",
+        "6692",
+        "6694",
+        "6696"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1031",
+      "name": "Chain Vest",
+      "icon": "items/1031.png",
+      "summary": "Greatly increases Armor",
+      "gold_total": 800,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [
+        "1029"
+      ],
+      "into_items": [
+        "3742",
+        "3068",
+        "3109",
+        "2502",
+        "3075",
+        "6665",
+        "6662"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6609",
+      "name": "Chempunk Chainsword",
+      "icon": "items/6609.png",
+      "summary": "45 Attack Damage 450 Health 15 Ability Haste Hackshorn Dealing physical damage applies 40% Wounds to enemy champions for 3 seconds.",
+      "gold_total": 3000,
+      "gold_base": 250,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "3123",
+        "1011",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1018",
+      "name": "Cloak of Agility",
+      "icon": "items/1018.png",
+      "summary": "Increases critical strike chance",
+      "gold_total": 600,
+      "gold_base": 600,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "crit"
+      ],
+      "from_items": [],
+      "into_items": [
+        "123430",
+        "3031",
+        "3086",
+        "6670",
+        "3033",
+        "3039",
+        "3508",
+        "3095",
+        "6676"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1029",
+      "name": "Cloth Armor",
+      "icon": "items/1029.png",
+      "summary": "Slightly increases Armor",
+      "gold_total": 300,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [
+        "2421",
+        "2420",
+        "1031",
+        "2019",
+        "3047",
+        "3024",
+        "3050",
+        "2524",
+        "3076",
+        "3082",
+        "3190"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4629",
+      "name": "Cosmic Drive",
+      "icon": "items/4629.png",
+      "summary": "Massive amounts of Cooldown Reduction",
+      "gold_total": 3000,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "3113",
+        "3108"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3137",
+      "name": "Cryptbloom",
+      "icon": "items/3137.png",
+      "summary": "Activate to remove all debuffs and grant massive Move Speed",
+      "gold_total": 3000,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "magic-pen"
+      ],
+      "from_items": [
+        "4630",
+        "3108",
+        "3108"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3801",
+      "name": "Crystalline Bracer",
+      "icon": "items/3801.png",
+      "summary": "Grants Health and Health Regen",
+      "gold_total": 800,
+      "gold_base": 100,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "1028",
+        "1006"
+      ],
+      "into_items": [
+        "3084",
+        "3083"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1042",
+      "name": "Dagger",
+      "icon": "items/1042.png",
+      "summary": "Slightly increases Attack Speed",
+      "gold_total": 250,
+      "gold_base": 250,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "attack-speed"
+      ],
+      "from_items": [],
+      "into_items": [
+        "1043",
+        "3086",
+        "2510",
+        "3006",
+        "3046",
+        "3051",
+        "3073",
+        "3144",
+        "6631",
+        "6675"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6621",
+      "name": "Dawncore",
+      "icon": "items/6621.png",
+      "summary": "45 Ability Power 16% Heal and Shield Power 100% Base Mana Regen First Light Gain 2% Heal and Shield Power and 15 Ability Power per 100% Base Mana Regen.",
+      "gold_total": 2500,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "heal-shield",
+        "mana"
+      ],
+      "from_items": [
+        "1026",
+        "3114",
+        "3114"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3742",
+      "name": "Dead Man's Plate",
+      "icon": "items/3742.png",
+      "summary": "Build momentum as you move around then smash into enemies.",
+      "gold_total": 2900,
+      "gold_base": 900,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "cc",
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "3066",
+        "1028",
+        "1031"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6333",
+      "name": "Death's Dance",
+      "icon": "items/6333.png",
+      "summary": "60 Attack Damage 50 Armor 15 Ability Haste Ignore Pain A percentage of damage taken is dealt to you over 3 seconds instead. Defy When a champion that you damaged within 3 seconds dies, cleanse Ignore Pain's remaining damage and restore Health over 2 seconds.",
+      "gold_total": 3300,
+      "gold_base": 275,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "2019",
+        "1037",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1055",
+      "name": "Doran's Blade",
+      "icon": "items/1055.png",
+      "summary": "Good starting item for attackers",
+      "gold_total": 450,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad",
+        "lane",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "1086",
+      "name": "Doran's Bow",
+      "icon": "items/1086.png",
+      "summary": "7 Attack Damage 15% Attack Speed 1.5% Omnivamp",
+      "gold_total": 400,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad",
+        "attack-speed",
+        "lane",
+        "sustain"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "1120",
+      "name": "Doran's Helm",
+      "icon": "items/1120.png",
+      "summary": "150 Health 8 Armor 8 Magic Resist Helping Hand Attacks deal 5 bonus physical damage to minions.",
+      "gold_total": 450,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "lane",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "1056",
+      "name": "Doran's Ring",
+      "icon": "items/1056.png",
+      "summary": "Good starting item for casters",
+      "gold_total": 400,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ap",
+        "lane",
+        "mana",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "1054",
+      "name": "Doran's Shield",
+      "icon": "items/1054.png",
+      "summary": "Good defensive starting item",
+      "gold_total": 450,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "lane",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "2510",
+      "name": "Dusk and Dawn",
+      "icon": "items/2510.png",
+      "summary": "300 Health 60 Ability Power 20 Ability Haste 20% Attack Speed Spellblade (0s) After using an Ability, your next Attack deals bonus magic damage and heals you for On-Hit and then applies On-Hit effects an additional time.",
+      "gold_total": 3100,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "attack-speed",
+        "on-hit",
+        "tank"
+      ],
+      "from_items": [
+        "3057",
+        "1026",
+        "3067",
+        "1042"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6620",
+      "name": "Echoes of Helia",
+      "icon": "items/6620.png",
+      "summary": "Damage low-health enemies to trigger a cursed explosion, dealing damage and slowing nearby foes",
+      "gold_total": 2200,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "4642"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6692",
+      "name": "Eclipse",
+      "icon": "items/6692.png",
+      "summary": "60 Attack Damage 15 Ability Haste Ever Rising Moon Hitting a champion with 2 separate Attacks or Abilities within 2 seconds grants you a Shield for 2 seconds.",
+      "gold_total": 2900,
+      "gold_base": 625,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad"
+      ],
+      "from_items": [
+        "3133",
+        "1037",
+        "1036"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3814",
+      "name": "Edge of Night",
+      "icon": "items/3814.png",
+      "summary": "Periodically blocks enemy abilities",
+      "gold_total": 3000,
+      "gold_base": 850,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "tank"
+      ],
+      "from_items": [
+        "3134",
+        "2021"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2138",
+      "name": "Elixir of Iron",
+      "icon": "items/2138.png",
+      "summary": "Temporarily increases defenses. Leaves a trail for allies to follow.",
+      "gold_total": 500,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "consumable",
+        "movement",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2139",
+      "name": "Elixir of Sorcery",
+      "icon": "items/2139.png",
+      "summary": "Temporarily grants Ability Power and Bonus Damage to champions and turrets.",
+      "gold_total": 500,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ap",
+        "consumable",
+        "mana"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2140",
+      "name": "Elixir of Wrath",
+      "icon": "items/2140.png",
+      "summary": "Temporarily grants Attack Damage and heals you when dealing physical damage to champions.",
+      "gold_total": 500,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad",
+        "consumable",
+        "sustain"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2517",
+      "name": "Endless Hunger",
+      "icon": "items/2517.png",
+      "summary": "65 Attack Damage 5% Omnivamp 20% Tenacity Famine Gain Ability Haste based on your Bonus AD. Feast When a champion that you damaged recently dies, gain Omnivamp for a moderate duration.",
+      "gold_total": 3100,
+      "gold_base": 825,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "sustain",
+        "tenacity"
+      ],
+      "from_items": [
+        "3133",
+        "1037",
+        "1036"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3508",
+      "name": "Essence Reaver",
+      "icon": "items/3508.png",
+      "summary": "50 Attack Damage 20 Ability Haste 25% Critical Strike Chance Spellblade After using an Ability, your next Attack deals bonus physical damage and grants Mana On-Hit .",
+      "gold_total": 3050,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "crit",
+        "mana",
+        "on-hit"
+      ],
+      "from_items": [
+        "3057",
+        "3133",
+        "1018"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3123",
+      "name": "Executioner's Calling",
+      "icon": "items/3123.png",
+      "summary": "Overcomes enemies with high health gain",
+      "gold_total": 800,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad"
+      ],
+      "from_items": [
+        "1036"
+      ],
+      "into_items": [
+        "3033",
+        "6609"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3073",
+      "name": "Experimental Hexplate",
+      "icon": "items/3073.png",
+      "summary": "Increases maximum Mana as Mana is spent",
+      "gold_total": 3000,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "attack-speed",
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "2021",
+        "1042",
+        "3044"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1004",
+      "name": "Faerie Charm",
+      "icon": "items/1004.png",
+      "summary": "Slightly increases Mana Regen",
+      "gold_total": 200,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "mana"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3114",
+        "4642"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3363",
+      "name": "Farsight Alteration",
+      "icon": "items/3363.png",
+      "summary": "Grants increased range and reveals the targetted area",
+      "gold_total": 0,
+      "gold_base": 0,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "active",
+        "trinket",
+        "vision"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2508",
+      "name": "Fated Ashes",
+      "icon": "items/2508.png",
+      "summary": "30 Ability Power Inflame Damaging Abilities deal 15 bonus magic damage over 3 seconds. Deals an additional 45 magic damage to monsters.",
+      "gold_total": 900,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap",
+        "burn"
+      ],
+      "from_items": [
+        "1052"
+      ],
+      "into_items": [
+        "2503",
+        "6653"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2512",
+      "name": "Fiendhunter Bolts",
+      "icon": "items/2512.png",
+      "summary": "45% Attack Speed 25% Critical Strike Chance 4% Move Speed Night Vigil Gain 30 Ultimate Ability Haste. Opening Barrage After casting your Ultimate, your next 3 basic attacks gain 50% Attack Speed and Critically Strike for 80% of your normal Critical Strike damage for 8 seconds. If an attack would already Critically Strike, instead it deals 15% bonus true damage .",
+      "gold_total": 2650,
+      "gold_base": 850,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "attack-speed",
+        "crit",
+        "movement"
+      ],
+      "from_items": [
+        "3086",
+        "3144"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3108",
+      "name": "Fiendish Codex",
+      "icon": "items/3108.png",
+      "summary": "Increases Ability Power and Cooldown Reduction",
+      "gold_total": 850,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "ap"
+      ],
+      "from_items": [
+        "1052",
+        "2022"
+      ],
+      "into_items": [
+        "123430",
+        "3115",
+        "3003",
+        "3107",
+        "3137",
+        "8010",
+        "6616",
+        "4628",
+        "4629",
+        "4633"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3114",
+      "name": "Forbidden Idol",
+      "icon": "items/3114.png",
+      "summary": "Increases Heal and Shield Power, Mana Regeneration, and Cooldown Reduction",
+      "gold_total": 600,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "heal-shield",
+        "mana"
+      ],
+      "from_items": [
+        "1004"
+      ],
+      "into_items": [
+        "124011",
+        "2526",
+        "3107",
+        "3222",
+        "3504",
+        "6616",
+        "6621"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4401",
+      "name": "Force of Nature",
+      "icon": "items/4401.png",
+      "summary": "Move Speed, Magic Resist, and max Health Regeneration",
+      "gold_total": 2800,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "1057",
+        "1028",
+        "3066"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3110",
+      "name": "Frozen Heart",
+      "icon": "items/3110.png",
+      "summary": "Massively increases Armor and slows enemy basic attacks",
+      "gold_total": 2500,
+      "gold_base": 600,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "aura",
+        "mana",
+        "tank"
+      ],
+      "from_items": [
+        "3082",
+        "3024"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1011",
+      "name": "Giant's Belt",
+      "icon": "items/1011.png",
+      "summary": "Greatly increases Health",
+      "gold_total": 900,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [
+        "1028"
+      ],
+      "into_items": [
+        "3084",
+        "2525",
+        "3039",
+        "3083",
+        "3116",
+        "3119",
+        "3143",
+        "3748",
+        "6665",
+        "6609"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3024",
+      "name": "Glacial Buckler",
+      "icon": "items/3024.png",
+      "summary": "Increases Armor and Cooldown Reduction",
+      "gold_total": 900,
+      "gold_base": 50,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "mana",
+        "tank"
+      ],
+      "from_items": [
+        "1029",
+        "1027",
+        "2022"
+      ],
+      "into_items": [
+        "3110"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2022",
+      "name": "Glowing Mote",
+      "icon": "items/2022.png",
+      "summary": "5 Ability Haste",
+      "gold_total": 250,
+      "gold_base": 250,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ability-haste"
+      ],
+      "from_items": [],
+      "into_items": [
+        "2020",
+        "3024",
+        "3133",
+        "3802",
+        "3067",
+        "3057",
+        "3108",
+        "3158",
+        "4642",
+        "6660"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3008",
+      "name": "Gluttonous Greaves",
+      "icon": "items/3008.png",
+      "summary": "Increases Attack Damage based on maximum Mana",
+      "gold_total": 1100,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "boots",
+        "sustain"
+      ],
+      "from_items": [
+        "1001"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "994403",
+      "name": "Golden Spatula",
+      "icon": "items/994403.png",
+      "summary": "90 Attack Damage 110 Ability Power 40% Attack Speed 15% Critical Strike Chance 200 Health 20 Armor 20 Magic Resist 200 Mana 20 Ability Haste 10% Move Speed 10% Life Steal 50% Base Health Regen 100% Base Mana Regen Doing Something You are permanently On Fire! \"It must do something... Declined, it does EVERYTHING\"",
+      "gold_total": 2500,
+      "gold_base": 2500,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "ap",
+        "attack-speed",
+        "crit",
+        "mana",
+        "movement",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3177",
+      "name": "Guardian's Blade",
+      "icon": "items/3177.png",
+      "summary": "Good starting item for attackers",
+      "gold_total": 950,
+      "gold_base": 950,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "lane",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "3184",
+      "name": "Guardian's Hammer",
+      "icon": "items/3184.png",
+      "summary": "Good starting item for attackers",
+      "gold_total": 950,
+      "gold_base": 950,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad",
+        "lane",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "2051",
+      "name": "Guardian's Horn",
+      "icon": "items/2051.png",
+      "summary": "Good starting item for tanks",
+      "gold_total": 950,
+      "gold_base": 950,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "lane",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "3112",
+      "name": "Guardian's Orb",
+      "icon": "items/3112.png",
+      "summary": "Good starting item for mages",
+      "gold_total": 950,
+      "gold_base": 950,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ap",
+        "lane",
+        "mana",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "3124",
+      "name": "Guinsoo's Rageblade",
+      "icon": "items/3124.png",
+      "summary": "30 Attack Damage 30 Ability Power 25% Attack Speed Wrath Attacks deal 30 bonus magic damage On-Hit . Seething Strike Attacks grant 8% Attack Speed for 4 seconds. (stacks 4 times). While fully stacked, every third Attack applies On-Hit effects twice.",
+      "gold_total": 3000,
+      "gold_base": 1025,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "ap",
+        "attack-speed",
+        "on-hit"
+      ],
+      "from_items": [
+        "1052",
+        "1043",
+        "1037"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3147",
+      "name": "Haunting Guise",
+      "icon": "items/3147.png",
+      "summary": "Deals additional physical damage when ambushing enemies",
+      "gold_total": 1300,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap",
+        "tank"
+      ],
+      "from_items": [
+        "1052",
+        "1028"
+      ],
+      "into_items": [
+        "8010",
+        "4633",
+        "6653"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2003",
+      "name": "Health Potion",
+      "icon": "items/2003.png",
+      "summary": "Consume to restore Health over time",
+      "gold_total": 50,
+      "gold_base": 50,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "consumable",
+        "jungle",
+        "lane",
+        "sustain"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "3051",
+      "name": "Hearthbound Axe",
+      "icon": "items/3051.png",
+      "summary": "20 Attack Damage 20% Attack Speed",
+      "gold_total": 1200,
+      "gold_base": 250,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "attack-speed"
+      ],
+      "from_items": [
+        "1036",
+        "1042",
+        "1036"
+      ],
+      "into_items": [
+        "3078",
+        "3302",
+        "6672"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3084",
+      "name": "Heartsteel",
+      "icon": "items/3084.png",
+      "summary": "Restores Health on kill or assist",
+      "gold_total": 3000,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "1011",
+        "3801",
+        "1011"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "223084",
+      "name": "Heartsteel",
+      "icon": "items/223084.png",
+      "summary": "700 Health Colossal Consumption (0s) per target Charge up a powerful attack against a champion over time while near them. The charged attack deals bonus physical damage and grants permanent max Health. Goliath Gain increased size based on Total Health.",
+      "gold_total": 2500,
+      "gold_base": 2500,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3155",
+      "name": "Hexdrinker",
+      "icon": "items/3155.png",
+      "summary": "Increases Attack Damage and Magic Resist",
+      "gold_total": 1300,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "1036",
+        "1033",
+        "1036"
+      ],
+      "into_items": [
+        "3156"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2523",
+      "name": "Hexoptics C44",
+      "icon": "items/2523.png",
+      "summary": "55 Attack Damage 25% Critical Strike Chance Magnification Deal up to 10% increased damage with Attacks, based on how far away the enemy is (max damage at 500 range). Arcane Aim When a champion that you damaged within 3 seconds dies, gain 100 additional attack range for 8 seconds.",
+      "gold_total": 2800,
+      "gold_base": 275,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "crit"
+      ],
+      "from_items": [
+        "1037",
+        "6670",
+        "1036"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3145",
+      "name": "Hextech Alternator",
+      "icon": "items/3145.png",
+      "summary": "Increases Ability Power. Deal bonus magic damage on attack periodically.",
+      "gold_total": 1100,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap"
+      ],
+      "from_items": [
+        "1052",
+        "1052"
+      ],
+      "into_items": [
+        "4645",
+        "3146",
+        "6655",
+        "3152",
+        "4646"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3146",
+      "name": "Hextech Gunblade",
+      "icon": "items/3146.png",
+      "summary": "Increases Attack Damage and Ability Power, activate to slow a target",
+      "gold_total": 3000,
+      "gold_base": 600,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "active",
+        "ad",
+        "ap",
+        "sustain"
+      ],
+      "from_items": [
+        "1053",
+        "3145",
+        "1052"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3152",
+      "name": "Hextech Rocketbelt",
+      "icon": "items/3152.png",
+      "summary": "Activate to dash forward and unleash a fiery explosion",
+      "gold_total": 2650,
+      "gold_base": 350,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "ap",
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "3145",
+        "3067",
+        "1028"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6664",
+      "name": "Hollow Radiance",
+      "icon": "items/6664.png",
+      "summary": "Immobilize enemies to gain a shield. Activate to run faster at opponents.",
+      "gold_total": 2800,
+      "gold_base": 650,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "aura",
+        "magicresist",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "6660",
+        "3211"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4628",
+      "name": "Horizon Focus",
+      "icon": "items/4628.png",
+      "summary": "Immobilizing a champion causes lightning to strike them",
+      "gold_total": 2700,
+      "gold_base": 600,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap"
+      ],
+      "from_items": [
+        "3108",
+        "3108",
+        "1052"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "126697",
+      "name": "Hubris",
+      "icon": "items/126697.png",
+      "summary": "55 Attack Damage 18 Lethality 10 Ability Haste Eminence Gain temporary AD based on champion kills on kill.",
+      "gold_total": 2950,
+      "gold_base": 900,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "ad",
+        "armor-pen",
+        "lethality"
+      ],
+      "from_items": [
+        "3134",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3181",
+      "name": "Hullbreaker",
+      "icon": "items/3181.png",
+      "summary": "40 Attack Damage 500 Health 4% Move Speed Skipper Every fifth Attack against champions and epic monsters deals bonus physical damage , increased against Structures. Boarding Party Nearby allied siege and super minions gain Armor and Magic Resist .",
+      "gold_total": 3000,
+      "gold_base": 175,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "2021",
+        "3066",
+        "1037"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6662",
+      "name": "Iceborn Gauntlet",
+      "icon": "items/6662.png",
+      "summary": "High Magic Resist.Passively slow nearby enemies. When spells are cast near you, release a wave of energy that damages and slows.",
+      "gold_total": 2900,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "cc",
+        "on-hit",
+        "tank"
+      ],
+      "from_items": [
+        "3057",
+        "1028",
+        "1031"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6673",
+      "name": "Immortal Shieldbow",
+      "icon": "items/6673.png",
+      "summary": "55 Attack Damage 25% Critical Strike Chance Lifeline Taking damage that would reduce your Health below 30% grants a Shield for 3 seconds.",
+      "gold_total": 3000,
+      "gold_base": 825,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "crit"
+      ],
+      "from_items": [
+        "1037",
+        "6670"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4005",
+      "name": "Imperial Mandate",
+      "icon": "items/4005.png",
+      "summary": "Defer damage until later.",
+      "gold_total": 2400,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "1052",
+        "4642",
+        "1052"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3031",
+      "name": "Infinity Edge",
+      "icon": "items/3031.png",
+      "summary": "Massively enhances critical strikes",
+      "gold_total": 3500,
+      "gold_base": 725,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "crit"
+      ],
+      "from_items": [
+        "1038",
+        "1037",
+        "1018"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3158",
+      "name": "Ionian Boots of Lucidity",
+      "icon": "items/3158.png",
+      "summary": "Increases Move Speed and Cooldown Reduction",
+      "gold_total": 900,
+      "gold_base": 350,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "boots"
+      ],
+      "from_items": [
+        "1001",
+        "2022"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "6665",
+      "name": "Jak'Sho, The Protean",
+      "icon": "items/6665.png",
+      "summary": "350 Health 45 Armor 45 Magic Resist Voidborn Resilience After 5 seconds of champion combat, increase your bonus Armor and Magic Resist by 30% until end of combat.",
+      "gold_total": 3200,
+      "gold_base": 650,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "magicresist",
+        "tank"
+      ],
+      "from_items": [
+        "1011",
+        "1031",
+        "1057"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2504",
+      "name": "Kaenic Rookern",
+      "icon": "items/2504.png",
+      "summary": "400 Health 80 Magic Resist 100% Base Health Regen Magebane After not taking magic damage for 15 seconds, gain a magic shield .",
+      "gold_total": 2900,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "3211",
+        "1057"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3067",
+      "name": "Kindlegem",
+      "icon": "items/3067.png",
+      "summary": "Increases Health and Cooldown Reduction",
+      "gold_total": 800,
+      "gold_base": 150,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "tank"
+      ],
+      "from_items": [
+        "1028",
+        "2022"
+      ],
+      "into_items": [
+        "3071",
+        "8020",
+        "124011",
+        "3165",
+        "6620",
+        "3050",
+        "3109",
+        "2502",
+        "2510",
+        "2524",
+        "2525",
+        "6617",
+        "3065",
+        "3152",
+        "3119",
+        "3190",
+        "3222",
+        "4629"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3109",
+      "name": "Knight's Vow",
+      "icon": "items/3109.png",
+      "summary": "Partner with an ally to protect each other",
+      "gold_total": 2300,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "aura",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "1031",
+        "1006"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6672",
+      "name": "Kraken Slayer",
+      "icon": "items/6672.png",
+      "summary": "45 Attack Damage 40% Attack Speed 4% Move Speed Bring It Down Every third Attack deals bonus physical damage On-Hit , increased based on their missing Health.",
+      "gold_total": 3000,
+      "gold_base": 325,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "attack-speed",
+        "movement",
+        "on-hit"
+      ],
+      "from_items": [
+        "6690",
+        "3051",
+        "1043"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3035",
+      "name": "Last Whisper",
+      "icon": "items/3035.png",
+      "summary": "Overcomes enemies with high Armor",
+      "gold_total": 1450,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "armor-pen"
+      ],
+      "from_items": [
+        "1036",
+        "1036"
+      ],
+      "into_items": [
+        "3033",
+        "3036",
+        "6694"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6653",
+      "name": "Liandry's Torment",
+      "icon": "items/6653.png",
+      "summary": "Charge up in combat to deal high damage over time, especially against durable enemies",
+      "gold_total": 3000,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "tank"
+      ],
+      "from_items": [
+        "3147",
+        "2508"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3100",
+      "name": "Lich Bane",
+      "icon": "items/3100.png",
+      "summary": "Grants a bonus to next attack after spell cast",
+      "gold_total": 2900,
+      "gold_base": 250,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "movement",
+        "on-hit"
+      ],
+      "from_items": [
+        "3057",
+        "3113",
+        "1026"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4003",
+      "name": "Lifeline",
+      "icon": "items/4003.png",
+      "summary": "Marks the ground, and returns you there after a few moments",
+      "gold_total": 1600,
+      "gold_base": 475,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "movement"
+      ],
+      "from_items": [
+        "6690",
+        "1036"
+      ],
+      "into_items": [
+        "4004"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3190",
+      "name": "Locket of the Iron Solari",
+      "icon": "items/3190.png",
+      "summary": "Activate to shield nearby allies from damage",
+      "gold_total": 2200,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "aura",
+        "magicresist",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "1029",
+        "1033"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1036",
+      "name": "Long Sword",
+      "icon": "items/1036.png",
+      "summary": "Slightly increases Attack Damage",
+      "gold_total": 350,
+      "gold_base": 350,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad",
+        "lane"
+      ],
+      "from_items": [],
+      "into_items": [
+        "1053",
+        "4003",
+        "2019",
+        "2021",
+        "3077",
+        "6670",
+        "3133",
+        "2517",
+        "3142",
+        "3004",
+        "2523",
+        "3032",
+        "3035",
+        "3044",
+        "3051",
+        "3155",
+        "6690",
+        "3123",
+        "3134",
+        "6699",
+        "6692"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "3036",
+      "name": "Lord Dominik's Regards",
+      "icon": "items/3036.png",
+      "summary": "Overcomes enemies with high health and armor",
+      "gold_total": 3300,
+      "gold_base": 550,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "crit"
+      ],
+      "from_items": [
+        "3035",
+        "6670"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3802",
+      "name": "Lost Chapter",
+      "icon": "items/3802.png",
+      "summary": "Restores Mana upon levelling up.",
+      "gold_total": 1200,
+      "gold_base": 250,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "1052",
+        "1027",
+        "2022"
+      ],
+      "into_items": [
+        "2522",
+        "3003",
+        "6655",
+        "2503",
+        "3118"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6655",
+      "name": "Luden's Echo",
+      "icon": "items/6655.png",
+      "summary": "High burst damage, good against fragile foes",
+      "gold_total": 2750,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "3802",
+        "3145"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3118",
+      "name": "Malignance",
+      "icon": "items/3118.png",
+      "summary": "Partner with an ally to protect each other",
+      "gold_total": 2700,
+      "gold_base": 650,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "3802",
+        "1026"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3004",
+      "name": "Manamune",
+      "icon": "items/3004.png",
+      "summary": "Increases Attack Damage based on maximum Mana",
+      "gold_total": 2900,
+      "gold_base": 1100,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "mana",
+        "on-hit"
+      ],
+      "from_items": [
+        "3070",
+        "3133",
+        "1036"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3156",
+      "name": "Maw of Malmortius",
+      "icon": "items/3156.png",
+      "summary": "Grants bonus Attack Damage when Health is low",
+      "gold_total": 3100,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "3155",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3139",
+      "name": "Mercurial Scimitar",
+      "icon": "items/3139.png",
+      "summary": "Activate to remove all crowd control debuffs and grant massive Move Speed",
+      "gold_total": 3200,
+      "gold_base": 125,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "active",
+        "ad",
+        "movement",
+        "sustain",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [
+        "3140",
+        "1037",
+        "1053"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3111",
+      "name": "Mercury's Treads",
+      "icon": "items/3111.png",
+      "summary": "Increases Move Speed and reduces duration of disabling effects",
+      "gold_total": 1250,
+      "gold_base": 550,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "boots",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [
+        "1001",
+        "1033"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "3222",
+      "name": "Mikael's Blessing",
+      "icon": "items/3222.png",
+      "summary": "Activate to remove all disabling effects from an allied champion",
+      "gold_total": 2300,
+      "gold_base": 900,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "mana",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [
+        "3067",
+        "3114"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6617",
+      "name": "Moonstone Renewer",
+      "icon": "items/6617.png",
+      "summary": "Your heals and shields cool down faster and have greater effect on low health allies",
+      "gold_total": 2200,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "4642"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3165",
+      "name": "Morellonomicon",
+      "icon": "items/3165.png",
+      "summary": "Increases magic damage",
+      "gold_total": 2850,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "tank"
+      ],
+      "from_items": [
+        "3916",
+        "1026",
+        "3067"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3033",
+      "name": "Mortal Reminder",
+      "icon": "items/3033.png",
+      "summary": "Overcomes enemies with high Health recovery and Armor",
+      "gold_total": 3000,
+      "gold_base": 150,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "crit"
+      ],
+      "from_items": [
+        "3123",
+        "3035",
+        "1018"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3115",
+      "name": "Nashor's Tooth",
+      "icon": "items/3115.png",
+      "summary": "Increases Attack Speed, Ability Power, and Cooldown Reduction",
+      "gold_total": 2900,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "attack-speed",
+        "on-hit"
+      ],
+      "from_items": [
+        "1043",
+        "1026",
+        "3108"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6675",
+      "name": "Navori Flickerblade",
+      "icon": "items/6675.png",
+      "summary": "40% Attack Speed 25% Critical Strike Chance 4% Move Speed Transcendence Attacks reduce Basic Ability cooldowns by 15% of their remaining cooldown.",
+      "gold_total": 2650,
+      "gold_base": 950,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "attack-speed",
+        "crit",
+        "movement"
+      ],
+      "from_items": [
+        "1042",
+        "3086",
+        "1042"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1058",
+      "name": "Needlessly Large Rod",
+      "icon": "items/1058.png",
+      "summary": "Greatly increases Ability Power",
+      "gold_total": 1200,
+      "gold_base": 1200,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ap"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3157",
+        "4645",
+        "3089",
+        "3102"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1057",
+      "name": "Negatron Cloak",
+      "icon": "items/1057.png",
+      "summary": "Moderately increases Magic Resist",
+      "gold_total": 850,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [
+        "1033"
+      ],
+      "into_items": [
+        "2504",
+        "8020",
+        "3091",
+        "6665",
+        "4401"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6670",
+      "name": "Noonquiver",
+      "icon": "items/6670.png",
+      "summary": "15 Attack Damage 20% Critical Strike Chance",
+      "gold_total": 1300,
+      "gold_base": 350,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "crit"
+      ],
+      "from_items": [
+        "1036",
+        "1018"
+      ],
+      "into_items": [
+        "2523",
+        "3036",
+        "6673"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1033",
+      "name": "Null-Magic Mantle",
+      "icon": "items/1033.png",
+      "summary": "Slightly increases Magic Resist",
+      "gold_total": 400,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [
+        "1057",
+        "3140",
+        "3050",
+        "3211",
+        "2524",
+        "3155",
+        "3111",
+        "3190",
+        "4632"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3916",
+      "name": "Oblivion Orb",
+      "icon": "items/3916.png",
+      "summary": "Increases magic damage",
+      "gold_total": 800,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap"
+      ],
+      "from_items": [
+        "1052"
+      ],
+      "into_items": [
+        "3165"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2501",
+      "name": "Overlord's Bloodmail",
+      "icon": "items/2501.png",
+      "summary": "40 Attack Damage 550 Health Tyranny Gain 2.5% of your bonus Health as Attack Damage . Retribution Gain up to 10% increased Attack Damage based on your percent missing Health.",
+      "gold_total": 3300,
+      "gold_base": 1000,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "2021",
+        "2021"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3044",
+      "name": "Phage",
+      "icon": "items/3044.png",
+      "summary": "Attacks and kills give a small burst of speed",
+      "gold_total": 1100,
+      "gold_base": 350,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "1028",
+        "1036"
+      ],
+      "into_items": [
+        "3071",
+        "3078",
+        "3073",
+        "6631"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3046",
+      "name": "Phantom Dancer",
+      "icon": "items/3046.png",
+      "summary": "Move faster while attacking enemies and gain a shield when on low health.",
+      "gold_total": 2650,
+      "gold_base": 950,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "attack-speed",
+        "crit",
+        "movement"
+      ],
+      "from_items": [
+        "1042",
+        "3086",
+        "1042"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1037",
+      "name": "Pickaxe",
+      "icon": "items/1037.png",
+      "summary": "Moderately increases Attack Damage",
+      "gold_total": 875,
+      "gold_base": 875,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ad"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3071",
+        "6333",
+        "3031",
+        "3153",
+        "2020",
+        "2517",
+        "3087",
+        "6695",
+        "2523",
+        "3053",
+        "3072",
+        "3124",
+        "3181",
+        "3139",
+        "3161",
+        "6673",
+        "6676",
+        "6692"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3047",
+      "name": "Plated Steelcaps",
+      "icon": "items/3047.png",
+      "summary": "Enhances Move Speed and reduces incoming basic attack damage",
+      "gold_total": 1200,
+      "gold_base": 600,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "boots",
+        "tank"
+      ],
+      "from_items": [
+        "1001",
+        "1029"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "6698",
+      "name": "Profane Hydra",
+      "icon": "items/6698.png",
+      "summary": "55 Attack Damage 18 Lethality 10 Ability Haste Cleave Attacks deal physical damage to nearby enemies. Heretical Cleave Deal physical damage around you.",
+      "gold_total": 2850,
+      "gold_base": 313,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "ad",
+        "armor-pen",
+        "lethality"
+      ],
+      "from_items": [
+        "3077",
+        "2020"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2525",
+      "name": "Protoplasm Harness",
+      "icon": "items/2525.png",
+      "summary": "600 Health 20 Ability Haste Lifeline (0s) Taking damage that would reduce your Health below 30% causes you to gain maximum Health for 5 seconds, then heal Health over the duration. While regenerating Health, you gain 15% increased Size, 10% Move Speed, and 25% Tenacity.",
+      "gold_total": 2600,
+      "gold_base": 900,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "movement",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [
+        "3067",
+        "1011"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3140",
+      "name": "Quicksilver Sash",
+      "icon": "items/3140.png",
+      "summary": "Activate to remove all crowd control debuffs",
+      "gold_total": 1300,
+      "gold_base": 900,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "active",
+        "tank"
+      ],
+      "from_items": [
+        "1033"
+      ],
+      "into_items": [
+        "3139"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3089",
+      "name": "Rabadon's Deathcap",
+      "icon": "items/3089.png",
+      "summary": "Massively increases Ability Power",
+      "gold_total": 3500,
+      "gold_base": 1100,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap"
+      ],
+      "from_items": [
+        "1058",
+        "1058"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3143",
+      "name": "Randuin's Omen",
+      "icon": "items/3143.png",
+      "summary": "Greatly increases defenses, activate to slow nearby enemies",
+      "gold_total": 2700,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "active",
+        "cc",
+        "tank"
+      ],
+      "from_items": [
+        "3082",
+        "1011"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3094",
+      "name": "Rapid Firecannon",
+      "icon": "items/3094.png",
+      "summary": "Movement builds charges that release a sieging fire attack on release",
+      "gold_total": 2650,
+      "gold_base": 850,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "attack-speed",
+        "crit",
+        "movement"
+      ],
+      "from_items": [
+        "3086",
+        "3144"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3074",
+      "name": "Ravenous Hydra",
+      "icon": "items/3074.png",
+      "summary": "Melee attacks hit nearby enemies, dealing damage and restoring Health",
+      "gold_total": 3300,
+      "gold_base": 150,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "on-hit",
+        "sustain"
+      ],
+      "from_items": [
+        "3077",
+        "1053",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6690",
+      "name": "Rectrix",
+      "icon": "items/6690.png",
+      "summary": "15 Attack Damage 4% Move Speed",
+      "gold_total": 775,
+      "gold_base": 425,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "movement"
+      ],
+      "from_items": [
+        "1036"
+      ],
+      "into_items": [
+        "4003",
+        "6672",
+        "3142"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1043",
+      "name": "Recurve Bow",
+      "icon": "items/1043.png",
+      "summary": "Greatly increases Attack Speed",
+      "gold_total": 700,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "attack-speed",
+        "on-hit"
+      ],
+      "from_items": [
+        "1042"
+      ],
+      "into_items": [
+        "3302",
+        "3153",
+        "3115",
+        "6672",
+        "3091",
+        "3124"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3107",
+      "name": "Redemption",
+      "icon": "items/3107.png",
+      "summary": "Activate to heal allies and damage enemies in an area",
+      "gold_total": 2300,
+      "gold_base": 850,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "3108",
+        "3114"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2031",
+      "name": "Refillable Potion",
+      "icon": "items/2031.png",
+      "summary": "Restores Health over time. Refills at shop.",
+      "gold_total": 150,
+      "gold_base": 150,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "active",
+        "consumable",
+        "jungle",
+        "lane",
+        "sustain"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": true
+    },
+    {
+      "id": "1006",
+      "name": "Rejuvenation Bead",
+      "icon": "items/1006.png",
+      "summary": "Slightly increases Health Regen",
+      "gold_total": 300,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "sustain"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3109",
+        "3211",
+        "3801"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4633",
+      "name": "Riftmaker",
+      "icon": "items/4633.png",
+      "summary": "70 Ability Power 350 Health 15 Ability Haste Void Corruption For each second in combat with enemy champions, deal 2% bonus damage, up to 8%. At maximum strength, gain Omnivamp . Void Infusion Gain 2% of your bonus Health as Ability Power .",
+      "gold_total": 3100,
+      "gold_base": 950,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "3147",
+        "3108"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "123430",
+      "name": "Rite of Ruin",
+      "icon": "items/123430.png",
+      "summary": "55 Ability Power 10 Ability Haste 25% Critical Strike Chance 4% Move Speed Wrath and Ruin On spell cast, gain 2.5% Critical Strike Chance for 6 seconds, stacking up to 20%. Salvage the Wreckage Your spells have a chance equal to your Critical Strike Chance to grant you or your targeted ally a shield for for 3s.",
+      "gold_total": 3000,
+      "gold_base": 650,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "crit",
+        "movement"
+      ],
+      "from_items": [
+        "1018",
+        "3113",
+        "3108"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6657",
+      "name": "Rod of Ages",
+      "icon": "items/6657.png",
+      "summary": "45 Ability Power 350 Health 500 Mana Timeless This item gains 10 Health , 30 Mana and 3 Ability Power every 60 seconds up to 10 times. Upon reaching max stacks, gain a level. Eternity Taking damage from champions restores 10% of the damage as Mana . Casting an ability heals for 25% of Mana spent.",
+      "gold_total": 2600,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "mana",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "1026",
+        "3803"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1028",
+      "name": "Ruby Crystal",
+      "icon": "items/1028.png",
+      "summary": "Increases Health",
+      "gold_total": 400,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3742",
+        "1011",
+        "3068",
+        "2021",
+        "3147",
+        "3067",
+        "3211",
+        "2502",
+        "2526",
+        "3044",
+        "3053",
+        "3066",
+        "3075",
+        "3152",
+        "3161",
+        "3801",
+        "3803",
+        "4401",
+        "6660",
+        "6662"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3085",
+      "name": "Runaan's Hurricane",
+      "icon": "items/3085.png",
+      "summary": "Ranged attacks fire two bolts at nearby enemies",
+      "gold_total": 2650,
+      "gold_base": 850,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "attack-speed",
+        "crit",
+        "movement",
+        "on-hit"
+      ],
+      "from_items": [
+        "3086",
+        "3144"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3116",
+      "name": "Rylai's Crystal Scepter",
+      "icon": "items/3116.png",
+      "summary": "Abilities slow enemies",
+      "gold_total": 2600,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "cc",
+        "tank"
+      ],
+      "from_items": [
+        "1026",
+        "1011",
+        "1052"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1027",
+      "name": "Sapphire Crystal",
+      "icon": "items/1027.png",
+      "summary": "Increases Mana",
+      "gold_total": 300,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "mana"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3024",
+        "3802",
+        "3803"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3144",
+      "name": "Scout's Slingshot",
+      "icon": "items/3144.png",
+      "summary": "Activate to deal magic damage and slow target champion",
+      "gold_total": 600,
+      "gold_base": 100,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "attack-speed"
+      ],
+      "from_items": [
+        "1042",
+        "1042"
+      ],
+      "into_items": [
+        "2512",
+        "3094",
+        "3087",
+        "3032",
+        "3085",
+        "3095"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2420",
+      "name": "Seeker's Armguard",
+      "icon": "items/2420.png",
+      "summary": "Activate to become invincible but unable to take actions",
+      "gold_total": 1600,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "active",
+        "ap",
+        "tank"
+      ],
+      "from_items": [
+        "1052",
+        "1029",
+        "1052"
+      ],
+      "into_items": [
+        "3157"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6695",
+      "name": "Serpent's Fang",
+      "icon": "items/6695.png",
+      "summary": "55 Attack Damage 15 Lethality Shield Reaver Damaging an enemy champion reduces Shields they gain by % for 3 seconds. If they were not already affected by Shield Reaver , reduce Shields on them by %.",
+      "gold_total": 2500,
+      "gold_base": 625,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "lethality"
+      ],
+      "from_items": [
+        "3134",
+        "1037"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3134",
+      "name": "Serrated Dirk",
+      "icon": "items/3134.png",
+      "summary": "Increases Attack Damage and Lethality",
+      "gold_total": 1000,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "lethality"
+      ],
+      "from_items": [
+        "1036",
+        "1036"
+      ],
+      "into_items": [
+        "3142",
+        "126697",
+        "4004",
+        "6695",
+        "3814",
+        "3179",
+        "6676"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6694",
+      "name": "Serylda's Grudge",
+      "icon": "items/6694.png",
+      "summary": "45 Attack Damage 35% Armor Penetration 15 Ability Haste Bitter Cold Damaging Abilities Slow enemies below 50% Health by 30% for 1 second.",
+      "gold_total": 3000,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "armor-pen"
+      ],
+      "from_items": [
+        "3133",
+        "3035"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4645",
+      "name": "Shadowflame",
+      "icon": "items/4645.png",
+      "summary": "110 Ability Power 15 Magic Penetration Cinderbloom Magic and true damage Critically Strike enemies below 40% Health, dealing 20% increased damage.",
+      "gold_total": 3200,
+      "gold_base": 900,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "magic-pen"
+      ],
+      "from_items": [
+        "3145",
+        "1058"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2421",
+      "name": "Shattered Armguard",
+      "icon": "items/2421.png",
+      "summary": "Upgrades to stopwatch",
+      "gold_total": 1600,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [],
+      "from_items": [
+        "1052",
+        "1029",
+        "1052"
+      ],
+      "into_items": [
+        "3157"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3057",
+      "name": "Sheen",
+      "icon": "items/3057.png",
+      "summary": "Grants a bonus to next attack after spell cast",
+      "gold_total": 900,
+      "gold_base": 650,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "on-hit"
+      ],
+      "from_items": [
+        "2022"
+      ],
+      "into_items": [
+        "3078",
+        "3100",
+        "2510",
+        "3508",
+        "6662"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2065",
+      "name": "Shurelya's Battlesong",
+      "icon": "items/2065.png",
+      "summary": "Activate to speed up nearby allies.",
+      "gold_total": 2200,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "ap",
+        "mana",
+        "movement"
+      ],
+      "from_items": [
+        "3113",
+        "4642"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3020",
+      "name": "Sorcerer's Shoes",
+      "icon": "items/3020.png",
+      "summary": "Enhances Move Speed and magic damage",
+      "gold_total": 1100,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "boots",
+        "magic-pen"
+      ],
+      "from_items": [
+        "1001"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": true,
+      "is_starter": false
+    },
+    {
+      "id": "3161",
+      "name": "Spear of Shojin",
+      "icon": "items/3161.png",
+      "summary": "Reduce damage taken from champions by a flat amount. Attack while near multiple enemy champions to increase this amount for a short time.",
+      "gold_total": 3100,
+      "gold_base": 675,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "1037",
+        "2021",
+        "1028"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4004",
+      "name": "Spectral Cutlass",
+      "icon": "items/4004.png",
+      "summary": "Marks the ground, and returns you there after a few moments",
+      "gold_total": 2800,
+      "gold_base": 200,
+      "purchasable": true,
+      "depth": 4,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "movement"
+      ],
+      "from_items": [
+        "4003",
+        "3134"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3211",
+      "name": "Spectre's Cowl",
+      "icon": "items/3211.png",
+      "summary": "Improves defense and grants regeneration upon being damaged",
+      "gold_total": 1250,
+      "gold_base": 150,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "1028",
+        "1033",
+        "1006"
+      ],
+      "into_items": [
+        "2504",
+        "3065",
+        "6664"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3065",
+      "name": "Spirit Visage",
+      "icon": "items/3065.png",
+      "summary": "Increases Health and healing effects",
+      "gold_total": 2700,
+      "gold_base": 650,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "3211",
+        "3067"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6616",
+      "name": "Staff of Flowing Water",
+      "icon": "items/6616.png",
+      "summary": "Your heals and shields reduce crowd control and grant Move Speed",
+      "gold_total": 2250,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "mana"
+      ],
+      "from_items": [
+        "3108",
+        "3114"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6032",
+      "name": "Stat Bonus",
+      "icon": "items/6032.png",
+      "summary": "Active - Consume: Automatically open a semi-random selection for a permanent stat bonus. And a hat!",
+      "gold_total": 750,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "ap",
+        "armor-pen",
+        "attack-speed",
+        "consumable",
+        "crit",
+        "magic-pen",
+        "magicresist",
+        "mana",
+        "movement",
+        "sustain",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3087",
+      "name": "Statikk Shiv",
+      "icon": "items/3087.png",
+      "summary": "Movement builds charges that release chain lightning on basic attack",
+      "gold_total": 3000,
+      "gold_base": 625,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "ap",
+        "attack-speed",
+        "movement",
+        "on-hit"
+      ],
+      "from_items": [
+        "3144",
+        "3113",
+        "1037"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2019",
+      "name": "Steel Sigil",
+      "icon": "items/2019.png",
+      "summary": "15 Attack Damage 30 Armor",
+      "gold_total": 1100,
+      "gold_base": 150,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "1029",
+        "1036",
+        "1029"
+      ],
+      "into_items": [
+        "6333"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3053",
+      "name": "Sterak's Gage",
+      "icon": "items/3053.png",
+      "summary": "Shields against large bursts of damage",
+      "gold_total": 3200,
+      "gold_base": 775,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [
+        "1037",
+        "2021",
+        "1028"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3095",
+      "name": "Stormrazor",
+      "icon": "items/3095.png",
+      "summary": "Tremendously empower other Energized effects.",
+      "gold_total": 3200,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "movement"
+      ],
+      "from_items": [
+        "1038",
+        "1018",
+        "3144"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4646",
+      "name": "Stormsurge",
+      "icon": "items/4646.png",
+      "summary": "90 Ability Power 15 Magic Penetration 6% Move Speed Stormraider Dealing 25% of a champion's maximum Health within 2.5s applies Squall to them. Squall After 2 seconds, deal magic damage . If the target dies before Squall triggers, it damages nearby enemies.",
+      "gold_total": 2800,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "goldper",
+        "magic-pen",
+        "movement"
+      ],
+      "from_items": [
+        "3145",
+        "3113"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6631",
+      "name": "Stridebreaker",
+      "icon": "items/6631.png",
+      "summary": "40 Attack Damage 25% Attack Speed 450 Health Cleave Attacks deal physical damage to nearby enemies. Breaking Shockwave Deal physical damage and Slow nearby enemies by 35%. Gain 35% decaying Move Speed per champion hit for 3 seconds.",
+      "gold_total": 3300,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "attack-speed",
+        "cc",
+        "tank"
+      ],
+      "from_items": [
+        "3077",
+        "3044",
+        "1042"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6610",
+      "name": "Sundered Sky",
+      "icon": "items/6610.png",
+      "summary": "40 Attack Damage 400 Health 10 Ability Haste Lightshield Strike Your first Attack against a champion Critically Strikes and restores Health .",
+      "gold_total": 3100,
+      "gold_base": 900,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "2021",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3068",
+      "name": "Sunfire Aegis",
+      "icon": "items/3068.png",
+      "summary": "High armor. Constantly deals damage to nearby enemies. Immobilize enemies to release a wave of damaging flame",
+      "gold_total": 2800,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "aura",
+        "tank"
+      ],
+      "from_items": [
+        "6660",
+        "1031",
+        "1028"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "124011",
+      "name": "Sword of Blossoming Dawn",
+      "icon": "items/124011.png",
+      "summary": "45 Ability Power 200 Health 12% Heal and Shield Power 15 Ability Haste Effervescence Gain + 1.2% Attack Speed for every 1% Heal and Shield Power you have. Peppermint On-Hit , heal the lowest health ally champion near you for , prioritizing lower health allies.",
+      "gold_total": 2350,
+      "gold_base": 550,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ap",
+        "heal-shield",
+        "on-hit",
+        "tank"
+      ],
+      "from_items": [
+        "3114",
+        "1052",
+        "3067"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3070",
+      "name": "Tear of the Goddess",
+      "icon": "items/3070.png",
+      "summary": "Increases maximum Mana as Mana is spent",
+      "gold_total": 400,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "mana"
+      ],
+      "from_items": [],
+      "into_items": [
+        "3003",
+        "3004",
+        "2526",
+        "3119"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3302",
+      "name": "Terminus",
+      "icon": "items/3302.png",
+      "summary": "Kill minions periodically to heal and grant gold to a nearby ally",
+      "gold_total": 3000,
+      "gold_base": 1100,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "attack-speed",
+        "magic-pen",
+        "on-hit"
+      ],
+      "from_items": [
+        "3051",
+        "1043"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2020",
+      "name": "The Brutalizer",
+      "icon": "items/2020.png",
+      "summary": "25 Attack Damage 10 Ability Haste 5 Lethality",
+      "gold_total": 1337,
+      "gold_base": 212,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "armor-pen",
+        "lethality"
+      ],
+      "from_items": [
+        "2022",
+        "1037"
+      ],
+      "into_items": [
+        "6698",
+        "6699",
+        "6696"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6676",
+      "name": "The Collector",
+      "icon": "items/6676.png",
+      "summary": "50 Attack Damage 10 Lethality 25% Critical Strike Chance Death Your damage executes champions that are below 5% Health. Taxes Champion kills grant 25 bonus gold .",
+      "gold_total": 3000,
+      "gold_base": 525,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "armor-pen",
+        "crit",
+        "lethality"
+      ],
+      "from_items": [
+        "1037",
+        "3134",
+        "1018"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3075",
+      "name": "Thornmail",
+      "icon": "items/3075.png",
+      "summary": "150 Health 75 Armor Thorns When struck by an Attack, deal magic damage to the attacker and apply 40% Wounds for 3 seconds if they are a champion.",
+      "gold_total": 2450,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [
+        "3076",
+        "1031",
+        "1028"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3077",
+      "name": "Tiamat",
+      "icon": "items/3077.png",
+      "summary": "Melee attacks hit nearby enemies",
+      "gold_total": 1200,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "on-hit"
+      ],
+      "from_items": [
+        "1036",
+        "1036"
+      ],
+      "into_items": [
+        "3074",
+        "3748",
+        "6698",
+        "6631"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3748",
+      "name": "Titanic Hydra",
+      "icon": "items/3748.png",
+      "summary": "Deals area of effect damage based on owner's health",
+      "gold_total": 3300,
+      "gold_base": 50,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "on-hit",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "3077",
+        "2021",
+        "1011"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3078",
+      "name": "Trinity Force",
+      "icon": "items/3078.png",
+      "summary": "Tons of Damage",
+      "gold_total": 3333,
+      "gold_base": 133,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "attack-speed",
+        "movement",
+        "on-hit",
+        "tank"
+      ],
+      "from_items": [
+        "3057",
+        "3044",
+        "3051"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2021",
+      "name": "Tunneler",
+      "icon": "items/2021.png",
+      "summary": "15 Attack Damage 250 Health",
+      "gold_total": 1150,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "tank"
+      ],
+      "from_items": [
+        "1036",
+        "1028"
+      ],
+      "into_items": [
+        "2501",
+        "3053",
+        "3073",
+        "3814",
+        "3181",
+        "3161",
+        "3748",
+        "6610"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "226668",
+      "name": "Ultra Hydra",
+      "icon": "items/226668.png",
+      "summary": "200 Attack Damage 25 Ability Haste 25 Lethality 1000 Health 15% Omnivamp Ultra Hydra (0s) On active, enhance your next basic attack to deal physical damage to enemies around you and to enemies behind the target. Ultra Hydra (0s) On active, enhance your next basic attack to deal physical damage to enemies around you and to enemies behind the target.",
+      "gold_total": 6000,
+      "gold_base": 6000,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "lethality",
+        "sustain"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3179",
+      "name": "Umbral Glaive",
+      "icon": "items/3179.png",
+      "summary": "Provides trap and ward detection periodically",
+      "gold_total": 2800,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "ad",
+        "armor-pen",
+        "vision"
+      ],
+      "from_items": [
+        "3134",
+        "3133"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2502",
+      "name": "Unending Despair",
+      "icon": "items/2502.png",
+      "summary": "400 Health 50 Armor 15 Ability Haste Anguish Every 4 seconds while in combat with champions, deal magic damage to nearby enemy champions and heal for 250% of the damage dealt.",
+      "gold_total": 2800,
+      "gold_base": 800,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "tank"
+      ],
+      "from_items": [
+        "1031",
+        "3067",
+        "1028"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "1053",
+      "name": "Vampiric Scepter",
+      "icon": "items/1053.png",
+      "summary": "Basic attacks restore Health",
+      "gold_total": 900,
+      "gold_base": 550,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ad",
+        "sustain"
+      ],
+      "from_items": [
+        "1036"
+      ],
+      "into_items": [
+        "3153",
+        "3146",
+        "3072",
+        "3074",
+        "3139"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "4632",
+      "name": "Verdant Barrier",
+      "icon": "items/4632.png",
+      "summary": "40 Ability Power 25 Magic Resist Annul Grants a Spell Shield that blocks the next enemy Ability.",
+      "gold_total": 1600,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "ap",
+        "tank"
+      ],
+      "from_items": [
+        "1052",
+        "1033",
+        "1052"
+      ],
+      "into_items": [
+        "3102"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "223069",
+      "name": "Void Immolation",
+      "icon": "items/223069.png",
+      "summary": "1000 Health 100 Armor 80 Magic Resist 25 Ability Haste 200% Base Health Regen Immolate After taking or dealing damage, deal magic damage per second to nearby enemies for 5 seconds. Desolate Killing an enemy deals magic damage around them.",
+      "gold_total": 6000,
+      "gold_base": 6000,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ability-haste",
+        "aura",
+        "magicresist",
+        "sustain",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3135",
+      "name": "Void Staff",
+      "icon": "items/3135.png",
+      "summary": "Increases magic damage",
+      "gold_total": 3000,
+      "gold_base": 1050,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ap",
+        "magic-pen"
+      ],
+      "from_items": [
+        "4630",
+        "1026"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "6699",
+      "name": "Voltaic Cyclosword",
+      "icon": "items/6699.png",
+      "summary": "55 Attack Damage 10 Lethality 10 Ability Haste Galvanize Damaging an Enemy Champions with an ability triggers Energized if it is ready. Firmament Your Energized Attack deals % target's Current Health as bonus physical damage and grants you bonus Lethality for 4 seconds.",
+      "gold_total": 3000,
+      "gold_base": 963,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "active",
+        "ad",
+        "armor-pen",
+        "lethality"
+      ],
+      "from_items": [
+        "2020",
+        "1036",
+        "1036"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3082",
+      "name": "Warden's Mail",
+      "icon": "items/3082.png",
+      "summary": "40 Armor Rock Solid Reduce incoming damage from Attacks.",
+      "gold_total": 1000,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "tank"
+      ],
+      "from_items": [
+        "1029",
+        "1029"
+      ],
+      "into_items": [
+        "3110",
+        "3143"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3083",
+      "name": "Warmog's Armor",
+      "icon": "items/3083.png",
+      "summary": "Grants massive Health and Health Regen",
+      "gold_total": 3100,
+      "gold_base": 500,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "sustain",
+        "tank"
+      ],
+      "from_items": [
+        "1011",
+        "1011",
+        "3801"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "2526",
+      "name": "Whispering Circlet",
+      "icon": "items/2526.png",
+      "summary": "200 Health 8% Heal and Shield Power 75% Base Mana Regen 300 Mana Harmony Gain % Heal and Shield Power. Manaflow (8s, max 5 charges) Landing Abilities grants 4 max Mana (doubled vs. champions). Transforms into Diadem of Songs at 360 max Mana .",
+      "gold_total": 2250,
+      "gold_base": 850,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "heal-shield",
+        "mana",
+        "tank"
+      ],
+      "from_items": [
+        "3114",
+        "1028",
+        "3070"
+      ],
+      "into_items": [],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3066",
+      "name": "Winged Moonplate",
+      "icon": "items/3066.png",
+      "summary": "200 Health 4% Move Speed",
+      "gold_total": 800,
+      "gold_base": 400,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "movement",
+        "tank"
+      ],
+      "from_items": [
+        "1028"
+      ],
+      "into_items": [
+        "3742",
+        "3181",
+        "4401"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3119",
+      "name": "Winter's Approach",
+      "icon": "items/3119.png",
+      "summary": "550 Health 500 Mana 15 Ability Haste Awe Gain Health . Manaflow (8s, max 4 charges) Landing Attacks and Abilities grant 3 max Mana (doubled vs. champions). Transforms into Fimbulwinter at 360 max Mana .",
+      "gold_total": 2400,
+      "gold_base": 300,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "mana",
+        "tank"
+      ],
+      "from_items": [
+        "3070",
+        "1011",
+        "3067"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3091",
+      "name": "Wit's End",
+      "icon": "items/3091.png",
+      "summary": "Resist magic damage and claw your way back to life.",
+      "gold_total": 2800,
+      "gold_base": 550,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "attack-speed",
+        "on-hit",
+        "tank",
+        "tenacity"
+      ],
+      "from_items": [
+        "1043",
+        "1057",
+        "1043"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "228002",
+      "name": "Wooglet's Witchcap",
+      "icon": "items/228002.png",
+      "summary": "300 Ability Power 50 Armor 20 Ability Haste Magical Opus: Increases your total Ability Power by 50% (0) . Time Stop Enter Stasis for 2.5 seconds.",
+      "gold_total": 6000,
+      "gold_base": 6000,
+      "purchasable": true,
+      "depth": 1,
+      "tags": [
+        "ability-haste",
+        "active",
+        "ap",
+        "tank"
+      ],
+      "from_items": [],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3142",
+      "name": "Youmuu's Ghostblade",
+      "icon": "items/3142.png",
+      "summary": "Activate to greatly increase Move Speed",
+      "gold_total": 2800,
+      "gold_base": 675,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "active",
+        "ad",
+        "armor-pen",
+        "movement"
+      ],
+      "from_items": [
+        "3134",
+        "6690",
+        "1036"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3032",
+      "name": "Yun Tal Wildarrows",
+      "icon": "items/3032.png",
+      "summary": "50 Attack Damage 45% Attack Speed 0% Critical Strike Chance Practice Makes Lethal On-Attack, gain Critical Strike Chance permanently up to 25%. Flurry On-Attacking an enemy champion, gain 30% Attack Speed for 6 seconds (30 second cooldown). Attacks reduce this cooldown by 1 second, increased to 2 seconds for Critical Strikes.",
+      "gold_total": 3000,
+      "gold_base": 750,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ad",
+        "attack-speed",
+        "crit"
+      ],
+      "from_items": [
+        "1038",
+        "3144",
+        "1036"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3086",
+      "name": "Zeal",
+      "icon": "items/3086.png",
+      "summary": "Slight bonuses to Critical Strike Chance, Move Speed and Attack Speed",
+      "gold_total": 1200,
+      "gold_base": 350,
+      "purchasable": true,
+      "depth": 2,
+      "tags": [
+        "attack-speed",
+        "crit",
+        "movement"
+      ],
+      "from_items": [
+        "1018",
+        "1042"
+      ],
+      "into_items": [
+        "2512",
+        "3094",
+        "3046",
+        "3085",
+        "6675"
+      ],
+      "is_completed": false,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3050",
+      "name": "Zeke's Convergence",
+      "icon": "items/3050.png",
+      "summary": "Grants you and your ally bonuses when you cast your ultimate.",
+      "gold_total": 2200,
+      "gold_base": 700,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "ability-haste",
+        "tank"
+      ],
+      "from_items": [
+        "3067",
+        "1029",
+        "1033"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
+    },
+    {
+      "id": "3157",
+      "name": "Zhonya's Hourglass",
+      "icon": "items/3157.png",
+      "summary": "Activate to become invincible but unable to take actions",
+      "gold_total": 3250,
+      "gold_base": 450,
+      "purchasable": true,
+      "depth": 3,
+      "tags": [
+        "active",
+        "ap",
+        "tank"
+      ],
+      "from_items": [
+        "1058",
+        "2420"
+      ],
+      "into_items": [],
+      "is_completed": true,
+      "is_boots": false,
+      "is_starter": false
     }
   ],
   "overrides": [

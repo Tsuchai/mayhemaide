@@ -1,0 +1,5 @@
+{
+  "_comment": "Curated ARAM: Mayhem item overrides, exclusions, and Mayhem-specific additions. Keys are DDragon numeric item IDs (e.g. \"3089\") or custom slugs.",
+  "excludedIds": [],
+  "items": {}
+}

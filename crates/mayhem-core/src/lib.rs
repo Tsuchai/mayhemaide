@@ -4,7 +4,8 @@ pub mod engine;
 pub mod models;
 
 use models::{
-    AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile, LiveMatchSnapshot,
+    AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile, ItemDefinition,
+    LiveMatchSnapshot,
 };
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
@@ -19,6 +20,26 @@ pub fn core_version() -> String {
 #[napi]
 pub fn list_champions() -> Vec<ChampionProfile> {
     engine::starter_champions()
+}
+
+/// Return ARAM: Mayhem items from the local dataset, with optional filtering.
+#[napi]
+pub fn list_items(
+    search_query: Option<String>,
+    tag_filter: Option<String>,
+    completed_only: Option<bool>,
+) -> Vec<ItemDefinition> {
+    engine::list_items(
+        search_query.as_deref(),
+        tag_filter.as_deref(),
+        completed_only.unwrap_or(false),
+    )
+}
+
+/// Look up a single ARAM: Mayhem item by ID.
+#[napi]
+pub fn get_item(item_id: String) -> Option<ItemDefinition> {
+    engine::get_item_by_id(&item_id)
 }
 
 /// Score and filter ARAM: Mayhem augments for the active champion.

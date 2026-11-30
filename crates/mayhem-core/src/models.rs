@@ -81,3 +81,38 @@ pub struct LiveMatchSnapshot {
     pub current_gold: f64,
     pub level: u32,
 }
+
+/// Static definition of a League item available in ARAM: Mayhem.
+#[napi(object)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ItemDefinition {
+    /// Riot DDragon numeric item ID as a string (e.g. "3089") or curated slug.
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub icon: String,
+    #[serde(default)]
+    pub summary: String,
+    pub gold_total: u32,
+    pub gold_base: u32,
+    pub purchasable: bool,
+    /// DDragon item depth (1 = basic, 2 = epic, 3+ = legendary/completed).
+    #[serde(default)]
+    pub depth: u32,
+    /// Normalized tags (DDragon + synergy tags such as "ap", "ad", "crit", "ability-haste").
+    #[serde(default)]
+    pub tags: Vec<String>,
+    /// Component item IDs this item builds from.
+    #[serde(default)]
+    pub from_items: Vec<String>,
+    /// Item IDs this item upgrades into.
+    #[serde(default)]
+    pub into_items: Vec<String>,
+    /// True when the item is a completed/final item (no further upgrades).
+    #[serde(default)]
+    pub is_completed: bool,
+    #[serde(default)]
+    pub is_boots: bool,
+    #[serde(default)]
+    pub is_starter: bool,
+}

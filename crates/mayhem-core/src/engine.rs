@@ -1,6 +1,6 @@
 use crate::models::{
     AugmentDefinition, AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile,
-    LiveMatchSnapshot,
+    ItemDefinition, LiveMatchSnapshot,
 };
 use serde::Deserialize;
 use std::borrow::Cow;
@@ -14,6 +14,8 @@ const MIN_GAMES_FOR_WINRATE: u32 = 100;
 struct DataBundle {
     champions: Vec<ChampionProfile>,
     augments: Vec<BundleAugment>,
+    #[serde(default)]
+    items: Vec<ItemDefinition>,
     #[serde(default)]
     overrides: Vec<AugmentOverride>,
     #[serde(default)]
@@ -142,6 +144,71 @@ pub fn starter_augments() -> Vec<AugmentDefinition> {
 /// Return all champion profiles from the compiled data bundle.
 pub fn starter_champions() -> Vec<ChampionProfile> {
     load_bundle().champions.clone()
+}
+
+/// Filter a slice of items by optional search query, tag, and completed-only flag.
+pub fn filter_items(
+    items: &[ItemDefinition],
+    search_query: Option<&str>,
+    tag_filter: Option<&str>,
+    completed_only: bool,
+) -> Vec<ItemDefinition> {
+    let query_norm = search_query
+        .map(str::trim)
+        .filter(|q| !q.is_empty())
+        .map(normalize);
+    let tag_norm = tag_filter
+        .map(str::trim)
+        .filter(|t| !t.is_empty())
+        .map(|t| t.to_ascii_lowercase());
+
+    items
+        .iter()
+        .filter(|item| {
+            if completed_only && !item.is_completed {
+                return false;
+            }
+            if let Some(ref tag) = tag_norm {
+                if !item.tags.iter().any(|t| t.eq_ignore_ascii_case(tag)) {
+                    return false;
+                }
+            }
+            if let Some(ref q) = query_norm {
+                let name_matches = normalize(&item.name).contains(q);
+                let id_matches = normalize(&item.id) == *q;
+                let summary_matches = normalize(&item.summary).contains(q);
+                let tag_matches = item.tags.iter().any(|t| normalize(t).contains(q));
+                if !(name_matches || id_matches || summary_matches || tag_matches) {
+                    return false;
+                }
+            }
+            true
+        })
+        .cloned()
+        .collect()
+}
+
+/// Return ARAM: Mayhem items from the compiled data bundle, with optional filtering.
+pub fn list_items(
+    search_query: Option<&str>,
+    tag_filter: Option<&str>,
+    completed_only: bool,
+) -> Vec<ItemDefinition> {
+    let bundle = load_bundle();
+    filter_items(&bundle.items, search_query, tag_filter, completed_only)
+}
+
+/// Look up a single ARAM: Mayhem item by its ID (e.g. "3089").
+pub fn get_item_by_id(item_id: &str) -> Option<ItemDefinition> {
+    let trimmed = item_id.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    load_bundle()
+        .items
+        .iter()
+        .find(|item| item.id.eq_ignore_ascii_case(trimmed))
+        .cloned()
 }
 
 /// Normalize free-form champion or query names for case-insensitive matching.
@@ -526,5 +593,96 @@ mod tests {
         assert_eq!(snapshot.champion_name, "Brand");
         assert!(snapshot.is_mayhem_or_aram);
         assert_eq!(snapshot.level, 6);
+    }
+
+    #[test]
+    fn filters_items_by_query_tag_and_completed() {
+        let items = vec![
+            ItemDefinition {
+                id: "3089".into(),
+                name: "Rabadon's Deathcap".into(),
+                icon: "items/3089.png".into(),
+                summary: "Massively increases Ability Power.".into(),
+                gold_total: 3600,
+                gold_base: 1100,
+                purchasable: true,
+                depth: 2,
+                tags: vec!["ap".into(), "spell-damage".into()],
+                from_items: vec!["1058".into(), "1058".into()],
+                into_items: vec![],
+                is_completed: true,
+                is_boots: false,
+                is_starter: false,
+            },
+            ItemDefinition {
+                id: "1058".into(),
+                name: "Needlessly Large Rod".into(),
+                icon: "items/1058.png".into(),
+                summary: "Grants Ability Power.".into(),
+                gold_total: 1200,
+                gold_base: 1200,
+                purchasable: true,
+                depth: 1,
+                tags: vec!["ap".into()],
+                from_items: vec![],
+                into_items: vec!["3089".into()],
+                is_completed: false,
+                is_boots: false,
+                is_starter: false,
+            },
+            ItemDefinition {
+                id: "3006".into(),
+                name: "Berserker's Greaves".into(),
+                icon: "items/3006.png".into(),
+                summary: "Enhances Movement Speed and Attack Speed.".into(),
+                gold_total: 1100,
+                gold_base: 500,
+                purchasable: true,
+                depth: 2,
+                tags: vec!["attack-speed".into(), "boots".into()],
+                from_items: vec!["1001".into(), "1042".into()],
+                into_items: vec![],
+                is_completed: true,
+                is_boots: true,
+                is_starter: false,
+            },
+        ];
+
+        let completed = filter_items(&items, None, None, true);
+        assert_eq!(completed.len(), 2);
+        assert!(completed.iter().all(|i| i.is_completed));
+
+        let ap_items = filter_items(&items, None, Some("ap"), false);
+        assert_eq!(ap_items.len(), 2);
+
+        let deathcap = filter_items(&items, Some("rabadon"), None, false);
+        assert_eq!(deathcap.len(), 1);
+        assert_eq!(deathcap[0].id, "3089");
+
+        let by_id = filter_items(&items, Some("3006"), None, false);
+        assert_eq!(by_id.len(), 1);
+        assert!(by_id[0].is_boots);
+    }
+
+    #[test]
+    fn bundle_contains_aram_items_after_sync() {
+        let items = list_items(None, None, false);
+        assert!(
+            !items.is_empty(),
+            "expected ARAM: Mayhem items to be present in data/bundle.json"
+        );
+        assert!(
+            !items.iter().any(|i| i.id.len() >= 6 && i.id.starts_with("77")),
+            "expected duplicate 77xxxx mode-variant items to be excluded"
+        );
+        let boots = list_items(None, Some("boots"), false);
+        assert!(!boots.is_empty(), "expected boots items in ARAM item pool");
+        let first_id = items[0].id.clone();
+        assert_eq!(
+            get_item_by_id(&first_id).map(|i| i.id),
+            Some(first_id),
+            "get_item_by_id should find existing item"
+        );
+        assert!(get_item_by_id("nonexistent-item-999999").is_none());
     }
 }

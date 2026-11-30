@@ -18,6 +18,53 @@ const CDRAGON_ARENA_URL =
   'https://raw.communitydragon.org/latest/cdragon/arena/en_us.json';
 const CDRAGON_GAME_BASE = 'https://raw.communitydragon.org/latest/game/';
 
+/** Map DDragon item tags to normalized synergy/category tags. */
+const DDRAGON_ITEM_TAG_MAP = {
+  SpellDamage: 'ap',
+  Damage: 'ad',
+  AttackSpeed: 'attack-speed',
+  CriticalStrike: 'crit',
+  OnHit: 'on-hit',
+  CooldownReduction: 'ability-haste',
+  AbilityHaste: 'ability-haste',
+  Boots: 'boots',
+  Health: 'tank',
+  Armor: 'tank',
+  SpellBlock: 'tank',
+  Mana: 'mana',
+  ManaRegen: 'mana',
+  LifeSteal: 'sustain',
+  SpellVamp: 'sustain',
+  HealthRegen: 'sustain',
+  MagicPenetration: 'magic-pen',
+  ArmorPenetration: 'armor-pen',
+  NonbootsMovement: 'movement',
+  Active: 'active',
+  Consumable: 'consumable',
+  Trinket: 'trinket',
+  Slow: 'cc',
+  Tenacity: 'tenacity'
+};
+
+function mapItemTags(ddragonTags, name, summary) {
+  const tags = new Set();
+  for (const raw of ddragonTags ?? []) {
+    const mapped = DDRAGON_ITEM_TAG_MAP[raw];
+    if (mapped) {
+      tags.add(mapped);
+    } else {
+      tags.add(slugify(raw));
+    }
+  }
+  const haystack = `${name} ${summary}`.toLowerCase();
+  if (/\b(ability haste)\b/.test(haystack)) tags.add('ability-haste');
+  if (/\b(burn|magic damage over)\b/.test(haystack)) tags.add('burn');
+  if (/\b(heal and shield power)\b/.test(haystack)) tags.add('heal-shield');
+  if (/\b(lethality)\b/.test(haystack)) tags.add('lethality');
+  if (/\b(on-hit)\b/.test(haystack)) tags.add('on-hit');
+  return Array.from(tags).sort();
+}
+
 /** Map DDragon champion class tags to baseline synergy tags. */
 const CLASS_TO_TAGS = {
   Mage: ['ap', 'ability-damage', 'ability-haste'],
@@ -90,13 +137,15 @@ async function syncRawData() {
     return {
       patch: 'offline',
       rawChampions: await readJsonIfExists(path.join(RAW_DIR, 'champions.json'), null),
-      rawArena: await readJsonIfExists(path.join(RAW_DIR, 'augments.json'), null)
+      rawArena: await readJsonIfExists(path.join(RAW_DIR, 'augments.json'), null),
+      rawItems: await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null)
     };
   }
 
   let patch = 'unknown';
   let rawChampions = null;
   let rawArena = null;
+  let rawItems = null;
 
   try {
     const versions = await fetchJson(DDRAGON_VERSIONS_URL);
@@ -114,6 +163,23 @@ async function syncRawData() {
   }
 
   try {
+    if (patch && patch !== 'unknown') {
+      const itemUrl = `https://ddragon.leagueoflegends.com/cdn/${patch}/data/en_US/item.json`;
+      console.log(`[sync-data] Fetching DDragon items (patch ${patch})...`);
+      rawItems = await fetchJson(itemUrl);
+      await fs.writeFile(
+        path.join(RAW_DIR, 'items.json'),
+        JSON.stringify(rawItems, null, 2)
+      );
+    } else {
+      rawItems = await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null);
+    }
+  } catch (err) {
+    console.warn(`[sync-data] DDragon items fetch failed (${err.message}); falling back to cache.`);
+    rawItems = await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null);
+  }
+
+  try {
     console.log('[sync-data] Fetching CommunityDragon augments...');
     rawArena = await fetchJson(CDRAGON_ARENA_URL);
     await fs.writeFile(
@@ -125,7 +191,7 @@ async function syncRawData() {
     rawArena = await readJsonIfExists(path.join(RAW_DIR, 'augments.json'), null);
   }
 
-  return { patch, rawChampions, rawArena };
+  return { patch, rawChampions, rawArena, rawItems };
 }
 
 async function fileExists(filePath) {
@@ -160,6 +226,7 @@ async function downloadIcon(url, destPath) {
 async function syncIcons(tasks) {
   await fs.mkdir(path.join(ICONS_DIR, 'champions'), { recursive: true });
   await fs.mkdir(path.join(ICONS_DIR, 'augments'), { recursive: true });
+  await fs.mkdir(path.join(ICONS_DIR, 'items'), { recursive: true });
 
   const available = new Set();
   let downloaded = 0;
@@ -319,6 +386,125 @@ function buildAugments(rawArena, curatedAugments, iconTasks) {
   return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+function buildItems(rawItems, curatedItems, patch, iconTasks) {
+  const curatedMap = curatedItems?.items ?? {};
+  const excludedSet = new Set((curatedItems?.excludedIds ?? []).map(String));
+  const byId = new Map();
+
+  if (rawItems?.data) {
+    for (const [rawId, item] of Object.entries(rawItems.data)) {
+      const id = String(rawId);
+      const curated = curatedMap[id];
+      if (excludedSet.has(id) || curated?.excluded === true) continue;
+
+      const availableOnAram = item?.maps?.['12'] === true;
+      const purchasable = item?.gold?.purchasable !== false;
+      const inStore = item?.inStore !== false;
+      const isSpecial = Boolean(item?.requiredChampion || item?.requiredAlly);
+      // DDragon 77xxxx IDs are duplicate mode-specific variants that also flag map 12.
+      const isModeVariantDuplicate = id.length >= 6 && id.startsWith('77');
+
+      if (
+        !curated &&
+        (!availableOnAram || !purchasable || !inStore || isSpecial || isModeVariantDuplicate)
+      ) {
+        continue;
+      }
+
+      const name = curated?.name ?? stripHtml(item.name || id);
+      if (!name) continue;
+
+      const summary =
+        curated?.summary ??
+        stripHtml(item.plaintext || item.description || '');
+      const goldTotal = Number(curated?.goldTotal ?? item?.gold?.total ?? 0);
+      const goldBase = Number(curated?.goldBase ?? item?.gold?.base ?? 0);
+      const depth = Number(curated?.depth ?? item?.depth ?? 1);
+      const fromItems = Array.isArray(curated?.fromItems)
+        ? curated.fromItems.map(String)
+        : Array.isArray(item.from)
+          ? item.from.map(String)
+          : [];
+      const intoItems = Array.isArray(curated?.intoItems)
+        ? curated.intoItems.map(String)
+        : Array.isArray(item.into)
+          ? item.into.map(String)
+          : [];
+      const tags = curated?.tags ?? mapItemTags(item.tags, name, summary);
+      const isBoots =
+        curated?.isBoots ??
+        (tags.includes('boots') || (item.tags ?? []).includes('Boots'));
+      const isStarter =
+        curated?.isStarter ??
+        (name.startsWith("Guardian's ") ||
+          (goldTotal <= 950 && (item.tags ?? []).includes('Lane')));
+      const isCompleted =
+        curated?.isCompleted ??
+        ((intoItems.length === 0 && goldTotal >= 1500) ||
+          (isBoots && fromItems.length > 0));
+
+      const iconKey = `items/${id}.png`;
+      if (item.image?.full && patch && patch !== 'unknown' && patch !== 'offline') {
+        iconTasks.push({
+          iconKey,
+          url: `https://ddragon.leagueoflegends.com/cdn/${patch}/img/item/${item.image.full}`
+        });
+      } else {
+        iconTasks.push({ iconKey, url: '' });
+      }
+
+      byId.set(id, {
+        id,
+        name,
+        icon: iconKey,
+        summary,
+        gold_total: goldTotal,
+        gold_base: goldBase,
+        purchasable: Boolean(curated?.purchasable ?? purchasable),
+        depth,
+        tags,
+        from_items: fromItems,
+        into_items: intoItems,
+        is_completed: Boolean(isCompleted),
+        is_boots: Boolean(isBoots),
+        is_starter: Boolean(isStarter)
+      });
+    }
+  }
+
+  // Include any curated-only Mayhem items not present in DDragon.
+  for (const [rawId, curated] of Object.entries(curatedMap)) {
+    const id = String(rawId);
+    if (excludedSet.has(id) || curated?.excluded === true || byId.has(id)) continue;
+    const iconKey = `items/${id}.png`;
+    iconTasks.push({ iconKey, url: '' });
+    byId.set(id, {
+      id,
+      name: curated.name ?? id,
+      icon: iconKey,
+      summary: curated.summary ?? '',
+      gold_total: Number(curated.goldTotal ?? 0),
+      gold_base: Number(curated.goldBase ?? 0),
+      purchasable: Boolean(curated.purchasable ?? true),
+      depth: Number(curated.depth ?? 1),
+      tags: curated.tags ?? [],
+      from_items: (curated.fromItems ?? []).map(String),
+      into_items: (curated.intoItems ?? []).map(String),
+      is_completed: Boolean(curated.isCompleted ?? false),
+      is_boots: Boolean(curated.isBoots ?? false),
+      is_starter: Boolean(curated.isStarter ?? false)
+    });
+  }
+
+  // Prune into_items / from_items references to items outside the ARAM: Mayhem pool.
+  for (const item of byId.values()) {
+    item.from_items = item.from_items.filter((refId) => byId.has(refId));
+    item.into_items = item.into_items.filter((refId) => byId.has(refId));
+  }
+
+  return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
+}
+
 async function main() {
   const curatedChampions = await readJsonIfExists(
     path.join(CURATED_DIR, 'champions.json'),
@@ -327,6 +513,10 @@ async function main() {
   const curatedAugments = await readJsonIfExists(
     path.join(CURATED_DIR, 'augments.json'),
     { augments: {} }
+  );
+  const curatedItems = await readJsonIfExists(
+    path.join(CURATED_DIR, 'items.json'),
+    { excludedIds: [], items: {} }
   );
   const curatedOverrides = await readJsonIfExists(
     path.join(CURATED_DIR, 'overrides.json'),
@@ -337,10 +527,11 @@ async function main() {
     { stats: {} }
   );
 
-  const { patch, rawChampions, rawArena } = await syncRawData();
+  const { patch, rawChampions, rawArena, rawItems } = await syncRawData();
   const iconTasks = [];
   const champions = buildChampions(rawChampions, curatedChampions, patch, iconTasks);
   const augments = buildAugments(rawArena, curatedAugments, iconTasks);
+  const items = buildItems(rawItems, curatedItems, patch, iconTasks);
   const availableIcons = await syncIcons(iconTasks);
 
   for (const champ of champions) {
@@ -351,6 +542,11 @@ async function main() {
   for (const aug of augments) {
     if (!availableIcons.has(aug.icon)) {
       aug.icon = '';
+    }
+  }
+  for (const item of items) {
+    if (!availableIcons.has(item.icon)) {
+      item.icon = '';
     }
   }
   const overrides = (curatedOverrides.overrides ?? []).map((o) => ({
@@ -365,13 +561,14 @@ async function main() {
     generated_at: new Date().toISOString(),
     champions,
     augments,
+    items,
     overrides,
     stats: empiricalStats.stats ?? {}
   };
 
   await fs.writeFile(BUNDLE_PATH, JSON.stringify(bundle, null, 2));
   console.log(
-    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${overrides.length} overrides)`
+    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${items.length} items, ${overrides.length} overrides)`
   );
 }
 

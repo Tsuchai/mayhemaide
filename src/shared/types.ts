@@ -10,6 +10,23 @@ export interface ChampionProfile {
   capabilities: string[];
 }
 
+export interface ItemDefinition {
+  id: string;
+  name: string;
+  icon: string;
+  summary: string;
+  goldTotal: number;
+  goldBase: number;
+  purchasable: boolean;
+  depth: number;
+  tags: string[];
+  fromItems: string[];
+  intoItems: string[];
+  isCompleted: boolean;
+  isBoots: boolean;
+  isStarter: boolean;
+}
+
 export interface AugmentRecommendation {
   id: string;
   name: string;
