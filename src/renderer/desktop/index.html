@@ -54,9 +54,6 @@
               autocomplete="off"
             />
             <nav id="champion-list" class="champion-list" aria-label="Available champions"></nav>
-            <div class="sidebar-footer">
-              <div class="sidebar-hint">Select a champion or type any name to score augments.</div>
-            </div>
           </aside>
 
           <button
@@ -89,11 +86,14 @@
         <main class="desktop-main">
           <section class="champion-header">
             <div class="champion-heading">
-              <div class="champion-title-row">
-                <h1 id="active-champion-name">Brand</h1>
-                <span id="live-badge" class="live-badge hidden">LIVE MATCH</span>
+              <div id="active-champion-icon-slot" class="champion-header-icon-slot hidden"></div>
+              <div class="champion-heading-info">
+                <div class="champion-title-row">
+                  <h1 id="active-champion-name">Brand</h1>
+                  <span id="live-badge" class="live-badge hidden">LIVE MATCH</span>
+                </div>
+                <div id="active-champion-tags" class="tag-row"></div>
               </div>
-              <div id="active-champion-tags" class="tag-row"></div>
             </div>
 
             <div class="tier-filters" role="group" aria-label="Filter by augment tier">

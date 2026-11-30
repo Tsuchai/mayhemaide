@@ -16,6 +16,7 @@ const toggleSidebarBtn = document.getElementById('toggle-sidebar-btn') as HTMLBu
 
 const championInput = document.getElementById('champion-input') as HTMLInputElement;
 const championListEl = document.getElementById('champion-list')!;
+const activeChampionIconSlotEl = document.getElementById('active-champion-icon-slot')!;
 const activeChampionNameEl = document.getElementById('active-champion-name')!;
 const activeChampionTagsEl = document.getElementById('active-champion-tags')!;
 const liveBadgeEl = document.getElementById('live-badge')!;
@@ -73,7 +74,22 @@ function renderChampionHeader(): void {
     (c) => normalizeKey(c.id) === targetKey || normalizeKey(c.name) === targetKey
   );
 
-  activeChampionNameEl.textContent = profile ? profile.name : selectedChampion || 'Brand';
+  const displayName = profile ? profile.name : selectedChampion || 'Brand';
+  activeChampionNameEl.textContent = displayName;
+
+  activeChampionIconSlotEl.replaceChildren();
+  const iconEl = createIconElement(profile?.icon, displayName, 'champion-header-icon');
+  if (iconEl) {
+    iconEl.loading = 'eager';
+    iconEl.addEventListener('error', () => {
+      activeChampionIconSlotEl.classList.add('hidden');
+    });
+    activeChampionIconSlotEl.appendChild(iconEl);
+    activeChampionIconSlotEl.classList.remove('hidden');
+  } else {
+    activeChampionIconSlotEl.classList.add('hidden');
+  }
+
   activeChampionTagsEl.replaceChildren();
 
   if (profile && profile.preferredTags.length > 0) {
