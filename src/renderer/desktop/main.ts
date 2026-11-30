@@ -11,6 +11,9 @@ const pillOw = document.getElementById('pill-ow')!;
 const pillGame = document.getElementById('pill-game')!;
 const pillMode = document.getElementById('pill-mode')!;
 
+const desktopBodyEl = document.getElementById('desktop-body')!;
+const toggleSidebarBtn = document.getElementById('toggle-sidebar-btn') as HTMLButtonElement;
+
 const championInput = document.getElementById('champion-input') as HTMLInputElement;
 const championListEl = document.getElementById('champion-list')!;
 const activeChampionNameEl = document.getElementById('active-champion-name')!;
@@ -242,7 +245,31 @@ async function refreshRecommendations(): Promise<void> {
   renderRecommendations(items);
 }
 
+const SIDEBAR_STORAGE_KEY = 'mayhem-aide:sidebar-collapsed';
+
+function setSidebarCollapsed(collapsed: boolean): void {
+  desktopBodyEl.classList.toggle('sidebar-collapsed', collapsed);
+  toggleSidebarBtn.setAttribute('aria-expanded', String(!collapsed));
+  toggleSidebarBtn.title = collapsed ? 'Expand champions sidebar' : 'Minimize champions sidebar';
+  try {
+    localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? '1' : '0');
+  } catch {
+    // Ignore storage errors in restricted environments.
+  }
+}
+
 async function init(): Promise<void> {
+  try {
+    setSidebarCollapsed(localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1');
+  } catch {
+    setSidebarCollapsed(false);
+  }
+
+  toggleSidebarBtn.addEventListener('click', () => {
+    const isCollapsed = desktopBodyEl.classList.contains('sidebar-collapsed');
+    setSidebarCollapsed(!isCollapsed);
+  });
+
   const [status, loadedChampions] = await Promise.all([
     window.mayhemApi.getStatus(),
     window.mayhemApi.listChampions()

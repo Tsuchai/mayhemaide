@@ -42,21 +42,49 @@
       </header>
 
       <!-- Dual-Column Desktop Explorer -->
-      <div class="desktop-body">
-        <aside class="sidebar" aria-label="Champion Selector">
-          <div class="sidebar-section-label">Champions</div>
-          <input
-            id="champion-input"
-            class="search-box sidebar-search"
-            type="text"
-            placeholder="Filter or type champion..."
-            autocomplete="off"
-          />
-          <nav id="champion-list" class="champion-list" aria-label="Available champions"></nav>
-          <div class="sidebar-footer">
-            <div class="sidebar-hint">Select a champion or type any name to score augments.</div>
-          </div>
-        </aside>
+      <div id="desktop-body" class="desktop-body">
+        <div class="sidebar-wrap">
+          <aside id="champion-sidebar" class="sidebar" aria-label="Champion Selector">
+            <div class="sidebar-section-label">Champions</div>
+            <input
+              id="champion-input"
+              class="search-box sidebar-search"
+              type="text"
+              placeholder="Filter or type champion..."
+              autocomplete="off"
+            />
+            <nav id="champion-list" class="champion-list" aria-label="Available champions"></nav>
+            <div class="sidebar-footer">
+              <div class="sidebar-hint">Select a champion or type any name to score augments.</div>
+            </div>
+          </aside>
+
+          <button
+            id="toggle-sidebar-btn"
+            class="sidebar-edge-tab"
+            type="button"
+            aria-expanded="true"
+            aria-controls="champion-sidebar"
+            title="Minimize champions sidebar"
+          >
+            <svg
+              class="sidebar-toggle-icon"
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 3.5L5.5 8L10 12.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
 
         <main class="desktop-main">
           <section class="champion-header">

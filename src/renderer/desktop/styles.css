@@ -52,6 +52,7 @@
 html,
 body {
   height: 100%;
+  overflow: hidden;
   font-family: var(--font-sans);
   background:
     radial-gradient(1200px 600px at 80% -10%, rgba(28, 163, 196, 0.08), transparent 60%),
@@ -63,15 +64,15 @@ body {
 }
 
 .app-shell {
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 /* Topbar */
 .topbar {
-  position: sticky;
-  top: 0;
+  flex-shrink: 0;
   z-index: 20;
   backdrop-filter: blur(12px);
   background: rgba(6, 13, 20, 0.85);
@@ -181,28 +182,64 @@ body {
   border-radius: 4px;
 }
 
-/* Main Dual-Column Layout */
+/* Main Dual-Column Split-Pane Layout */
 .desktop-body {
   flex: 1;
   display: grid;
   grid-template-columns: 220px 1fr;
   min-height: 0;
+  overflow: hidden;
+  transition: grid-template-columns 0.18s ease;
+}
+
+.desktop-body.sidebar-collapsed {
+  grid-template-columns: 0px 1fr;
+}
+
+.sidebar-wrap {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
 }
 
 @media (max-width: 720px) {
   .desktop-body {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .desktop-body.sidebar-collapsed {
+    grid-template-columns: 1fr;
+    grid-template-rows: 0px 1fr;
+  }
+
+  .sidebar {
+    max-height: 240px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
   }
 }
 
 /* Sidebar */
 .sidebar {
+  height: 100%;
   background: rgba(6, 13, 20, 0.45);
   border-right: 1px solid var(--border-subtle);
   padding: 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.desktop-body.sidebar-collapsed .sidebar {
+  opacity: 0;
+  pointer-events: none;
+  border-right-color: transparent;
 }
 
 .sidebar-section-label {
@@ -212,18 +249,88 @@ body {
   letter-spacing: 0.1em;
   color: var(--gold);
   padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Middle-Right Edge Tab for Collapsing / Expanding Sidebar */
+.sidebar-edge-tab {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 12px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  background: rgba(15, 30, 46, 0.25);
+  backdrop-filter: blur(6px);
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 0.35;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    width 0.15s ease;
+}
+
+.sidebar-edge-tab:hover {
+  opacity: 1;
+  width: 14px;
+  background: rgba(21, 40, 60, 0.9);
+  border-color: var(--border-strong);
+  color: var(--gold-bright);
+}
+
+.sidebar-toggle-icon {
+  transition: transform 0.18s ease;
+}
+
+.desktop-body.sidebar-collapsed .sidebar-edge-tab {
+  opacity: 0.85;
+  width: 14px;
+  border-radius: 0 14px 14px 0;
+  background: rgba(15, 30, 46, 0.5);
+  border-color: rgba(200, 170, 110, 0.28);
+  color: var(--gold);
+}
+
+.desktop-body.sidebar-collapsed .sidebar-edge-tab:hover {
+  width: 18px;
+  opacity: 1;
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--gold-bright);
+}
+
+.desktop-body.sidebar-collapsed .sidebar-toggle-icon {
+  transform: rotate(180deg);
 }
 
 .sidebar-search {
   padding: 7px 10px;
   font-size: 12px;
+  flex-shrink: 0;
 }
 
 .champion-list {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
 }
 
 .champ-item {
@@ -290,6 +397,31 @@ body {
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Sleek Scrollbars for Independent Panes */
+.champion-list::-webkit-scrollbar,
+.desktop-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.champion-list::-webkit-scrollbar-track,
+.desktop-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.champion-list::-webkit-scrollbar-thumb,
+.desktop-main::-webkit-scrollbar-thumb {
+  background: rgba(143, 163, 179, 0.22);
+  border-radius: 999px;
+}
+
+.champion-list::-webkit-scrollbar-thumb:hover,
+.desktop-main::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 170, 110, 0.4);
 }
 
 .champion-header {
@@ -540,6 +672,7 @@ body {
 
 /* Footer Disclaimer */
 .disclaimer {
+  flex-shrink: 0;
   padding: 10px 18px;
   font-size: 11px;
   color: var(--text-muted);
