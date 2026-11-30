@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { app, BrowserWindow, globalShortcut, ipcMain } from 'electron';
 import { IPC_CHANNELS, type AppStatus, type RecommendRequest } from '../shared/types';
+import { LiveClientPoller } from './live-client-poller';
 import { NativeBridge } from './native-bridge';
 import { OverwolfBridge, type OverwolfStateUpdate } from './overwolf-bridge';
 
@@ -15,6 +16,7 @@ if (!gotLock) {
 const nativeBridge = new NativeBridge();
 let desktopWindow: BrowserWindow | null = null;
 let overwolfBridge: OverwolfBridge | null = null;
+let liveClientPoller: LiveClientPoller | null = null;
 
 const appStatus: AppStatus = {
   rustCoreLoaded: nativeBridge.isLoaded(),
@@ -94,6 +96,9 @@ app.whenReady().then(() => {
   overwolfBridge = new OverwolfBridge(nativeBridge, applyStateUpdate);
   overwolfBridge.initialize();
 
+  liveClientPoller = new LiveClientPoller(nativeBridge, applyStateUpdate);
+  liveClientPoller.start();
+
   // Standard opt-in hotkey to show/hide the in-game overlay HUD.
   globalShortcut.register('Alt+M', () => {
     overwolfBridge?.toggleOverlay();
@@ -101,6 +106,7 @@ app.whenReady().then(() => {
 });
 
 app.on('will-quit', () => {
+  liveClientPoller?.stop();
   globalShortcut.unregisterAll();
 });
 

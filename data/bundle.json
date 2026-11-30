@@ -1,0 +1,4734 @@
+{
+  "version": "offline",
+  "generated_at": "2026-11-30T02:10:18.483Z",
+  "champions": [
+    {
+      "id": "aatrox",
+      "name": "Aatrox",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ahri",
+      "name": "Ahri",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "burst",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "akali",
+      "name": "Akali",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "akshan",
+      "name": "Akshan",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "alistar",
+      "name": "Alistar",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ambessa",
+      "name": "Ambessa",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "amumu",
+      "name": "Amumu",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "anivia",
+      "name": "Anivia",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "annie",
+      "name": "Annie",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "aphelios",
+      "name": "Aphelios",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ashe",
+      "name": "Ashe",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "aurelionsol",
+      "name": "Aurelion Sol",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "burst",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "azir",
+      "name": "Azir",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "belveth",
+      "name": "Bel'Veth",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "blitzcrank",
+      "name": "Blitzcrank",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "brand",
+      "name": "Brand",
+      "preferred_tags": [
+        "burn",
+        "dot",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": [
+        "attack-speed",
+        "on-hit",
+        "crit"
+      ]
+    },
+    {
+      "id": "braum",
+      "name": "Braum",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "briar",
+      "name": "Briar",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "caitlyn",
+      "name": "Caitlyn",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "camille",
+      "name": "Camille",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "cassiopeia",
+      "name": "Cassiopeia",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "chogath",
+      "name": "Cho'Gath",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "corki",
+      "name": "Corki",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "darius",
+      "name": "Darius",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "diana",
+      "name": "Diana",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "drmundo",
+      "name": "Dr. Mundo",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "draven",
+      "name": "Draven",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ekko",
+      "name": "Ekko",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "elise",
+      "name": "Elise",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "evelynn",
+      "name": "Evelynn",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ezreal",
+      "name": "Ezreal",
+      "preferred_tags": [
+        "on-hit",
+        "ability-haste",
+        "poke",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": [
+        "tank"
+      ]
+    },
+    {
+      "id": "fiddlesticks",
+      "name": "Fiddlesticks",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "fiora",
+      "name": "Fiora",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "fizz",
+      "name": "Fizz",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "galio",
+      "name": "Galio",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "gangplank",
+      "name": "Gangplank",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "garen",
+      "name": "Garen",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "gnar",
+      "name": "Gnar",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "gragas",
+      "name": "Gragas",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "graves",
+      "name": "Graves",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "gwen",
+      "name": "Gwen",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "hecarim",
+      "name": "Hecarim",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "heimerdinger",
+      "name": "Heimerdinger",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "hwei",
+      "name": "Hwei",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "illaoi",
+      "name": "Illaoi",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "irelia",
+      "name": "Irelia",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ivern",
+      "name": "Ivern",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "janna",
+      "name": "Janna",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "jarvaniv",
+      "name": "Jarvan IV",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "jax",
+      "name": "Jax",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "jayce",
+      "name": "Jayce",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "jhin",
+      "name": "Jhin",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "preferred_tags": [
+        "crit",
+        "attack-speed",
+        "on-hit",
+        "ad"
+      ],
+      "anti_synergy_tags": [
+        "heal-shield",
+        "ap"
+      ]
+    },
+    {
+      "id": "ksante",
+      "name": "K'Sante",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kaisa",
+      "name": "Kai'Sa",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kalista",
+      "name": "Kalista",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "karma",
+      "name": "Karma",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "karthus",
+      "name": "Karthus",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kassadin",
+      "name": "Kassadin",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "katarina",
+      "name": "Katarina",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kayle",
+      "name": "Kayle",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kayn",
+      "name": "Kayn",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kennen",
+      "name": "Kennen",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "khazix",
+      "name": "Kha'Zix",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kindred",
+      "name": "Kindred",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kled",
+      "name": "Kled",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "kogmaw",
+      "name": "Kog'Maw",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "leblanc",
+      "name": "LeBlanc",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "leesin",
+      "name": "Lee Sin",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "leona",
+      "name": "Leona",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "lillia",
+      "name": "Lillia",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "lissandra",
+      "name": "Lissandra",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "locke",
+      "name": "Locke",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "lucian",
+      "name": "Lucian",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "lux",
+      "name": "Lux",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "malphite",
+      "name": "Malphite",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "malzahar",
+      "name": "Malzahar",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "maokai",
+      "name": "Maokai",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "masteryi",
+      "name": "Master Yi",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "mel",
+      "name": "Mel",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "milio",
+      "name": "Milio",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "missfortune",
+      "name": "Miss Fortune",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "mordekaiser",
+      "name": "Mordekaiser",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "morgana",
+      "name": "Morgana",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "naafiri",
+      "name": "Naafiri",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "nami",
+      "name": "Nami",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "nasus",
+      "name": "Nasus",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "nautilus",
+      "name": "Nautilus",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "neeko",
+      "name": "Neeko",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "nidalee",
+      "name": "Nidalee",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ap",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "nilah",
+      "name": "Nilah",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "nunu",
+      "name": "Nunu & Willump",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "olaf",
+      "name": "Olaf",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "orianna",
+      "name": "Orianna",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ornn",
+      "name": "Ornn",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "pantheon",
+      "name": "Pantheon",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "poppy",
+      "name": "Poppy",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "pyke",
+      "name": "Pyke",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "qiyana",
+      "name": "Qiyana",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "quinn",
+      "name": "Quinn",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "rakan",
+      "name": "Rakan",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "rammus",
+      "name": "Rammus",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "reksai",
+      "name": "Rek'Sai",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "rell",
+      "name": "Rell",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "renata",
+      "name": "Renata Glasc",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "renekton",
+      "name": "Renekton",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "rengar",
+      "name": "Rengar",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "riven",
+      "name": "Riven",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ryze",
+      "name": "Ryze",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "samira",
+      "name": "Samira",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "sejuani",
+      "name": "Sejuani",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "senna",
+      "name": "Senna",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "seraphine",
+      "name": "Seraphine",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "sett",
+      "name": "Sett",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "shaco",
+      "name": "Shaco",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "shen",
+      "name": "Shen",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "shyvana",
+      "name": "Shyvana",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "singed",
+      "name": "Singed",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "sion",
+      "name": "Sion",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "sivir",
+      "name": "Sivir",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "skarner",
+      "name": "Skarner",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "smolder",
+      "name": "Smolder",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "sona",
+      "name": "Sona",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "soraka",
+      "name": "Soraka",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "swain",
+      "name": "Swain",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "sylas",
+      "name": "Sylas",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "burst",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "syndra",
+      "name": "Syndra",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "tahmkench",
+      "name": "Tahm Kench",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "heal-shield",
+        "ability-haste",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "taliyah",
+      "name": "Taliyah",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "talon",
+      "name": "Talon",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "taric",
+      "name": "Taric",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "teemo",
+      "name": "Teemo",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "thresh",
+      "name": "Thresh",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "tristana",
+      "name": "Tristana",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "trundle",
+      "name": "Trundle",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "tryndamere",
+      "name": "Tryndamere",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "twistedfate",
+      "name": "Twisted Fate",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "udyr",
+      "name": "Udyr",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "urgot",
+      "name": "Urgot",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "varus",
+      "name": "Varus",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "vayne",
+      "name": "Vayne",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "veigar",
+      "name": "Veigar",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "velkoz",
+      "name": "Vel'Koz",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "vex",
+      "name": "Vex",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "vi",
+      "name": "Vi",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "viego",
+      "name": "Viego",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "viktor",
+      "name": "Viktor",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "vladimir",
+      "name": "Vladimir",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "ad",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "volibear",
+      "name": "Volibear",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "warwick",
+      "name": "Warwick",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "monkeyking",
+      "name": "Wukong",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "xayah",
+      "name": "Xayah",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "xerath",
+      "name": "Xerath",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "xinzhao",
+      "name": "Xin Zhao",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "yasuo",
+      "name": "Yasuo",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "yone",
+      "name": "Yone",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "yorick",
+      "name": "Yorick",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser",
+        "tank",
+        "cc",
+        "hp"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "yunara",
+      "name": "Yunara",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "yuumi",
+      "name": "Yuumi",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "zaahen",
+      "name": "Zaahen",
+      "preferred_tags": [
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "zac",
+      "name": "Zac",
+      "preferred_tags": [
+        "tank",
+        "cc",
+        "hp",
+        "ad",
+        "ability-haste",
+        "bruiser"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "preferred_tags": [
+        "burst",
+        "ability-damage",
+        "dash"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "zeri",
+      "name": "Zeri",
+      "preferred_tags": [
+        "ad",
+        "attack-speed",
+        "crit",
+        "on-hit"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "ziggs",
+      "name": "Ziggs",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "zilean",
+      "name": "Zilean",
+      "preferred_tags": [
+        "heal-shield",
+        "ability-haste",
+        "support",
+        "ap",
+        "ability-damage"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste"
+      ],
+      "anti_synergy_tags": []
+    },
+    {
+      "id": "zyra",
+      "name": "Zyra",
+      "preferred_tags": [
+        "ap",
+        "ability-damage",
+        "ability-haste",
+        "heal-shield",
+        "support"
+      ],
+      "anti_synergy_tags": []
+    }
+  ],
+  "augments": [
+    {
+      "id": "404-augment-not-found",
+      "name": "404 Augment Not Found",
+      "tier": "Silver",
+      "summary": "How did you find this?!?!? Gain @HatsToGrant@ hats.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "abstain-from-power",
+      "name": "Abstain From Power",
+      "tier": "Silver",
+      "summary": "Restore @HealthRestorePercent@% of the health you've sacrificed to Tahm Kench. Gain @AnvilsGranted@ Silver Stat Anvil .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "abstain-from-risk",
+      "name": "Abstain From Risk",
+      "tier": "Silver",
+      "summary": "Restore @HealthRestorePercent@% of the health you've sacrificed to Tahm Kench. Instantly gain a %i:Augment% Silver Augment .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "abstain-from-wealth",
+      "name": "Abstain From Wealth",
+      "tier": "Silver",
+      "summary": "Restore @HealthRestorePercent@% of the health you've sacrificed to Tahm Kench. Gain +%i:goldCoins% @GoldToGrant@ gold .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "accelerating-sorcery",
+      "name": "Accelerating Sorcery",
+      "tier": "Prismatic",
+      "summary": "Using Abilities grant you stacking Ability Haste . This resets each round.",
+      "base_power": 55,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "adapt",
+      "name": "ADAPt",
+      "tier": "Silver",
+      "summary": "Convert Bonus Attack Damage to Ability Power . Gain @APAmp*100@% Ability Power .",
+      "base_power": 42,
+      "tags": [
+        "ap",
+        "ad"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "aim-for-the-head",
+      "name": "Aim for the Head",
+      "tier": "Gold",
+      "summary": "Your Critical Strike Chance is capped at @CritChanceCeiling*100@%. Convert @CritChanceToDamageRatio*100@% of Critical Strike Chance above @CritChanceCeiling*100@% into Critical Strike Damage. Gain @CritChanceBonus*100@% Critical Strike Chance and @CritDamageBonus*100@% Critical Strike Damage .",
+      "base_power": 48,
+      "tags": [
+        "crit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "all-for-you",
+      "name": "All For You",
+      "tier": "Gold",
+      "summary": "Your Heals and Shields are stronger when used on an ally.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ally-demon",
+      "name": "Ally Demon",
+      "tier": "Silver",
+      "summary": "Vote for your team to ally with the Demons. Allying with Demons grants an %i:AugmentLevel% Augment Level when a Hunter team is eliminated .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ally-hunter",
+      "name": "Ally Hunter",
+      "tier": "Silver",
+      "summary": "Vote for your team to ally with the Demon Hunters. Allying with Demon Hunters grants you +%i:goldCoins%@BonusGold@ bonus gold when you beat a Demon team .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "and-my-axe",
+      "name": "And My Axe!",
+      "tier": "Gold",
+      "summary": "Autocast : Periodically throws an axe at the nearest opponent, dealing physical damage , slowing , and shredding their armor and magic resist . Picking up the axe reduces its Cooldown.",
+      "base_power": 48,
+      "tags": [
+        "ad",
+        "ability-haste",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "apex-inventor",
+      "name": "Apex Inventor",
+      "tier": "Gold",
+      "summary": "Gain @ItemHaste@ Item Haste (equivalent to @TooltipCDR@% Item CDR). Item Haste reduces the cooldown %i:cooldown% of all Item Abilities.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "augment-405",
+      "name": "Augment 405",
+      "tier": "Prismatic",
+      "summary": "Gain @DamageAmpPerHat*100@% damage per hat you're wearing.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "augmented-power",
+      "name": "Augmented Power",
+      "tier": "Silver",
+      "summary": "Increase the damage done by your augments and items by @DamageAmp@.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "back-to-basics",
+      "name": "Back To Basics",
+      "tier": "Prismatic",
+      "summary": "Gain increased Ability Damage, Healing , Shielding , and Ability Haste , but you cannot use your Ultimate Ability .",
+      "base_power": 55,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "banner-of-command",
+      "name": "Banner of Command",
+      "tier": "Gold",
+      "summary": "Gain the Banner of Command Summoner Spell. Banner of Command empowers your ally for a brief duration.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "big-brain",
+      "name": "Big Brain",
+      "tier": "Gold",
+      "summary": "At the start of each round, gain @ShieldBaseTooltip@ Shield for every %i:scaleAP% @AP@ Ability Power .",
+      "base_power": 48,
+      "tags": [
+        "ap",
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "blade-waltz",
+      "name": "Blade Waltz",
+      "tier": "Prismatic",
+      "summary": "Gain the Blade Waltz Summoner Spell. Blade Waltz makes you untargetable while you dash at and damage enemies @TotalHits@ times.",
+      "base_power": 55,
+      "tags": [
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "blood-brother",
+      "name": "Blood Brother",
+      "tier": "Gold",
+      "summary": "Gain Darius's Passive Hemorrhage . Attacks and damaging Abilities cause the target to Hemorrhage , dealing @BleedDamagePerStack@ physical damage over @BleedDuration@ seconds, stacking up to @MaxStacks@ times. Draven gains @NoxianMightBonusAD@ Attack Damage at @MaxStacks@ Hemorrhage stacks.",
+      "base_power": 48,
+      "tags": [
+        "ad",
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "bloodrazor",
+      "name": "Bloodrazor",
+      "tier": "Silver",
+      "summary": "Dealing damage deals an additional @MaxHealthDamage*100@% max health physical damage .",
+      "base_power": 42,
+      "tags": [
+        "ad",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "blunt-force",
+      "name": "Blunt Force",
+      "tier": "Silver",
+      "summary": "Gain %i:scaleAD% @ADAmp*100@% Attack Damage .",
+      "base_power": 42,
+      "tags": [
+        "ad"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "bodyguard",
+      "name": "Bodyguard",
+      "tier": "Gold",
+      "summary": "Using a dash, blink, or teleport grants yourself, and any allied champions you pass through, a shield .",
+      "base_power": 48,
+      "tags": [
+        "heal-shield",
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "bravest-of-the-brave",
+      "name": "Bravest of the Brave",
+      "tier": "Silver",
+      "summary": "Increase future augment offerings by @tierValueIncrease@ tier. If the augments were already Prismatic tier, gain a bonus @GoldAmount@ gold.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "bread-and-butter",
+      "name": "Bread And Butter",
+      "tier": "Gold",
+      "summary": "Your @spell1KeyBind@ gains @QAbilityHaste@ Ability Haste.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "bread-and-cheese",
+      "name": "Bread And Cheese",
+      "tier": "Gold",
+      "summary": "Your @spell3KeyBind@ gains @EAbilityHaste@ Ability Haste.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "bread-and-jam",
+      "name": "Bread And Jam",
+      "tier": "Gold",
+      "summary": "Your @spell2KeyBind@ gains @WAbilityHaste@ Ability Haste.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "bread-sandwich",
+      "name": "Bread Sandwich",
+      "tier": "Prismatic",
+      "summary": "Gain @AbilityHaste@ Ability Haste. Casting an ability gants @MoveSpeedAmp*100@% for @MSDuration@ seconds.",
+      "base_power": 55,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "buff-buddies",
+      "name": "Buff Buddies",
+      "tier": "Silver",
+      "summary": "You gain Crest of Cinders and Crest of Insight . Granting yourself Ability Haste and resource regeneration and causing your Attacks to Burn and Slow enemy champions.",
+      "base_power": 42,
+      "tags": [
+        "on-hit",
+        "ability-haste",
+        "burn"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "can-t-touch-this",
+      "name": "Can't Touch This",
+      "tier": "Prismatic",
+      "summary": "Casting your Ultimate makes you Invulnerable for a short duration.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "cannon-fodder",
+      "name": "Cannon Fodder",
+      "tier": "Silver",
+      "summary": "You enter combat launching from a cannon.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "castle",
+      "name": "Castle",
+      "tier": "Silver",
+      "summary": "Gain the Castle Summoner Spell. Castle: Swap places with your ally, gaining Move Speed and a Shield .",
+      "base_power": 42,
+      "tags": [
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "celestial-body",
+      "name": "Celestial Body",
+      "tier": "Gold",
+      "summary": "Gain @Health@ Health , but you deal @DamageReduction*100@% less damage.",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "center-of-the-universe",
+      "name": "Center of the Universe",
+      "tier": "Prismatic",
+      "summary": "Stars orbit you, dealing magic damage to enemies they pass through.",
+      "base_power": 55,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "cerberus",
+      "name": "Cerberus",
+      "tier": "Prismatic",
+      "summary": "Gain the Hail of Blades and Press the Attack Keystone Runes.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "chauffeur",
+      "name": "Chauffeur",
+      "tier": "Prismatic",
+      "summary": "You are attached to your ally and can't move on your own. Your bonus Move Speed is also granted to your ally, and you gain Ability Haste and Attack Speed .",
+      "base_power": 55,
+      "tags": [
+        "attack-speed",
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "chemtech-putrifier",
+      "name": "Chemtech Putrifier",
+      "tier": "Silver",
+      "summary": "All damage you do applies Grevious Wounds .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "circle-of-death",
+      "name": "Circle of Death",
+      "tier": "Prismatic",
+      "summary": "Healing and Health Regen you do deals a portion of the value as magic damage to the nearest enemy champion.",
+      "base_power": 55,
+      "tags": [
+        "ap",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "clothesline",
+      "name": "Clothesline",
+      "tier": "Silver",
+      "summary": "There is a tether connecting your team, deals constant magic damage to enemies it touches.",
+      "base_power": 42,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "clown-college",
+      "name": "Clown College",
+      "tier": "Prismatic",
+      "summary": "Gain Deceive Summoner Spell. Deceive : You teleport and become Invisible . Your next Attack while Invisible deals an additional physical damage . When you die, spawn an exploding box that deals a large amount of magic damage and Fear nearby enemies.",
+      "base_power": 55,
+      "tags": [
+        "ap",
+        "ad"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "combo-master",
+      "name": "Combo Master",
+      "tier": "Gold",
+      "summary": "Gain the Electrocute and Phase Rush Keystone Runes.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "compulsion-for-power",
+      "name": "Compulsion For Power",
+      "tier": "Silver",
+      "summary": "Sacrifice @HealthReductionPercent@% of your max health to Tahm Kench. Your total sacrifice will increase to -@MaxHealthReduction@% max health . Gain @AnvilsGranted@ Prismatic Stat Anvils .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "compulsion-for-risk",
+      "name": "Compulsion For Risk",
+      "tier": "Silver",
+      "summary": "Sacrifice @HealthReductionPercent@% of your max health to Tahm Kench. Your total sacrifice will increase to -@MaxHealthReduction@% max health . Gain a %i:Augment% Prismatic Augment .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "compulsion-for-wealth",
+      "name": "Compulsion For Wealth",
+      "tier": "Silver",
+      "summary": "Sacrifice @HealthReductionPercent@% of your max health to Tahm Kench. Your total sacrifice will increase to -@MaxHealthReduction@% max health . Gain +%i:goldCoins% @GoldToGrant@ gold .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "contract-killer",
+      "name": "Contract Killer",
+      "tier": "Silver",
+      "summary": "Each round, mark an opposing champion. That champion takes @DamageAmp*100@% extra damage and grants an +%i:goldCoins%@Gold@ gold when killed.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "courage-of-the-colossus",
+      "name": "Courage of the Colossus",
+      "tier": "Prismatic",
+      "summary": "Gain @TotalShield@ Shield after Immobilizing or Grounding an enemy champion.",
+      "base_power": 55,
+      "tags": [
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "craving-for-power",
+      "name": "Craving For Power",
+      "tier": "Silver",
+      "summary": "Sacrifice @HealthReductionPercent@% of your max health to Tahm Kench. Your total sacrifice will increase to -@MaxHealthReduction@% max health . Gain @AnvilsGranted@ Gold Stat Anvil .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "craving-for-risk",
+      "name": "Craving For Risk",
+      "tier": "Silver",
+      "summary": "Sacrifice @HealthReductionPercent@% of your max health to Tahm Kench. Your total sacrifice will increase to -@MaxHealthReduction@% max health . Gain a %i:Augment% Gold Augment .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "craving-for-wealth",
+      "name": "Craving For Wealth",
+      "tier": "Silver",
+      "summary": "Sacrifice @HealthReductionPercent@% of your max health to Tahm Kench. Your total sacrifice will increase to -@MaxHealthReduction@% max health . Gain +%i:goldCoins% @GoldToGrant@ gold .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "critical-healing",
+      "name": "Critical Healing",
+      "tier": "Gold",
+      "summary": "Your Heals and Shields can Critically Strike for an addtional @CriticalHealCalc@. Gain %i:scaleCrit% @CritChance*100@% Crit Chance .",
+      "base_power": 48,
+      "tags": [
+        "crit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dark-blessing",
+      "name": "Dark Blessing",
+      "tier": "Gold",
+      "summary": "Healing or Shielding an ally grants you permanent Cursed Power . Gain Ability Haste based on your Cursed Power .",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dashing",
+      "name": "Dashing",
+      "tier": "Prismatic",
+      "summary": "Your dash, leap, blink, or teleport Abilities gain @Haste@ Ability Haste .",
+      "base_power": 55,
+      "tags": [
+        "ability-haste",
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dawnbringer-s-resolve",
+      "name": "Dawnbringer's Resolve",
+      "tier": "Gold",
+      "summary": "Upon dropping below @HealthThreshold*100@% Health , heal for @HealCalc@ over @HealDuration@ seconds .",
+      "base_power": 48,
+      "tags": [
+        "heal-shield",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "deathtouch",
+      "name": "Deathtouch",
+      "tier": "Gold",
+      "summary": "Attacking enemy champions grants permanent Cursed Power and deal additional magic damage based on your Cursed Power .",
+      "base_power": 48,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "defensive-maneuvers",
+      "name": "Defensive Maneuvers",
+      "tier": "Gold",
+      "summary": "Gain the Defensive Maneuvers Summoner Spell. Defensive Maneuvers Casts both Summoner Barrier and Heal on your team.",
+      "base_power": 48,
+      "tags": [
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "deft",
+      "name": "Deft",
+      "tier": "Silver",
+      "summary": "Grants bonus Attack Speed.",
+      "base_power": 44,
+      "tags": [
+        "attack-speed",
+        "on-hit",
+        "crit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dematerialize",
+      "name": "Dematerialize",
+      "tier": "Silver",
+      "summary": "Gain %i:miniAdaptiveForce% @AdaptiveForce@ Adaptive Force on takedown, once per champion per round. Gaining this augment after round @RoundCounterForBonus@, gain %i:miniAdaptiveForce% @BonusForLatePick@ Adaptive Force .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dematerializer",
+      "name": "Dematerializer",
+      "tier": "Silver",
+      "summary": "Your damage executes champions that are below @ExecuteThreshold*100@% Health.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "demon-s-dance",
+      "name": "Demon's Dance",
+      "tier": "Gold",
+      "summary": "Gain the Fleet Footwork and Grasp of the Undying Keystone Runes.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "desecrator",
+      "name": "Desecrator",
+      "tier": "Silver",
+      "summary": "Immobilizing enemy champions grants you permanent Cursed Power . Gain Armor and Magic Resistance based on your Cursed Power .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "despoil",
+      "name": "Despoil",
+      "tier": "Silver",
+      "summary": "Dashing or Teleporting grants you Cursed Power if there is an enemy nearby. Gain Move Speed scaling with your Cursed Power .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "die-another-day",
+      "name": "Die Another Day",
+      "tier": "Gold",
+      "summary": "Gain the Die Another Day Summoner Spell. Die Another Day creates a zone where no unit can die for 4 seconds.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dive-bomber",
+      "name": "Dive Bomber",
+      "tier": "Silver",
+      "summary": "Your team's first death each round explodes, dealing massive damage true damage .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "divine-intervention",
+      "name": "Divine Intervention",
+      "tier": "Gold",
+      "summary": "Shortly after combat starts, call a protective star. Upon its landing, you and nearby allies become Invulnerable for a few seconds. Then Autocast this every @BaseCD@ seconds.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "don-t-blink",
+      "name": "Don't Blink",
+      "tier": "Silver",
+      "summary": "Gain @BonusDamagePerMSDifference*1000@% bonus damage per 10 Move Speed you have more than the target.",
+      "base_power": 42,
+      "tags": [
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "don-t-chase",
+      "name": "Don't Chase",
+      "tier": "Silver",
+      "summary": "You become Ghosted and leave a trail of poisonous gas behind you, dealing magic damage to enemies inside.",
+      "base_power": 42,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "doomsayer",
+      "name": "Doomsayer",
+      "tier": "Prismatic",
+      "summary": "Hitting an enemy champion with an ability hits grant you permanent Cursed Power . Gain Adaptive Force based on your Cursed Power .",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "draw-your-sword",
+      "name": "Draw Your Sword",
+      "tier": "Prismatic",
+      "summary": "You are now melee. Gain Attack Damage , Health , Attack Speed , Lifesteal , and Move Speed based on how much Attack Range you lost.",
+      "base_power": 55,
+      "tags": [
+        "ad",
+        "attack-speed",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dreadbringer",
+      "name": "Dreadbringer",
+      "tier": "Prismatic",
+      "summary": "Gain an aura that continuously harvests permanent Cursed Power per enemy champion inside. Gain max Health based on your Cursed Power .",
+      "base_power": 55,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "dual-wield",
+      "name": "Dual Wield",
+      "tier": "Prismatic",
+      "summary": "When you Attack, fire a bolt that deals @AttackReduction*100@% damage and applies your {{ Item_Keyword_OnHit }} effects at @OnHitMod*100@% effectiveness. Gain @AttackSpeed*100@% total Attack Speed .",
+      "base_power": 55,
+      "tags": [
+        "attack-speed"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "earthwake",
+      "name": "Earthwake",
+      "tier": "Prismatic",
+      "summary": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 1 second.",
+      "base_power": 55,
+      "tags": [
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "enchanted-flask",
+      "name": "Enchanted Flask",
+      "tier": "Silver",
+      "summary": "Gain a Spell Shield every @Cooldown@ seconds.",
+      "base_power": 42,
+      "tags": [
+        "ability-haste",
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "energetic",
+      "name": "Energetic",
+      "tier": "Silver",
+      "summary": "Gain Energized @EnergizeAmpMovementCharge*100@% quicker. Triggering Energized fires a Magic Missile , dealing up to @MaxHealthDamagePerMissile*100@% max Health true damage based on distance traveled.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "erosion",
+      "name": "Erosion",
+      "tier": "Silver",
+      "summary": "Damaging enemies adds a stacking Armor and Magic Resist shred for @ShredDuration@s.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "escapade",
+      "name": "escAPADe",
+      "tier": "Silver",
+      "summary": "Convert Ability Power to Bonus Attack Damage . Gain @ADAmp*100@% Attack Damage .",
+      "base_power": 42,
+      "tags": [
+        "ap",
+        "ad"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ethereal-weapon",
+      "name": "Ethereal Weapon",
+      "tier": "Gold",
+      "summary": "Your Abilities apply {{ Item_Keyword_OnHit }} effects.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "eureka",
+      "name": "Eureka",
+      "tier": "Prismatic",
+      "summary": "Gain Ability Haste equal to @APToHasteConversion*100@% Ability Power .",
+      "base_power": 55,
+      "tags": [
+        "ap",
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "executioner",
+      "name": "Executioner",
+      "tier": "Silver",
+      "summary": "Deal @BonusDamage*100@% more damage to enemies below @HealthThreshold*100@% health. Reset your basic abilities on takedown.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "extendo-arm",
+      "name": "Extendo-Arm",
+      "tier": "Gold",
+      "summary": "Autocast fire a Blitzcrank hook every 12 seconds at a nearby enemy champion.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "fallen-aegis",
+      "name": "Fallen Aegis",
+      "tier": "Silver",
+      "summary": "Start combat with a Black Shield for @ShieldDuration@s. Black Shield blocks Magic Damage and Immobilizing effects.",
+      "base_power": 42,
+      "tags": [
+        "ap",
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "fan-the-hammer",
+      "name": "Fan the Hammer",
+      "tier": "Prismatic",
+      "summary": "When you Attack, fire @AdditionalBolts@ bolts that each deal physical damage and applies your {{ Item_Keyword_OnHit }}.",
+      "base_power": 55,
+      "tags": [
+        "ad"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "feel-the-burn",
+      "name": "Feel the Burn",
+      "tier": "Prismatic",
+      "summary": "Gain the Feel the Burn Summoner Spell. Feel the Burn casts Ignite and Exhaust on all nearby enemy champions.",
+      "base_power": 55,
+      "tags": [
+        "burn"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "fey-magic",
+      "name": "Fey Magic",
+      "tier": "Prismatic",
+      "summary": "Damaging with your Ultimate Polymorphs enemies for a few seconds.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "fire-sale",
+      "name": "Fire Sale",
+      "tier": "Silver",
+      "summary": "Instantly sell all your non-quest items for @SellValueTooltip@% of their direct buy price. Great for all those discounted anvils.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "firebrand",
+      "name": "Firebrand",
+      "tier": "Gold",
+      "summary": "Your Attacks apply an infinitely stacking Burn {{ Item_Keyword_OnHit }}, dealing damage over time.",
+      "base_power": 48,
+      "tags": [
+        "on-hit",
+        "burn"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "tier": "Silver",
+      "summary": "Autocast Gain Movement Speed and conjure three flames that orbit you, targetting the closest visible enemy in range and dealing magic damage .",
+      "base_power": 42,
+      "tags": [
+        "ap",
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "first-aid-kit",
+      "name": "First-Aid Kit",
+      "tier": "Silver",
+      "summary": "Gain @HealShieldAmp*100@% Heal and Shield Power .",
+      "base_power": 42,
+      "tags": [
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "flashy",
+      "name": "Flashy",
+      "tier": "Gold",
+      "summary": "Your Flash has @MaxAmmo@ Ammo and a @FlashCooldown@ second Cooldown.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "from-beginning-to-end",
+      "name": "From Beginning to End",
+      "tier": "Gold",
+      "summary": "Gain the First Strike and Dark Harvest Keystone Runes.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "frost-wraith",
+      "name": "Frost Wraith",
+      "tier": "Silver",
+      "summary": "Autocast Root nearby enemies for @RootDuration@ seconds every @Cooldown@ seconds.",
+      "base_power": 42,
+      "tags": [
+        "ability-haste",
+        "cc"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "frozen-mallet",
+      "name": "Frozen Mallet",
+      "tier": "Silver",
+      "summary": "Dealing damage Slows enemies.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "fruits-of-your-labor",
+      "name": "Fruits of Your Labor",
+      "tier": "Silver",
+      "summary": "Power Flowers are @AmpAmount*100@% more effective on you and are shared with your ally.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "gain-a-prismatic-stat-anvil",
+      "name": "Gain a Prismatic Stat Anvil",
+      "tier": "Silver",
+      "summary": "Gain a %i:StatAnvil% Prismatic Stat Anvil .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "gain-an-augment-slot",
+      "name": "Gain an Augment slot",
+      "tier": "Silver",
+      "summary": "Unlock your @TooltipSlotToUnlock@th %i:Augment% Augment Slot . In @RoundsUntilFreeAugment@ rounds gain a %i:Augment% Silver Augment .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "gain-stat-anvil",
+      "name": "Gain Stat Anvil",
+      "tier": "Silver",
+      "summary": "Gain a random %i:StatAnvil% Stat Anvil.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "gamba-anvil",
+      "name": "Gamba Anvil",
+      "tier": "Prismatic",
+      "summary": "Gain +%i:goldCoins%@GoldBonus@ gold and reduce the price of all anvils. Prismatic Anvils : -%i:goldCoins%@PrismaticCostReduction@ gold Legendary Anvils : -%i:goldCoins%@LegendaryCostReduction@ gold Stat Anvils : -%i:goldCoins%@StatCostReduction@ gold Items acquired from anvils resell for -%i:goldCoins%500 gold less.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "giant-slayer",
+      "name": "Giant Slayer",
+      "tier": "Prismatic",
+      "summary": "Become tiny, gain Move Speed , and bonus damage to champions based on how much larger they are than you.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "goliath",
+      "name": "Goliath",
+      "tier": "Prismatic",
+      "summary": "Become large, gaining @HealthAmp*100@% Health and @AFAmp*100@% Adaptive Force .",
+      "base_power": 55,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "goredrink",
+      "name": "Goredrink",
+      "tier": "Silver",
+      "summary": "Gain @Omnivamp*100@% Omnivamp .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "grievous-venom",
+      "name": "Grievous Venom",
+      "tier": "Silver",
+      "summary": "Dealing damage to an enemy champion reduces any shields they gain, and applies Grievous Wounds , reducing any healing they receive.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "guilty-pleasure",
+      "name": "Guilty Pleasure",
+      "tier": "Silver",
+      "summary": "Immobilizing or Grounding enemy champions heals you .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "hat-trick",
+      "name": "Hat Trick",
+      "tier": "Gold",
+      "summary": "Instantly gain @HatsToGrant@ hats , and reduce the price of Cappa Juice by @HatTrickPriceReduction@. When your health drops below @LowHealthThreshold*100@% gain Move Speed and a shield , but lose one hat .",
+      "base_power": 48,
+      "tags": [
+        "heal-shield",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "heavy-hitter",
+      "name": "Heavy Hitter",
+      "tier": "Silver",
+      "summary": "Your Attacks deal additional physical damage equal to @HealthPercent*100@% of your max Health.",
+      "base_power": 42,
+      "tags": [
+        "ad",
+        "on-hit",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "hive-mind",
+      "name": "Hive Mind",
+      "tier": "Prismatic",
+      "summary": "Start each round with @StartingBees@ Bee, gain additonal Bees by harvesting flowers. Damaging an enemy champion sends a Bee dealing @BeeDamage@ magic damage over @DebuffDuration@ seconds on arrival, before returning to you.",
+      "base_power": 55,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "hold-very-still",
+      "name": "Hold Very Still",
+      "tier": "Silver",
+      "summary": "Gain Guerrilla Warfare . Not moving causes you to turn Invisibile until you move. Exiting this Invisibility , causes your next attack to deal bonus magic damage .",
+      "base_power": 42,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "holy-fire",
+      "name": "Holy Fire",
+      "tier": "Gold",
+      "summary": "Healing or Shielding applies an infinitely stacking Burn to a nearby enemy, dealing percent max Health magic damage over a few seconds.",
+      "base_power": 48,
+      "tags": [
+        "ap",
+        "burn",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "homeguard",
+      "name": "Homeguard",
+      "tier": "Silver",
+      "summary": "Gain @spell.Augment_Homeguard:MovementSpeed*100@% Move Speed , disabled for @spell.Augment_Homeguard:DisableCooldown@ seconds after taking damage.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "hybrid",
+      "name": "Hybrid",
+      "tier": "Gold",
+      "summary": "When you deal damage with an Attack, your next Ability deals @AbilityBoost*100@% increased damage. When you deal damage with an Ability, your next Attack deals @AttackBoost*100@% increased damage.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ice-cold",
+      "name": "Ice Cold",
+      "tier": "Silver",
+      "summary": "Your Slowing effects reduce Move Speed by an extra @ExtraSlowAmount@.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "impassable",
+      "name": "Impassable",
+      "tier": "Gold",
+      "summary": "Gain the Aftershock and Glacial Augment Keystone Runes.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "infernal-conduit",
+      "name": "Infernal Conduit",
+      "tier": "Prismatic",
+      "summary": "Abilities apply a stacking burn that refunds basic ability cooldowns.",
+      "base_power": 60,
+      "tags": [
+        "burn",
+        "dot",
+        "ability-haste",
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "infernal-soul",
+      "name": "Infernal Soul",
+      "tier": "Silver",
+      "summary": "You gain the Infernal Dragon Soul, dealing bonus damage when you hit enemies with Abilities or Attacks.",
+      "base_power": 42,
+      "tags": [
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "it-s-critical",
+      "name": "It's Critical",
+      "tier": "Gold",
+      "summary": "Gain %i:scaleCrit% @CritChance*100@% Crit chance .",
+      "base_power": 48,
+      "tags": [
+        "crit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "it-s-killing-time",
+      "name": "It's Killing Time",
+      "tier": "Gold",
+      "summary": "After casting your Ultimate , mark all enemy champions for death. While marked, store damage dealt to them, and detonate the damage when the mark ends.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "jeweled-gauntlet",
+      "name": "Jeweled Gauntlet",
+      "tier": "Prismatic",
+      "summary": "Your abilities can critically strike for bonus damage.",
+      "base_power": 60,
+      "tags": [
+        "ap",
+        "crit",
+        "burst",
+        "ability-damage"
+      ],
+      "requires": [],
+      "warnings": [
+        "Weak without AP or ability-focused scaling."
+      ]
+    },
+    {
+      "id": "juice-box",
+      "name": "Juice Box",
+      "tier": "Silver",
+      "summary": "Each round, everyone on your team gains @JuiceCount@ Juice.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "keystone-conjurer",
+      "name": "Keystone Conjurer",
+      "tier": "Gold",
+      "summary": "Gain the Summon Aery and Arcane Comet Keystone Runes.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "lamb-s-respite",
+      "name": "Lamb's Respite",
+      "tier": "Silver",
+      "summary": "Gain @RevivesToGain@ additional revive, and cuts the time needed to revive in half.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "laser-eyes",
+      "name": "Laser Eyes",
+      "tier": "Prismatic",
+      "summary": "There is a laser in the direction you are facing that deals continuous magic damage .",
+      "base_power": 55,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "leg-day",
+      "name": "Leg Day",
+      "tier": "Silver",
+      "summary": "Gain @MovementSpeed@ Movement Speed and @SlowResist*100@% Slow Resist .",
+      "base_power": 42,
+      "tags": [
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "level-augments",
+      "name": "Level Augments",
+      "tier": "Silver",
+      "summary": "Remove an %i:Augment% Augment . Gain @AugmentLevelsToGrant@ random %i:AugmentLevel% Augment Levels .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "light-em-up",
+      "name": "Light 'em Up!",
+      "tier": "Silver",
+      "summary": "Every 4th Attack deals additional magic damage {{ Item_Keyword_OnHit }}.",
+      "base_power": 42,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "light-warden",
+      "name": "Light Warden",
+      "tier": "Gold",
+      "summary": "Every few seconds, Autocast a warding light, Shielding yourself and allies it passes through before returning, repeating the effect.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "lightning-strikes",
+      "name": "Lightning Strikes",
+      "tier": "Gold",
+      "summary": "Gain @TotalASValue*100@% total Attack Speed . At @Breakpoint1@ Attacks per second , deal additional magic damage {{ Item_Keyword_OnHit }}.",
+      "base_power": 48,
+      "tags": [
+        "ap",
+        "attack-speed",
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "mad-scientist",
+      "name": "Mad Scientist",
+      "tier": "Prismatic",
+      "summary": "Each Round you'll either grow large ( Adaptive Force and Health ) or tiny ( Ability Haste and Move Speed ).",
+      "base_power": 55,
+      "tags": [
+        "ability-haste",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "magic-missile",
+      "name": "Magic Missile",
+      "tier": "Gold",
+      "summary": "Dealing damage with an Ability fires @NumberOfMissiles@ magic missiles, each dealing percent max Health true damage .",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "magical-girl",
+      "name": "Magical Girl",
+      "tier": "Prismatic",
+      "summary": "Each round a star falls, picking it up transforms you into a powerful Magical Girl. As a Magical Girl, stars rain down around you and your enemies, dealing magic damage .",
+      "base_power": 55,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "marksmage",
+      "name": "Marksmage",
+      "tier": "Gold",
+      "summary": "Your Attacks deal additional physical damage equal to @APRatio*100@% Ability Power .",
+      "base_power": 48,
+      "tags": [
+        "ap",
+        "ad",
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "master-of-duality",
+      "name": "Master of Duality",
+      "tier": "Prismatic",
+      "summary": "Your Attacks grant you Ability Power {{ Item_Keyword_OnHit }} and your Abilities grant you Attack Damage , until the end of the round.",
+      "base_power": 55,
+      "tags": [
+        "ap",
+        "ad",
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "mind-to-matter",
+      "name": "Mind to Matter",
+      "tier": "Silver",
+      "summary": "Increase max Health by half of your Mana .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "minionmancer",
+      "name": "Minionmancer",
+      "tier": "Gold",
+      "summary": "Your summons gain @MinionAmp*100@% increased size, health, and damage.",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "mirror-image",
+      "name": "Mirror Image",
+      "tier": "Silver",
+      "summary": "When you drop below @HealthThreshold*100@% Health , briefly become Invisible and create 4 clones of yourself.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "mountain-soul",
+      "name": "Mountain Soul",
+      "tier": "Silver",
+      "summary": "You gain the Mountain Soul, gaining a Shield after being out of combat for a short time.",
+      "base_power": 42,
+      "tags": [
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "mystic-punch",
+      "name": "Mystic Punch",
+      "tier": "Prismatic",
+      "summary": "Attacks reduce your remaining ability cooldowns on hit.",
+      "base_power": 58,
+      "tags": [
+        "on-hit",
+        "attack-speed",
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "nesting-doll",
+      "name": "Nesting Doll",
+      "tier": "Prismatic",
+      "summary": "Gain @BonusLives@ additional Revives , and begin reviving yourself after you die. When you Revive Knockback enemies around you, and come back smaller with reduced max Health .",
+      "base_power": 55,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "now-you-see-me",
+      "name": "Now You See Me",
+      "tier": "Silver",
+      "summary": "Gain the Now You See Me Summoner Spell. Now You See Me teleports you back to the starting position of your last Movement Ability.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "null-augment",
+      "name": "Null Augment",
+      "tier": "Silver",
+      "summary": "Null",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "numb-to-pain",
+      "name": "Numb to Pain",
+      "tier": "Silver",
+      "summary": "@MeleeReduction*100@% of damage you take instead happens over @BleedDuration@ seconds (@RangedReduction*100@% for ranged champions).",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "oathsworn",
+      "name": "Oathsworn",
+      "tier": "Gold",
+      "summary": "Replace Flee with Fate's Call . Fate's Call making your ally Untargetable for up to 4 seconds. your ally can launch themself out, Knocking Back enemies.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ocean-soul",
+      "name": "Ocean Soul",
+      "tier": "Silver",
+      "summary": "Gain the Ocean Soul, granting high Health and Mana regen after damaging enemies.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ok-boomerang",
+      "name": "OK Boomerang",
+      "tier": "Gold",
+      "summary": "Autocast throw a boomerang at a nearby enemy every @Cooldown@s.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "omni-soul",
+      "name": "Omni Soul",
+      "tier": "Prismatic",
+      "summary": "Gain @SoulsToAdd@ random Dragon Souls .",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "orbital-laser",
+      "name": "Orbital Laser",
+      "tier": "Prismatic",
+      "summary": "Replace Summoner Flee with Orbital Laser . After a delay, call down an orbital laser that deals @DamagetoChampions*100@% max Health true damage plus @TotalDamageOverTimeTooltip@ magic damage over @GroundDuration@ seconds.",
+      "base_power": 55,
+      "tags": [
+        "ap",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "outlaw-s-grit",
+      "name": "Outlaw's Grit",
+      "tier": "Gold",
+      "summary": "After using a Dash, Blink, or Teleport Ability you gain Armor and Magic Resist .",
+      "base_power": 48,
+      "tags": [
+        "tank",
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "overflow",
+      "name": "Overflow",
+      "tier": "Gold",
+      "summary": "Your Mana costs are doubled. Your Ability Heals , Shields , and damage are increased based on your max Mana .",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "pandora-s-box",
+      "name": "Pandora's Box",
+      "tier": "Prismatic",
+      "summary": "Transmute all of your augments into random Prismatic%i:Augment% Augments .",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "panic-room",
+      "name": "Panic Room",
+      "tier": "Silver",
+      "summary": "Once per combat, when you would die, instead turn into a wisp, set yourself to @HealthLock*100@% Health , and travel to a random spot in the arena.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "parasitic-mutation",
+      "name": "Parasitic Mutation",
+      "tier": "Silver",
+      "summary": "Every round this mutates into one of your opponent's augments. Only mutates into augments you could roll.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "parasitic-relationship",
+      "name": "Parasitic Relationship",
+      "tier": "Gold",
+      "summary": "{{ Cherry_ParasiticRelationship@TeamSize@_Summary }}",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "perseverance",
+      "name": "Perseverance",
+      "tier": "Gold",
+      "summary": "Gain hugely increased Health Regen , further increased at low Health .",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "phenomenal-evil",
+      "name": "Phenomenal Evil",
+      "tier": "Gold",
+      "summary": "Gain permanent AP whenever you hit enemy champions with abilities.",
+      "base_power": 50,
+      "tags": [
+        "ap",
+        "poke",
+        "dot"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "prismatic-egg",
+      "name": "Prismatic Egg",
+      "tier": "Prismatic",
+      "summary": "Gain @KillStackCredit@ stack on takedown, once per champion per round. After @RequiredKillCount@ stacks, this hatches into a Prismatic Item Anvil , %i:Augment% Prismatic Augment , and a %i:StatAnvil% Prismatic Stat Anvil .",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quantum-computing",
+      "name": "Quantum Computing",
+      "tier": "Prismatic",
+      "summary": "Periodically Autocast a massive slash around you, dealing physical damage . Enemies hit by the outer edge are Slowed , take additional damage , and heal you.",
+      "base_power": 55,
+      "tags": [
+        "ad",
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quest-angel-of-retribution",
+      "name": "Quest: Angel of Retribution",
+      "tier": "Gold",
+      "summary": "Requirement: Heal or prevent @RequirementAmount@ damage to allies. Reward: Gain @AttackSpeed*100@% Attack Speed , and your Attacks deal additional magic damage equal to @HealPowerToDamageConversion*100@% Heal/Shield Power .",
+      "base_power": 48,
+      "tags": [
+        "ap",
+        "attack-speed",
+        "on-hit",
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quest-mad-hatter",
+      "name": "Quest: Mad Hatter",
+      "tier": "Gold",
+      "summary": "Requirement: Wear @QuestThreshold@ hats at the end of combat. Reward: Gain Adaptive Force , Armor , Magic Resist , Tenacity , and Movement Speed per hat.",
+      "base_power": 48,
+      "tags": [
+        "tank",
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quest-rite-of-the-forge-god",
+      "name": "Quest: Rite Of The Forge God",
+      "tier": "Prismatic",
+      "summary": "Requirement: Purchase @AnvilsReqToComplete@ Item Anvils. Reward: All of your items become Masterwork , increasing their stats by @ItemPercentAmp*100@%.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quest-steel-your-heart",
+      "name": "Quest: Steel Your Heart",
+      "tier": "Gold",
+      "summary": "Requirement: Possess Heartsteel with @StackThreshold@+ stacks. Reward: Multiply your Heartsteel stacks by @StackMultiplication@. Increase your Health Regeneration by @StacktoRegenConversion*100@% of your Heartsteel stacks.",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quest-three-sacred-treasures",
+      "name": "Quest: Three Sacred Treasures",
+      "tier": "Gold",
+      "summary": "Requirement: Possess Infinity Edge, Perplexity, and Hextech Gunblade. Reward: Yunara's Attacks are replaced with lasers that deal mixed damage.",
+      "base_power": 48,
+      "tags": [
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quest-urf-s-champion",
+      "name": "Quest: Urf's Champion",
+      "tier": "Gold",
+      "summary": "Requirement: Score @TakedownsNeeded@ takedowns. Reward: Golden Spatula",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "quest-wooglet-s-witchcap",
+      "name": "Quest: Wooglet's Witchcap",
+      "tier": "Prismatic",
+      "summary": "Immediate: Gain Needlessly Large Rod . Requirement: Possess Rabadon's Deathcap and Zhonya's Hourglass . Reward: Gain Wooglet's Witchcap .",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "rabble-rousing",
+      "name": "Rabble Rousing",
+      "tier": "Gold",
+      "summary": "Using an Ability restores @HealAmount@ Health .",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "raid-boss",
+      "name": "Raid Boss",
+      "tier": "Prismatic",
+      "summary": "You start each round imprisoned. While imprisoned, you have massive damage reduction and accumulate size, and power over time. When you escape, Knock Back enemies and gaining Shield .",
+      "base_power": 55,
+      "tags": [
+        "heal-shield",
+        "cc"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "tier": "Gold",
+      "summary": "Grants a large flat amount of Ability Haste.",
+      "base_power": 50,
+      "tags": [
+        "ability-haste",
+        "poke",
+        "support"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "remnant-of-the-watchers",
+      "name": "Remnant of the Watchers",
+      "tier": "Silver",
+      "summary": "Reduce the Attack Speed of nearby champions.",
+      "base_power": 42,
+      "tags": [
+        "attack-speed"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "replace-augment",
+      "name": "Replace Augment",
+      "tier": "Silver",
+      "summary": "Replace one of your %i:Augment% Augments with an Augment @TierIncreaseToolTipOnly@%i:AugmentLevel% tier higher .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "repulsor",
+      "name": "Repulsor",
+      "tier": "Silver",
+      "summary": "On dropping below @HealthThreshold1*100@% or @HealthThreshold2*100@% Health, nearby enemies are Knocked Back .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "restart",
+      "name": "Restart",
+      "tier": "Gold",
+      "summary": "Your non-Ultimate Abilities Automatically refresh every @CoolDown@ seconds.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "restless-restoration",
+      "name": "Restless Restoration",
+      "tier": "Gold",
+      "summary": "You constantly heal while moving.",
+      "base_power": 48,
+      "tags": [
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "righteous-fury",
+      "name": "Righteous Fury",
+      "tier": "Prismatic",
+      "summary": "Healing or Shielding increases your Ability damage by @SpellDamagePerStack*100@%, stacking infinitely for the round.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "sacrifice-for-gold",
+      "name": "Sacrifice: For Gold",
+      "tier": "Gold",
+      "summary": "Sacrifice @HealthReduction*100@% of your current health . After @RoundCountCap@ rounds, gain a bonus Gold Augment and restore your health.",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "sacrifice-for-prismatic",
+      "name": "Sacrifice: For Prismatic",
+      "tier": "Prismatic",
+      "summary": "Sacrifice @HealthReduction*100@% of your current health . After @RoundCountCap@ rounds, gain a bonus Prismatic Augment and restore your health.",
+      "base_power": 55,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "sacrifice-for-silver",
+      "name": "Sacrifice: For Silver",
+      "tier": "Silver",
+      "summary": "After @RoundCountCap@ rounds, gain a bonus Silver Augment .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "scopiest-weapons",
+      "name": "Scopiest Weapons",
+      "tier": "Prismatic",
+      "summary": "Gain @RangeIncrease@ Attack Range.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "searing-dawn",
+      "name": "Searing Dawn",
+      "tier": "Gold",
+      "summary": "Your Abilities mark enemies, causing them to take additional magic damage from your ally's next Attack or Ability.",
+      "base_power": 48,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "self-destruct",
+      "name": "Self Destruct",
+      "tier": "Silver",
+      "summary": "Every @BombDelay@ seconds Autocast , attach a bomb to yourself, it explodes, dealing massive true damage and Knocking Up nearby enemies.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "serve-beyond-death",
+      "name": "Serve Beyond Death",
+      "tier": "Silver",
+      "summary": "The first time you would die each round, instead return to full Health , decaying over time. Taking down an enemy champion while your Health is decaying stops the decay .",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "shadow-runner",
+      "name": "Shadow Runner",
+      "tier": "Silver",
+      "summary": "After using a dash, leap, blink, or teleport Ability or exiting Stealth , gain @spell.Augment_ShadowRunner:MSAmount@ Move Speed for @spell.Augment_ShadowRunner:BuffDuration@ seconds.",
+      "base_power": 42,
+      "tags": [
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "shrink-ray",
+      "name": "Shrink Ray",
+      "tier": "Gold",
+      "summary": "Your Attacks reduce the target's damage and size by @DamageReduction*100@% {{ Item_Keyword_OnHit }}.",
+      "base_power": 48,
+      "tags": [
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "silver-spoon",
+      "name": "Silver Spoon",
+      "tier": "Silver",
+      "summary": "Deal increased damage per %i:Augment% Silver Augment you have.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "skilled-sniper",
+      "name": "Skilled Sniper",
+      "tier": "Gold",
+      "summary": "Hitting an enemy with a non-Ultimate Ability at far range drastically reduces its Cooldown.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "slap-around",
+      "name": "Slap Around",
+      "tier": "Silver",
+      "summary": "Each time you Immobilize or Ground an enemy, gain %i:miniAdaptiveForce% @AdaptiveForce@ Adaptive Force for the round.",
+      "base_power": 42,
+      "tags": [
+        "cc"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "slime-time",
+      "name": "Slime Time",
+      "tier": "Silver",
+      "summary": "Every few seconds Autocast a burst slime from your body, dealing magic damage to nearby enemies. If you hit a champion, secrete a blob that heals you when walked over.",
+      "base_power": 42,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "slow-cooker",
+      "name": "Slow Cooker",
+      "tier": "Prismatic",
+      "summary": "Every second, apply an infinitely stacking Burn to nearby enemy champions, scaling with your max Health .",
+      "base_power": 55,
+      "tags": [
+        "burn",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "sonic-boom",
+      "name": "Sonic Boom",
+      "tier": "Silver",
+      "summary": "Buffing, Healing , or Shielding your ally deals damage and Slows enemies surrounding them.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "soul-siphon",
+      "name": "Soul Siphon",
+      "tier": "Gold",
+      "summary": "Heal for @HealPercentage*100@% of damage done by Critical Strikes . Gain %i:scaleCrit% @CritChance*100@% Crit chance .",
+      "base_power": 48,
+      "tags": [
+        "crit",
+        "heal-shield"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "spellwake",
+      "name": "Spellwake",
+      "tier": "Prismatic",
+      "summary": "Hitting enemies with Abilities creates a blast that deals magic damage from you to the location you hit them.",
+      "base_power": 55,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "spin-to-win",
+      "name": "Spin To Win",
+      "tier": "Silver",
+      "summary": "Your spin Abilities gain @SpinHaste@ Ability Haste and deal @SpinDamageAmp*100@% more damage!",
+      "base_power": 42,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "spirit-link",
+      "name": "Spirit Link",
+      "tier": "Prismatic",
+      "summary": "{{Cherry_SpiritLink@TeamSize@_Summary}}",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "stackosaurus-rex",
+      "name": "Stackosaurus Rex",
+      "tier": "Silver",
+      "summary": "When you gain permanent Stacks of an Ability, gain @StackModifier*100@% more!",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "stats-on-stats-on-stats",
+      "name": "Stats on Stats on Stats!",
+      "tier": "Prismatic",
+      "summary": "Gain @AmountOfStatAnvils@ %i:StatAnvil% Stat Anvils!",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "stats-on-stats",
+      "name": "Stats on Stats!",
+      "tier": "Gold",
+      "summary": "Gain @AmountOfStatAnvils@ %i:StatAnvil% Stat Anvils!",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "stats",
+      "name": "Stats!",
+      "tier": "Silver",
+      "summary": "Gain @AmountOfStatAnvils@ %i:StatAnvil% Stat Anvils!",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "summoner-revolution",
+      "name": "Summoner Revolution",
+      "tier": "Gold",
+      "summary": "Your Summoner Spells gain @BonusCharges@ additional charge(s). Flash resets every round.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "summoner-s-roulette",
+      "name": "Summoner's Roulette",
+      "tier": "Prismatic",
+      "summary": "Replace your Summoner Spells with random ones. When you use a Summoner Spell , replace it with another random one on a @Cooldown@ second Cooldown.",
+      "base_power": 55,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "swindler-s-orb",
+      "name": "Swindler's Orb",
+      "tier": "Silver",
+      "summary": "Dealing damage to an enemy champion reduces their shields .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "symbiotic-mutation",
+      "name": "Symbiotic Mutation",
+      "tier": "Gold",
+      "summary": "Every round this mutates into one of your ally's augments. Only mutates into augments you could roll.",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "symphony-of-war",
+      "name": "Symphony of War",
+      "tier": "Prismatic",
+      "summary": "Gain the Lethal Tempo and Conqueror Keystone Runes.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "tank-engine",
+      "name": "Tank Engine",
+      "tier": "Gold",
+      "summary": "Gain increased size and percent bonus Health per takedown.",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "tank-it-or-leave-it",
+      "name": "Tank It Or Leave It",
+      "tier": "Silver",
+      "summary": "You can Critically Defend using your Crit Chance (max @MaxChance*100@% chance) , giving you a chance to reduce damage. Gain %i:scaleCrit% @CritChance*100@% Crit Chance .",
+      "base_power": 42,
+      "tags": [
+        "crit",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "tap-dancer",
+      "name": "Tap Dancer",
+      "tier": "Prismatic",
+      "summary": "Your Attacks grant you @MSPerHit@ Move Speed {{ Item_Keyword_OnHit }}. Gain Attack Speed equal to @MSToASConversion*10000@% of your Move Speed .",
+      "base_power": 55,
+      "tags": [
+        "attack-speed",
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "the-brutalizer",
+      "name": "The Brutalizer",
+      "tier": "Silver",
+      "summary": "Gain @AD@ Attack Damage , @AbilityHaste@ Ability Haste, and @Lethality@ Lethality .",
+      "base_power": 42,
+      "tags": [
+        "ad",
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "thread-the-needle",
+      "name": "Thread the Needle",
+      "tier": "Gold",
+      "summary": "Gain @PercentPen*100@% %i:scaleAPen% Armor Penetration and %i:scaleMPen% Magic Penetration .",
+      "base_power": 48,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "tormentor",
+      "name": "Tormentor",
+      "tier": "Silver",
+      "summary": "Immobilizing or Grounding enemy champions applies a Burn that deals damage over time, stacking infinitely.",
+      "base_power": 42,
+      "tags": [
+        "burn"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "trailblazer",
+      "name": "Trailblazer",
+      "tier": "Silver",
+      "summary": "Dashing or Blinking applies a Burn to a nearby enemy that deals damage over time, stacking infinitely.",
+      "base_power": 42,
+      "tags": [
+        "burn"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "transmute-chaos",
+      "name": "Transmute: Chaos",
+      "tier": "Prismatic",
+      "summary": "Gain @AugmentsToGrantToolTipOnly@ random %i:Augment%Augments .",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "transmute-gold",
+      "name": "Transmute: Gold",
+      "tier": "Silver",
+      "summary": "Gain a random %i:Augment% Gold Augment .",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "transmute-prismatic",
+      "name": "Transmute: Prismatic",
+      "tier": "Gold",
+      "summary": "Gain a random %i:Augment% Prismatic Augment .",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "trickster-demon",
+      "name": "Trickster Demon",
+      "tier": "Gold",
+      "summary": "When you exit stealth explode for @TotalDamage@ Magic Damage , your clones and traps will do the same on death.",
+      "base_power": 48,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "trueshot-prodigy",
+      "name": "Trueshot Prodigy",
+      "tier": "Prismatic",
+      "summary": "When you damage a champion from far away, fire a Trueshot Barrage at them.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "twice-thrice",
+      "name": "Twice Thrice",
+      "tier": "Gold",
+      "summary": "Every @ProcCadence@ attacks, your {{ Item_Keyword_OnHit }} effects trigger a second time.",
+      "base_power": 48,
+      "tags": [
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "typhoon",
+      "name": "Typhoon",
+      "tier": "Silver",
+      "summary": "Your Attacks fire a bolt at an additional target dealing reduced damage and applying {{ Item_Keyword_OnHit }} effects.",
+      "base_power": 42,
+      "tags": [
+        "on-hit"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ultimate-revolution",
+      "name": "Ultimate Revolution",
+      "tier": "Prismatic",
+      "summary": "Once per round, refresh your Ultimate after casting it.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ultimate-roulette",
+      "name": "Ultimate Roulette",
+      "tier": "Prismatic",
+      "summary": "Replace Flee with a random Ultimate . After casting the Ultimate , replace it with new random Ultimate .",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "ultimate-unstoppable",
+      "name": "Ultimate Unstoppable",
+      "tier": "Silver",
+      "summary": "After using your Ultimate, you become immune to crowd control for @UnstoppableDuration@ seconds. (@Cooldown@ second Cooldown).",
+      "base_power": 42,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "undying-guard",
+      "name": "Undying Guard",
+      "tier": "Gold",
+      "summary": "Upon reviving with Cultivation of War, Zaahen deals damage to nearby enemies based on their current Health and knocks all targets back, becoming impervious to damage dealt by champions outside of the circle created and gains a brief burst of movement speed.",
+      "base_power": 48,
+      "tags": [
+        "tank",
+        "dash"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "unshackled",
+      "name": "Unshackled",
+      "tier": "Gold",
+      "summary": "You can now Hijack your ally's ultimate. On takedown, reduce Hijack's lockout and cooldown by @TakedownRefund*100@%. Gain @UltimateHaste@ Ultimate Haste.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "vanish",
+      "name": "Vanish",
+      "tier": "Gold",
+      "summary": "Gain the Vanish Summoner Spell. Vanish turns you Invisible .",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "vengeance",
+      "name": "Vengeance",
+      "tier": "Gold",
+      "summary": "{{ Cherry_Vengeance@TeamSize@_Summary }}",
+      "base_power": 48,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "vulnerability",
+      "name": "Vulnerability",
+      "tier": "Gold",
+      "summary": "Your Item and damage over time effects can Critically Strike . Gain %i:scaleCrit% @CritChance*100@% Crit chance .",
+      "base_power": 48,
+      "tags": [
+        "crit",
+        "burn"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "warmup-routine",
+      "name": "Warmup Routine",
+      "tier": "Silver",
+      "summary": "Gain the Warmup Routine Summoner Spell. Channel your inner dancer to increase your damage by 2% per second, up to @MaxStacks@% max.",
+      "base_power": 42,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "we-ll-be-right-back",
+      "name": "We'll Be Right Back",
+      "tier": "Gold",
+      "summary": "Gain Time Stop Summoner Spell. Time Stop : ALL nearby champions are put in Stasis . The Stasis is shorter on you, and during it you Heal based on missing Health.",
+      "base_power": 48,
+      "tags": [
+        "heal-shield",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "willing-sacrifice",
+      "name": "Willing Sacrifice",
+      "tier": "Gold",
+      "summary": "When an allied champion drops below @AllyHealthThreshold*100@% Health , trade some of your health to Shield them.",
+      "base_power": 48,
+      "tags": [
+        "heal-shield",
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "wisdom-of-ages",
+      "name": "Wisdom of Ages",
+      "tier": "Prismatic",
+      "summary": "Gain 1 level now, and 1 bonus level every other round. Your level cap is removed. If taken after round @RoundCounterForBonus@, gain @BonusForLatePick@ additional levels.",
+      "base_power": 55,
+      "tags": [],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "witchful-thinking",
+      "name": "Witchful Thinking",
+      "tier": "Silver",
+      "summary": "Gain %i:scaleAP% @AP@ Ability Power .",
+      "base_power": 42,
+      "tags": [
+        "ap"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "with-haste",
+      "name": "With Haste",
+      "tier": "Gold",
+      "summary": "Gain Move Speed equal to @AbilityHasteToMSConversion*100@% of your Ability Haste.",
+      "base_power": 48,
+      "tags": [
+        "ability-haste"
+      ],
+      "requires": [],
+      "warnings": []
+    },
+    {
+      "id": "wolf-s-frenzy",
+      "name": "Wolf's Frenzy",
+      "tier": "Silver",
+      "summary": "Lose your innate revive. Increase your Health by @HealthPercentageMod*100@% . If you deal damage that would leave a champion below below @ExecuteThreshold*100@% maximum health , execute them.",
+      "base_power": 42,
+      "tags": [
+        "tank"
+      ],
+      "requires": [],
+      "warnings": []
+    }
+  ],
+  "overrides": [
+    {
+      "champion_id": "brand",
+      "augment_id": "infernal-conduit",
+      "score_delta": 12,
+      "note": "Brand passive ticks rapidly stack burn and refund basic ability cooldowns."
+    },
+    {
+      "champion_id": "ezreal",
+      "augment_id": "mystic-punch",
+      "score_delta": 10,
+      "note": "Mystic Shot (Q) applies on-hit cooldown refund for near-permanent spell uptime."
+    }
+  ]
+}

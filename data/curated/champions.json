@@ -1,0 +1,17 @@
+{
+  "$schema": "mayhem-aide/curated-champions/v1",
+  "champions": {
+    "brand": {
+      "preferredTags": ["burn", "dot", "ap", "ability-damage", "ability-haste"],
+      "antiSynergyTags": ["attack-speed", "on-hit", "crit"]
+    },
+    "ezreal": {
+      "preferredTags": ["on-hit", "ability-haste", "poke", "ability-damage"],
+      "antiSynergyTags": ["tank"]
+    },
+    "jinx": {
+      "preferredTags": ["crit", "attack-speed", "on-hit", "ad"],
+      "antiSynergyTags": ["heal-shield", "ap"]
+    }
+  }
+}

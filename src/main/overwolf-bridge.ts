@@ -204,7 +204,8 @@ export class OverwolfBridge {
 
   public toggleOverlay(): boolean {
     if (!this.overlayWindow || this.overlayWindow.isDestroyed()) {
-      return false;
+      this.createStandaloneHudWindow();
+      return this.overlayVisible;
     }
     if (this.overlayVisible) {
       this.overlayWindow.hide();
@@ -215,6 +216,44 @@ export class OverwolfBridge {
     }
     this.onStateUpdate({ overlayVisible: this.overlayVisible });
     return this.overlayVisible;
+  }
+
+  /**
+   * Borderless / local dev fallback HUD when Overwolf's overlay package is in standby.
+   * Automatically replaced if Overwolf injects into an active game.
+   */
+  private createStandaloneHudWindow(): void {
+    const win = new BrowserWindow({
+      width: 360,
+      height: 520,
+      x: 24,
+      y: 120,
+      frame: false,
+      transparent: true,
+      alwaysOnTop: true,
+      skipTaskbar: true,
+      resizable: true,
+      webPreferences: {
+        preload: path.resolve(__dirname, '..', 'preload', 'preload.js'),
+        contextIsolation: true,
+        nodeIntegration: false,
+        sandbox: true
+      }
+    });
+
+    win.setAlwaysOnTop(true, 'screen-saver');
+    win.loadFile(path.resolve(__dirname, '..', 'renderer', 'overlay', 'index.html'));
+    win.on('closed', () => {
+      if (this.overlayWindow === win) {
+        this.overlayWindow = null;
+        this.overlayVisible = false;
+        this.onStateUpdate({ overlayVisible: false });
+      }
+    });
+
+    this.overlayWindow = win;
+    this.overlayVisible = true;
+    this.onStateUpdate({ overlayVisible: true });
   }
 
   public getOverlayWindow(): BrowserWindow | null {

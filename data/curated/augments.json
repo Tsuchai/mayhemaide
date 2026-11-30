@@ -1,0 +1,59 @@
+{
+  "$schema": "mayhem-aide/curated-augments/v1",
+  "augments": {
+    "jeweled-gauntlet": {
+      "name": "Jeweled Gauntlet",
+      "tier": "Prismatic",
+      "summary": "Your abilities can critically strike for bonus damage.",
+      "basePower": 60,
+      "tags": ["ap", "crit", "burst", "ability-damage"],
+      "requires": [],
+      "warnings": ["Weak without AP or ability-focused scaling."]
+    },
+    "mystic-punch": {
+      "name": "Mystic Punch",
+      "tier": "Prismatic",
+      "summary": "Attacks reduce your remaining ability cooldowns on hit.",
+      "basePower": 58,
+      "tags": ["on-hit", "attack-speed", "ability-haste"],
+      "requires": [],
+      "warnings": []
+    },
+    "infernal-conduit": {
+      "name": "Infernal Conduit",
+      "tier": "Prismatic",
+      "summary": "Abilities apply a stacking burn that refunds basic ability cooldowns.",
+      "basePower": 60,
+      "tags": ["burn", "dot", "ability-haste", "ap"],
+      "requires": [],
+      "warnings": []
+    },
+    "recursion": {
+      "name": "Recursion",
+      "tier": "Gold",
+      "summary": "Grants a large flat amount of Ability Haste.",
+      "basePower": 50,
+      "tags": ["ability-haste", "poke", "support"],
+      "requires": [],
+      "warnings": []
+    },
+    "phenomenal-evil": {
+      "name": "Phenomenal Evil",
+      "tier": "Gold",
+      "summary": "Gain permanent AP whenever you hit enemy champions with abilities.",
+      "basePower": 50,
+      "tags": ["ap", "poke", "dot"],
+      "requires": [],
+      "warnings": []
+    },
+    "deft": {
+      "name": "Deft",
+      "tier": "Silver",
+      "summary": "Grants bonus Attack Speed.",
+      "basePower": 44,
+      "tags": ["attack-speed", "on-hit", "crit"],
+      "requires": [],
+      "warnings": []
+    }
+  }
+}

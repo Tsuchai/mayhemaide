@@ -1,24 +1,33 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import {
-  IPC_CHANNELS,
-  type AppStatus,
-  type AugmentRecommendation,
-  type ChampionProfile,
-  type MayhemApi,
-  type RecommendRequest
+import type {
+  AppStatus,
+  AugmentRecommendation,
+  ChampionProfile,
+  MayhemApi,
+  RecommendRequest
 } from '../shared/types';
 
+// Sandboxed Electron preload scripts cannot require() relative local modules at runtime,
+// so channel names are inlined here to match IPC_CHANNELS in src/shared/types.ts.
+const CHANNELS = {
+  GET_STATUS: 'mayhem:get-status',
+  LIST_CHAMPIONS: 'mayhem:list-champions',
+  RECOMMEND_AUGMENTS: 'mayhem:recommend-augments',
+  TOGGLE_OVERLAY: 'mayhem:toggle-overlay',
+  STATUS_UPDATED: 'mayhem:status-updated'
+} as const;
+
 const mayhemApi: MayhemApi = {
-  getStatus: (): Promise<AppStatus> => ipcRenderer.invoke(IPC_CHANNELS.GET_STATUS),
+  getStatus: (): Promise<AppStatus> => ipcRenderer.invoke(CHANNELS.GET_STATUS),
   listChampions: (): Promise<ChampionProfile[]> =>
-    ipcRenderer.invoke(IPC_CHANNELS.LIST_CHAMPIONS),
+    ipcRenderer.invoke(CHANNELS.LIST_CHAMPIONS),
   recommendAugments: (req: RecommendRequest): Promise<AugmentRecommendation[]> =>
-    ipcRenderer.invoke(IPC_CHANNELS.RECOMMEND_AUGMENTS, req),
-  toggleOverlay: (): Promise<boolean> => ipcRenderer.invoke(IPC_CHANNELS.TOGGLE_OVERLAY),
+    ipcRenderer.invoke(CHANNELS.RECOMMEND_AUGMENTS, req),
+  toggleOverlay: (): Promise<boolean> => ipcRenderer.invoke(CHANNELS.TOGGLE_OVERLAY),
   onStatusUpdated: (callback: (status: AppStatus) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, status: AppStatus) => callback(status);
-    ipcRenderer.on(IPC_CHANNELS.STATUS_UPDATED, listener);
-    return () => ipcRenderer.removeListener(IPC_CHANNELS.STATUS_UPDATED, listener);
+    ipcRenderer.on(CHANNELS.STATUS_UPDATED, listener);
+    return () => ipcRenderer.removeListener(CHANNELS.STATUS_UPDATED, listener);
   }
 };
 

@@ -1,0 +1,17 @@
+{
+  "$schema": "mayhem-aide/curated-overrides/v1",
+  "overrides": [
+    {
+      "championId": "brand",
+      "augmentId": "infernal-conduit",
+      "scoreDelta": 12,
+      "note": "Brand passive ticks rapidly stack burn and refund basic ability cooldowns."
+    },
+    {
+      "championId": "ezreal",
+      "augmentId": "mystic-punch",
+      "scoreDelta": 10,
+      "note": "Mystic Shot (Q) applies on-hit cooldown refund for near-permanent spell uptime."
+    }
+  ]
+}

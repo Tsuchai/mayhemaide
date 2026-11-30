@@ -1,6 +1,6 @@
 {
   "name": "mayhem-aide",
-  "productName": "Mayhem Aide",
+  "productName": "Mayhem-Aide",
   "version": "0.1.0",
   "description": "Compliant ARAM: Mayhem overlay built with @overwolf/ow-electron and Rust (napi-rs)",
   "main": "dist/main/index.js",
@@ -9,6 +9,9 @@
   },
   "license": "MIT",
   "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "sync:data": "node scripts/sync-data.mjs",
+    "sync:data:offline": "node scripts/sync-data.mjs --offline",
     "build:native": "npm --prefix crates/mayhem-core run build",
     "build:native:debug": "npm --prefix crates/mayhem-core run build:debug",
     "build:ts": "tsc && tsc -p tsconfig.renderer.json && node scripts/copy-assets.mjs",

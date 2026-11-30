@@ -2,6 +2,63 @@ use crate::models::{
     AugmentDefinition, AugmentRecommendation, AugmentTier, ChampionProfile, LiveMatchSnapshot,
 };
 use serde::Deserialize;
+use std::borrow::Cow;
+use std::sync::OnceLock;
+
+const BUNDLE_JSON: &str = include_str!("../../../data/bundle.json");
+
+#[derive(Debug, Clone, Deserialize)]
+struct DataBundle {
+    champions: Vec<ChampionProfile>,
+    augments: Vec<BundleAugment>,
+    #[serde(default)]
+    overrides: Vec<AugmentOverride>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct BundleAugment {
+    id: String,
+    name: String,
+    tier: AugmentTier,
+    summary: String,
+    #[serde(default)]
+    base_power: Option<f64>,
+    #[serde(default)]
+    tags: Vec<String>,
+    #[serde(default)]
+    requires: Vec<String>,
+    #[serde(default)]
+    warnings: Vec<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct AugmentOverride {
+    champion_id: String,
+    augment_id: String,
+    score_delta: f64,
+    #[serde(default)]
+    note: String,
+}
+
+fn embedded_bundle() -> &'static DataBundle {
+    static BUNDLE: OnceLock<DataBundle> = OnceLock::new();
+    BUNDLE.get_or_init(|| {
+        serde_json::from_str(BUNDLE_JSON).expect("data/bundle.json should be valid JSON")
+    })
+}
+
+/// In debug builds, prefer `data/bundle.json` on disk for instant curated-data iteration,
+/// falling back to the compile-time embedded bundle if missing or invalid.
+fn load_bundle() -> Cow<'static, DataBundle> {
+    if cfg!(debug_assertions) {
+        if let Ok(raw) = std::fs::read_to_string("data/bundle.json") {
+            if let Ok(parsed) = serde_json::from_str::<DataBundle>(&raw) {
+                return Cow::Owned(parsed);
+            }
+        }
+    }
+    Cow::Borrowed(embedded_bundle())
+}
 
 /// Minimal subset of Riot's `https://127.0.0.1:2999/liveclientdata/allgamedata` payload.
 #[derive(Debug, Deserialize)]
@@ -36,88 +93,25 @@ struct RawGameData {
     game_time: Option<f64>,
 }
 
-/// Starter sample augments for initial development and UI verification.
-/// Replace/extend with a curated JSON dataset loaded at runtime.
+/// Return all augments from the compiled data bundle.
 pub fn starter_augments() -> Vec<AugmentDefinition> {
-    vec![
-        AugmentDefinition {
-            id: "jeweled-gauntlet".into(),
-            name: "Jeweled Gauntlet".into(),
-            tier: AugmentTier::Prismatic,
-            summary: "Your abilities can critically strike for bonus damage.".into(),
-            tags: vec!["ap".into(), "crit".into(), "burst".into(), "ability-damage".into()],
-            warnings: vec!["Weak without AP or ability-focused scaling.".into()],
-        },
-        AugmentDefinition {
-            id: "mystic-punch".into(),
-            name: "Mystic Punch".into(),
-            tier: AugmentTier::Prismatic,
-            summary: "Attacks reduce your remaining ability cooldowns on hit.".into(),
-            tags: vec!["on-hit".into(), "attack-speed".into(), "ability-haste".into()],
-            warnings: vec![],
-        },
-        AugmentDefinition {
-            id: "infernal-conduit".into(),
-            name: "Infernal Conduit".into(),
-            tier: AugmentTier::Prismatic,
-            summary: "Abilities apply a stacking burn that refunds basic ability cooldowns.".into(),
-            tags: vec!["burn".into(), "dot".into(), "ability-haste".into(), "ap".into()],
-            warnings: vec![],
-        },
-        AugmentDefinition {
-            id: "recursion".into(),
-            name: "Recursion".into(),
-            tier: AugmentTier::Gold,
-            summary: "Grants a large flat amount of Ability Haste.".into(),
-            tags: vec!["ability-haste".into(), "poke".into(), "support".into()],
-            warnings: vec![],
-        },
-        AugmentDefinition {
-            id: "phenomenal-evil".into(),
-            name: "Phenomenal Evil".into(),
-            tier: AugmentTier::Gold,
-            summary: "Gain permanent AP whenever you hit enemy champions with abilities.".into(),
-            tags: vec!["ap".into(), "poke".into(), "dot".into()],
-            warnings: vec![],
-        },
-        AugmentDefinition {
-            id: "deft".into(),
-            name: "Deft".into(),
-            tier: AugmentTier::Silver,
-            summary: "Grants bonus Attack Speed.".into(),
-            tags: vec!["attack-speed".into(), "on-hit".into(), "crit".into()],
-            warnings: vec![],
-        },
-    ]
+    load_bundle()
+        .augments
+        .iter()
+        .map(|aug| AugmentDefinition {
+            id: aug.id.clone(),
+            name: aug.name.clone(),
+            tier: aug.tier,
+            summary: aug.summary.clone(),
+            tags: aug.tags.clone(),
+            warnings: aug.warnings.clone(),
+        })
+        .collect()
 }
 
-/// Starter champion profiles for local testing before full dataset integration.
+/// Return all champion profiles from the compiled data bundle.
 pub fn starter_champions() -> Vec<ChampionProfile> {
-    vec![
-        ChampionProfile {
-            id: "ezreal".into(),
-            name: "Ezreal".into(),
-            preferred_tags: vec![
-                "on-hit".into(),
-                "ability-haste".into(),
-                "poke".into(),
-                "ability-damage".into(),
-            ],
-            anti_synergy_tags: vec!["tank".into()],
-        },
-        ChampionProfile {
-            id: "brand".into(),
-            name: "Brand".into(),
-            preferred_tags: vec!["burn".into(), "dot".into(), "ap".into(), "ability-damage".into()],
-            anti_synergy_tags: vec!["attack-speed".into(), "on-hit".into()],
-        },
-        ChampionProfile {
-            id: "jinx".into(),
-            name: "Jinx".into(),
-            preferred_tags: vec!["crit".into(), "attack-speed".into(), "on-hit".into()],
-            anti_synergy_tags: vec!["heal-shield".into()],
-        },
-    ]
+    load_bundle().champions.clone()
 }
 
 /// Normalize free-form champion or query names for case-insensitive matching.
@@ -149,16 +143,18 @@ pub fn score_augments_for_champion(
     tier_filter: Option<AugmentTier>,
     already_picked_tags: &[String],
 ) -> Vec<AugmentRecommendation> {
-    let champions = starter_champions();
+    let bundle = load_bundle();
     let target = normalize(champion_name);
-    let profile = champions
+    let profile = bundle
+        .champions
         .iter()
         .find(|c| normalize(&c.id) == target || normalize(&c.name) == target);
 
     let query = search_query.map(normalize).unwrap_or_default();
 
-    let mut results: Vec<AugmentRecommendation> = starter_augments()
-        .into_iter()
+    let mut results: Vec<AugmentRecommendation> = bundle
+        .augments
+        .iter()
         .filter(|aug| tier_filter.as_ref().is_none_or(|t| *t == aug.tier))
         .filter(|aug| {
             if query.is_empty() {
@@ -168,13 +164,15 @@ pub fn score_augments_for_champion(
                 || aug.tags.iter().any(|t| normalize(t).contains(&query))
         })
         .map(|aug| {
-            let mut score: f64 = match aug.tier {
+            let mut score: f64 = aug.base_power.unwrap_or(match aug.tier {
                 AugmentTier::Prismatic => 55.0,
                 AugmentTier::Gold => 48.0,
                 AugmentTier::Silver => 42.0,
-            };
+            });
 
             let mut matched_tags = Vec::new();
+            let mut warnings = aug.warnings.clone();
+
             if let Some(champ) = profile {
                 for tag in &aug.tags {
                     if champ.preferred_tags.contains(tag) {
@@ -183,6 +181,26 @@ pub fn score_augments_for_champion(
                     }
                     if champ.anti_synergy_tags.contains(tag) {
                         score -= 18.0;
+                    }
+                }
+
+                // Penalize augments whose required mechanical hooks the champion lacks.
+                for req in &aug.requires {
+                    if !champ.preferred_tags.contains(req) {
+                        score -= 22.0;
+                        warnings.push(format!("Requires `{req}` synergy to get full value."));
+                    }
+                }
+
+                // Apply curated champion × augment overrides.
+                for ov in &bundle.overrides {
+                    if normalize(&ov.champion_id) == normalize(&champ.id)
+                        && normalize(&ov.augment_id) == normalize(&aug.id)
+                    {
+                        score += ov.score_delta;
+                        if !ov.note.is_empty() {
+                            warnings.push(ov.note.clone());
+                        }
                     }
                 }
             }
@@ -199,14 +217,14 @@ pub fn score_augments_for_champion(
 
             let clamped = score.clamp(0.0, 100.0);
             AugmentRecommendation {
-                id: aug.id,
-                name: aug.name,
+                id: aug.id.clone(),
+                name: aug.name.clone(),
                 tier: aug.tier,
-                summary: aug.summary,
+                summary: aug.summary.clone(),
                 score: clamped,
                 grade: score_to_grade(clamped),
                 matched_tags,
-                warnings: aug.warnings,
+                warnings,
             }
         })
         .collect();
