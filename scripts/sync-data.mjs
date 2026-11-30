@@ -216,12 +216,21 @@ function buildChampions(rawChampions, curatedChampions, patch, iconTasks) {
       } else {
         iconTasks.push({ iconKey, url: '' });
       }
+      const capabilities = new Set(curated?.capabilities ?? []);
+      const attackRange = Number(champ.stats?.attackrange ?? 0);
+      if (attackRange > 0) {
+        capabilities.add(attackRange <= 300 ? 'melee' : 'ranged');
+      }
+      if (typeof champ.partype === 'string') {
+        capabilities.add(champ.partype.toLowerCase() === 'mana' ? 'mana' : 'manaless');
+      }
       byId.set(id, {
         id,
         name: champ.name,
         icon: iconKey,
         preferred_tags: curated?.preferredTags ?? Array.from(baseTags),
-        anti_synergy_tags: curated?.antiSynergyTags ?? []
+        anti_synergy_tags: curated?.antiSynergyTags ?? [],
+        capabilities: Array.from(capabilities)
       });
     }
   }
@@ -236,7 +245,8 @@ function buildChampions(rawChampions, curatedChampions, patch, iconTasks) {
         name: id.charAt(0).toUpperCase() + id.slice(1),
         icon: iconKey,
         preferred_tags: curated.preferredTags ?? [],
-        anti_synergy_tags: curated.antiSynergyTags ?? []
+        anti_synergy_tags: curated.antiSynergyTags ?? [],
+        capabilities: curated.capabilities ?? []
       });
     }
   }
@@ -273,6 +283,10 @@ function buildAugments(rawArena, curatedAugments, iconTasks) {
       base_power: curated?.basePower ?? defaultPower,
       tags: curated?.tags ?? inferAugmentTags(aug.name, summary),
       requires: curated?.requires ?? [],
+      required_capabilities: curated?.requiredCapabilities ?? [],
+      excluded_capabilities: curated?.excludedCapabilities ?? [],
+      allowed_champions: curated?.allowedChampions ?? [],
+      excluded_champions: curated?.excludedChampions ?? [],
       warnings: curated?.warnings ?? []
     });
   }
@@ -293,6 +307,10 @@ function buildAugments(rawArena, curatedAugments, iconTasks) {
         base_power: curated.basePower ?? defaultPower,
         tags: curated.tags ?? [],
         requires: curated.requires ?? [],
+        required_capabilities: curated.requiredCapabilities ?? [],
+        excluded_capabilities: curated.excludedCapabilities ?? [],
+        allowed_champions: curated.allowedChampions ?? [],
+        excluded_champions: curated.excludedChampions ?? [],
         warnings: curated.warnings ?? []
       });
     }
@@ -313,6 +331,10 @@ async function main() {
   const curatedOverrides = await readJsonIfExists(
     path.join(CURATED_DIR, 'overrides.json'),
     { overrides: [] }
+  );
+  const empiricalStats = await readJsonIfExists(
+    path.join(CURATED_DIR, 'stats.json'),
+    { stats: {} }
   );
 
   const { patch, rawChampions, rawArena } = await syncRawData();
@@ -343,7 +365,8 @@ async function main() {
     generated_at: new Date().toISOString(),
     champions,
     augments,
-    overrides
+    overrides,
+    stats: empiricalStats.stats ?? {}
   };
 
   await fs.writeFile(BUNDLE_PATH, JSON.stringify(bundle, null, 2));

@@ -1,11 +1,14 @@
 use crate::models::{
-    AugmentDefinition, AugmentRecommendation, AugmentTier, ChampionProfile, LiveMatchSnapshot,
+    AugmentDefinition, AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile,
+    LiveMatchSnapshot,
 };
 use serde::Deserialize;
 use std::borrow::Cow;
+use std::collections::HashMap;
 use std::sync::OnceLock;
 
 const BUNDLE_JSON: &str = include_str!("../../../data/bundle.json");
+const MIN_GAMES_FOR_WINRATE: u32 = 100;
 
 #[derive(Debug, Clone, Deserialize)]
 struct DataBundle {
@@ -13,6 +16,22 @@ struct DataBundle {
     augments: Vec<BundleAugment>,
     #[serde(default)]
     overrides: Vec<AugmentOverride>,
+    #[serde(default)]
+    stats: HashMap<String, ChampionStats>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+struct ChampionStats {
+    games: u32,
+    wins: u32,
+    #[serde(default)]
+    augments: HashMap<String, AugmentStats>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+struct AugmentStats {
+    picks: u32,
+    wins: u32,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -29,6 +48,14 @@ struct BundleAugment {
     tags: Vec<String>,
     #[serde(default)]
     requires: Vec<String>,
+    #[serde(default)]
+    required_capabilities: Vec<String>,
+    #[serde(default)]
+    excluded_capabilities: Vec<String>,
+    #[serde(default)]
+    allowed_champions: Vec<String>,
+    #[serde(default)]
+    excluded_champions: Vec<String>,
     #[serde(default)]
     warnings: Vec<String>,
 }
@@ -139,12 +166,67 @@ fn score_to_grade(score: f64) -> String {
     }
 }
 
-/// Score and filter augments for a given champion and optional search/tier filter.
+/// Determine whether an augment is available for a given champion using both
+/// hard capability/champion rules and empirical match stats (when available).
+fn is_augment_available(
+    aug: &BundleAugment,
+    champ: Option<&ChampionProfile>,
+    champ_stats: Option<&ChampionStats>,
+) -> bool {
+    if let Some(c) = champ {
+        let champ_key = normalize(&c.id);
+
+        if !aug.allowed_champions.is_empty()
+            && !aug
+                .allowed_champions
+                .iter()
+                .any(|id| normalize(id) == champ_key)
+        {
+            return false;
+        }
+
+        if aug
+            .excluded_champions
+            .iter()
+            .any(|id| normalize(id) == champ_key)
+        {
+            return false;
+        }
+
+        for req in &aug.required_capabilities {
+            if !c.capabilities.iter().any(|cap| normalize(cap) == normalize(req)) {
+                return false;
+            }
+        }
+
+        for exc in &aug.excluded_capabilities {
+            if c.capabilities.iter().any(|cap| normalize(cap) == normalize(exc)) {
+                return false;
+            }
+        }
+    }
+
+    // If we have enough empirical match data for this champion, augments with
+    // zero observed picks are treated as unavailable/disabled for this champion.
+    if let Some(stats) = champ_stats {
+        if stats.games >= MIN_GAMES_FOR_WINRATE {
+            let picks = stats.augments.get(&aug.id).map(|a| a.picks).unwrap_or(0);
+            if picks == 0 {
+                return false;
+            }
+        }
+    }
+
+    true
+}
+
+/// Score and filter augments for a given champion and optional search/tier/availability filter.
 pub fn score_augments_for_champion(
     champion_name: &str,
     search_query: Option<&str>,
     tier_filter: Option<AugmentTier>,
     already_picked_tags: &[String],
+    availability_filter: AvailabilityFilter,
 ) -> Vec<AugmentRecommendation> {
     let bundle = load_bundle();
     let target = normalize(champion_name);
@@ -152,6 +234,16 @@ pub fn score_augments_for_champion(
         .champions
         .iter()
         .find(|c| normalize(&c.id) == target || normalize(&c.name) == target);
+
+    let champ_stats = profile
+        .and_then(|c| bundle.stats.get(&c.id))
+        .or_else(|| {
+            bundle
+                .stats
+                .iter()
+                .find(|(k, _)| normalize(k) == target)
+                .map(|(_, v)| v)
+        });
 
     let query = search_query.map(normalize).unwrap_or_default();
 
@@ -166,7 +258,17 @@ pub fn score_augments_for_champion(
             normalize(&aug.name).contains(&query)
                 || aug.tags.iter().any(|t| normalize(t).contains(&query))
         })
-        .map(|aug| {
+        .filter_map(|aug| {
+            let available = is_augment_available(aug, profile, champ_stats);
+            let matches_availability = match availability_filter {
+                AvailabilityFilter::Available => available,
+                AvailabilityFilter::Unavailable => !available,
+                AvailabilityFilter::All => true,
+            };
+            if !matches_availability {
+                return None;
+            }
+
             let mut score: f64 = aug.base_power.unwrap_or(match aug.tier {
                 AugmentTier::Prismatic => 55.0,
                 AugmentTier::Gold => 48.0,
@@ -218,8 +320,29 @@ pub fn score_augments_for_champion(
                 }
             }
 
+            let (pick_rate, win_rate, win_rate_diff, sample_games) =
+                if let Some(stats) = champ_stats {
+                    if stats.games > 0 {
+                        let aug_stat = stats.augments.get(&aug.id);
+                        let picks = aug_stat.map(|a| a.picks).unwrap_or(0);
+                        let wins = aug_stat.map(|a| a.wins).unwrap_or(0);
+                        let pr = (picks as f64 / stats.games as f64) * 100.0;
+                        if picks >= MIN_GAMES_FOR_WINRATE {
+                            let champ_wr = (stats.wins as f64 / stats.games as f64) * 100.0;
+                            let aug_wr = (wins as f64 / picks as f64) * 100.0;
+                            (Some(pr), Some(aug_wr), Some(aug_wr - champ_wr), Some(picks))
+                        } else {
+                            (Some(pr), None, None, Some(picks))
+                        }
+                    } else {
+                        (None, None, None, None)
+                    }
+                } else {
+                    (None, None, None, None)
+                };
+
             let clamped = score.clamp(0.0, 100.0);
-            AugmentRecommendation {
+            Some(AugmentRecommendation {
                 id: aug.id.clone(),
                 name: aug.name.clone(),
                 tier: aug.tier,
@@ -229,14 +352,24 @@ pub fn score_augments_for_champion(
                 grade: score_to_grade(clamped),
                 matched_tags,
                 warnings,
-            }
+                available,
+                pick_rate,
+                win_rate,
+                win_rate_diff,
+                sample_games,
+            })
         })
         .collect();
 
     results.sort_by(|a, b| {
-        b.score
-            .partial_cmp(&a.score)
+        b.win_rate
+            .partial_cmp(&a.win_rate)
             .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| {
+                b.score
+                    .partial_cmp(&a.score)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            })
             .then_with(|| a.name.cmp(&b.name))
     });
     results
@@ -294,7 +427,13 @@ mod tests {
 
     #[test]
     fn brand_ranks_infernal_conduit_above_deft() {
-        let recs = score_augments_for_champion("Brand", None, None, &[]);
+        let recs = score_augments_for_champion(
+            "Brand",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Available,
+        );
         assert!(!recs.is_empty());
         assert_eq!(recs[0].id, "infernal-conduit");
         assert!(recs[0].score > recs.last().unwrap().score);
@@ -302,9 +441,68 @@ mod tests {
 
     #[test]
     fn search_query_filters_augments_case_insensitively() {
-        let recs = score_augments_for_champion("Ezreal", Some("mystic"), None, &[]);
+        let recs = score_augments_for_champion(
+            "Ezreal",
+            Some("mystic"),
+            None,
+            &[],
+            AvailabilityFilter::Available,
+        );
         assert_eq!(recs.len(), 1);
         assert_eq!(recs[0].id, "mystic-punch");
+    }
+
+    #[test]
+    fn availability_respects_capabilities_and_empirical_stats() {
+        let champ = ChampionProfile {
+            id: "garen".into(),
+            name: "Garen".into(),
+            icon: String::new(),
+            preferred_tags: vec!["tank".into()],
+            anti_synergy_tags: vec![],
+            capabilities: vec!["melee".into(), "manaless".into()],
+        };
+
+        let mana_aug = BundleAugment {
+            id: "mind-to-matter".into(),
+            name: "Mind to Matter".into(),
+            tier: AugmentTier::Silver,
+            icon: String::new(),
+            summary: String::new(),
+            base_power: None,
+            tags: vec![],
+            requires: vec![],
+            required_capabilities: vec!["mana".into()],
+            excluded_capabilities: vec![],
+            allowed_champions: vec![],
+            excluded_champions: vec![],
+            warnings: vec![],
+        };
+        assert!(!is_augment_available(&mana_aug, Some(&champ), None));
+
+        let general_aug = BundleAugment {
+            id: "deft".into(),
+            name: "Deft".into(),
+            tier: AugmentTier::Silver,
+            icon: String::new(),
+            summary: String::new(),
+            base_power: None,
+            tags: vec![],
+            requires: vec![],
+            required_capabilities: vec![],
+            excluded_capabilities: vec![],
+            allowed_champions: vec![],
+            excluded_champions: vec![],
+            warnings: vec![],
+        };
+        let mut aug_stats = HashMap::new();
+        aug_stats.insert("deft".into(), AugmentStats { picks: 0, wins: 0 });
+        let stats = ChampionStats {
+            games: 500,
+            wins: 250,
+            augments: aug_stats,
+        };
+        assert!(!is_augment_available(&general_aug, Some(&champ), Some(&stats)));
     }
 
     #[test]

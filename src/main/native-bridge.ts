@@ -13,7 +13,8 @@ interface MayhemCoreModule {
     championName: string,
     searchQuery?: string | null,
     tierFilter?: string | null,
-    alreadyPickedTags?: string[] | null
+    alreadyPickedTags?: string[] | null,
+    availabilityFilter?: string | null
   ) => AugmentRecommendation[];
   parseLiveClientSnapshot: (rawJson: string) => LiveMatchSnapshot;
 }
@@ -68,7 +69,8 @@ export class NativeBridge {
       req.championName,
       req.searchQuery ?? null,
       req.tierFilter ?? null,
-      req.alreadyPickedTags ?? null
+      req.alreadyPickedTags ?? null,
+      req.availabilityFilter ?? null
     );
   }
 

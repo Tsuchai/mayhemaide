@@ -1,6 +1,6 @@
 {
-  "version": "16.23.1",
-  "generated_at": "2026-11-30T03:07:35.700Z",
+  "version": "offline",
+  "generated_at": "2026-11-30T06:16:54.509Z",
   "champions": [
     {
       "id": "aatrox",
@@ -11,7 +11,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "ahri",
@@ -24,7 +28,11 @@
         "burst",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "akali",
@@ -35,7 +43,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "akshan",
@@ -50,7 +62,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "alistar",
@@ -64,7 +80,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "ambessa",
@@ -78,7 +98,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "amumu",
@@ -92,7 +116,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "anivia",
@@ -103,7 +131,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "annie",
@@ -116,7 +148,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "aphelios",
@@ -128,7 +164,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "ashe",
@@ -143,7 +183,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "aurelionsol",
@@ -154,7 +198,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "aurora",
@@ -167,7 +215,11 @@
         "burst",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "azir",
@@ -182,7 +234,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "bard",
@@ -195,7 +251,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "belveth",
@@ -206,7 +266,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "blitzcrank",
@@ -220,7 +284,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "brand",
@@ -237,6 +305,10 @@
         "attack-speed",
         "on-hit",
         "crit"
+      ],
+      "capabilities": [
+        "ranged",
+        "mana"
       ]
     },
     {
@@ -251,7 +323,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "briar",
@@ -265,7 +341,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "caitlyn",
@@ -277,7 +357,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "camille",
@@ -291,7 +375,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "cassiopeia",
@@ -302,7 +390,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "chogath",
@@ -316,7 +408,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "corki",
@@ -331,7 +427,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "darius",
@@ -345,7 +445,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "diana",
@@ -359,7 +463,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "drmundo",
@@ -373,7 +481,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "draven",
@@ -385,7 +497,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "ekko",
@@ -398,7 +514,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "elise",
@@ -411,7 +531,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "evelynn",
@@ -424,7 +548,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "ezreal",
@@ -438,6 +566,10 @@
       ],
       "anti_synergy_tags": [
         "tank"
+      ],
+      "capabilities": [
+        "ranged",
+        "mana"
       ]
     },
     {
@@ -451,7 +583,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "fiora",
@@ -465,7 +601,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "fizz",
@@ -479,7 +619,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "galio",
@@ -493,7 +637,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "gangplank",
@@ -504,7 +652,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "garen",
@@ -518,7 +670,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "gnar",
@@ -532,7 +688,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "gragas",
@@ -545,7 +705,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "graves",
@@ -557,7 +721,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "gwen",
@@ -568,7 +736,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "hecarim",
@@ -582,7 +754,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "heimerdinger",
@@ -595,7 +771,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "hwei",
@@ -608,7 +788,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "illaoi",
@@ -622,7 +806,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "irelia",
@@ -636,7 +824,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "ivern",
@@ -649,7 +841,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "janna",
@@ -662,7 +858,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "jarvaniv",
@@ -676,7 +876,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "jax",
@@ -687,7 +891,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "jayce",
@@ -701,7 +909,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "jhin",
@@ -716,7 +928,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "jinx",
@@ -731,6 +947,10 @@
       "anti_synergy_tags": [
         "heal-shield",
         "ap"
+      ],
+      "capabilities": [
+        "ranged",
+        "mana"
       ]
     },
     {
@@ -745,7 +965,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "kaisa",
@@ -760,7 +984,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "kalista",
@@ -772,7 +1000,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "karma",
@@ -785,7 +1017,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "karthus",
@@ -796,7 +1032,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "kassadin",
@@ -809,7 +1049,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "katarina",
@@ -822,7 +1066,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "kayle",
@@ -837,7 +1085,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "kayn",
@@ -851,7 +1103,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "kennen",
@@ -862,7 +1118,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "manaless"
+      ]
     },
     {
       "id": "khazix",
@@ -873,7 +1133,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "kindred",
@@ -885,7 +1149,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "kled",
@@ -896,7 +1164,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "kogmaw",
@@ -911,7 +1183,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "leblanc",
@@ -924,7 +1200,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "leesin",
@@ -938,7 +1218,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "leona",
@@ -952,7 +1236,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "lillia",
@@ -965,7 +1253,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "lissandra",
@@ -976,7 +1268,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "locke",
@@ -989,7 +1285,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "lucian",
@@ -1004,7 +1304,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "lulu",
@@ -1017,7 +1321,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "lux",
@@ -1030,7 +1338,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "malphite",
@@ -1044,7 +1356,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "malzahar",
@@ -1055,7 +1371,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "maokai",
@@ -1069,7 +1389,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "masteryi",
@@ -1083,7 +1407,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "mel",
@@ -1096,7 +1424,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "milio",
@@ -1109,7 +1441,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "missfortune",
@@ -1124,7 +1460,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "mordekaiser",
@@ -1137,7 +1477,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "morgana",
@@ -1150,7 +1494,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "naafiri",
@@ -1164,7 +1512,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "nami",
@@ -1177,7 +1529,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "nasus",
@@ -1191,7 +1547,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "nautilus",
@@ -1205,7 +1565,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "neeko",
@@ -1218,7 +1582,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "nidalee",
@@ -1231,7 +1599,11 @@
         "ap",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "nilah",
@@ -1245,7 +1617,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "nocturne",
@@ -1259,7 +1635,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "nunu",
@@ -1273,7 +1653,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "olaf",
@@ -1287,7 +1671,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "orianna",
@@ -1300,7 +1688,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "ornn",
@@ -1311,7 +1703,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "pantheon",
@@ -1325,7 +1721,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "poppy",
@@ -1339,7 +1739,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "pyke",
@@ -1353,7 +1757,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "qiyana",
@@ -1364,7 +1772,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "quinn",
@@ -1379,7 +1791,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "rakan",
@@ -1390,7 +1806,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "rammus",
@@ -1401,7 +1821,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "reksai",
@@ -1415,7 +1839,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "rell",
@@ -1429,7 +1857,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "renata",
@@ -1442,7 +1874,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "renekton",
@@ -1456,7 +1892,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "rengar",
@@ -1470,7 +1910,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "riven",
@@ -1484,7 +1928,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "rumble",
@@ -1497,7 +1945,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "ryze",
@@ -1508,7 +1960,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "samira",
@@ -1523,7 +1979,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "sejuani",
@@ -1534,7 +1994,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "senna",
@@ -1549,7 +2013,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "seraphine",
@@ -1562,7 +2030,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "sett",
@@ -1576,7 +2048,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "shaco",
@@ -1587,7 +2063,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "shen",
@@ -1598,7 +2078,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "shyvana",
@@ -1612,7 +2096,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "singed",
@@ -1626,7 +2114,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "sion",
@@ -1640,7 +2132,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "sivir",
@@ -1652,7 +2148,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "skarner",
@@ -1666,7 +2166,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "smolder",
@@ -1681,7 +2185,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "sona",
@@ -1694,7 +2202,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "soraka",
@@ -1707,7 +2219,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "swain",
@@ -1720,7 +2236,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "sylas",
@@ -1733,7 +2253,11 @@
         "burst",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "syndra",
@@ -1744,7 +2268,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "tahmkench",
@@ -1758,7 +2286,11 @@
         "ability-haste",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "taliyah",
@@ -1771,7 +2303,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "talon",
@@ -1782,7 +2318,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "taric",
@@ -1796,7 +2336,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "teemo",
@@ -1811,7 +2355,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "thresh",
@@ -1825,7 +2373,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "tristana",
@@ -1840,7 +2392,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "trundle",
@@ -1854,7 +2410,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "tryndamere",
@@ -1868,7 +2428,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "twistedfate",
@@ -1883,7 +2447,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "twitch",
@@ -1898,7 +2466,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "udyr",
@@ -1912,7 +2484,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "urgot",
@@ -1926,7 +2502,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "varus",
@@ -1941,7 +2521,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "vayne",
@@ -1956,7 +2540,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "veigar",
@@ -1967,7 +2555,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "velkoz",
@@ -1980,7 +2572,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "vex",
@@ -1991,7 +2587,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "vi",
@@ -2005,7 +2605,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "viego",
@@ -2019,7 +2623,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "viktor",
@@ -2030,7 +2638,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "vladimir",
@@ -2043,7 +2655,11 @@
         "ad",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "manaless"
+      ]
     },
     {
       "id": "volibear",
@@ -2057,7 +2673,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "warwick",
@@ -2071,7 +2691,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "monkeyking",
@@ -2085,7 +2709,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "xayah",
@@ -2097,7 +2725,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "xerath",
@@ -2110,7 +2742,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "xinzhao",
@@ -2124,7 +2760,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "yasuo",
@@ -2138,7 +2778,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "yone",
@@ -2152,7 +2796,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "yorick",
@@ -2166,7 +2814,11 @@
         "cc",
         "hp"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "yunara",
@@ -2178,7 +2830,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "yuumi",
@@ -2191,7 +2847,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "zaahen",
@@ -2202,7 +2862,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "mana"
+      ]
     },
     {
       "id": "zac",
@@ -2216,7 +2880,11 @@
         "ability-haste",
         "bruiser"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "zed",
@@ -2227,7 +2895,11 @@
         "ability-damage",
         "dash"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "melee",
+        "manaless"
+      ]
     },
     {
       "id": "zeri",
@@ -2239,7 +2911,11 @@
         "crit",
         "on-hit"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "ziggs",
@@ -2250,7 +2926,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "zilean",
@@ -2263,7 +2943,11 @@
         "ap",
         "ability-damage"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "zoe",
@@ -2274,7 +2958,11 @@
         "ability-damage",
         "ability-haste"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     },
     {
       "id": "zyra",
@@ -2287,7 +2975,11 @@
         "heal-shield",
         "support"
       ],
-      "anti_synergy_tags": []
+      "anti_synergy_tags": [],
+      "capabilities": [
+        "ranged",
+        "mana"
+      ]
     }
   ],
   "augments": [
@@ -2300,6 +2992,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2313,6 +3009,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2326,6 +3026,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2339,6 +3043,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2352,6 +3060,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2366,6 +3078,10 @@
         "ad"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2379,6 +3095,10 @@
         "crit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2390,6 +3110,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2401,6 +3125,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2412,6 +3140,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2427,6 +3159,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2440,6 +3176,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2451,6 +3191,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2462,6 +3206,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2475,6 +3223,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2486,6 +3238,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2500,6 +3256,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2513,6 +3273,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2527,6 +3291,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2541,6 +3309,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2554,6 +3326,10 @@
         "ad"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2568,6 +3344,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2579,6 +3359,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2592,6 +3376,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2605,6 +3393,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2618,6 +3410,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2631,6 +3427,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2646,6 +3446,10 @@
         "burn"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2657,6 +3461,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2668,6 +3476,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2681,6 +3493,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2694,6 +3510,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2707,6 +3527,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2718,6 +3542,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2732,6 +3560,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2743,6 +3575,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2757,6 +3593,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2770,6 +3610,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2784,6 +3628,10 @@
         "ad"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2795,6 +3643,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2808,6 +3660,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2821,6 +3677,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2834,6 +3694,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2845,6 +3709,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2858,6 +3726,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2871,6 +3743,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2884,6 +3760,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2897,6 +3777,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2910,6 +3794,10 @@
         "crit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2923,6 +3811,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2937,6 +3829,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2951,6 +3847,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2964,6 +3864,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2977,6 +3881,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -2992,6 +3900,10 @@
         "crit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3003,6 +3915,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3016,6 +3932,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3027,6 +3947,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3040,6 +3964,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3051,6 +3979,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3062,6 +3994,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3073,6 +4009,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3084,6 +4024,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3097,6 +4041,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3110,6 +4058,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3121,6 +4073,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3136,6 +4092,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3149,6 +4109,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3162,6 +4126,10 @@
         "attack-speed"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3175,6 +4143,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3189,6 +4161,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3202,6 +4178,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3215,6 +4195,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3229,6 +4213,10 @@
         "ad"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3240,6 +4228,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3254,6 +4246,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3267,6 +4263,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3278,6 +4278,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3292,6 +4296,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3305,6 +4313,10 @@
         "ad"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3318,6 +4330,10 @@
         "burn"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3329,6 +4345,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3340,6 +4360,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3354,6 +4378,10 @@
         "burn"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3368,6 +4396,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3381,6 +4413,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3394,6 +4430,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3405,6 +4445,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3419,6 +4463,10 @@
         "cc"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3430,6 +4478,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3441,6 +4493,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3452,6 +4508,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3463,6 +4523,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3474,6 +4538,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3485,6 +4553,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3496,6 +4568,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3509,6 +4585,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3520,6 +4600,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3531,6 +4615,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3542,6 +4630,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3556,6 +4648,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3571,6 +4667,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3584,6 +4684,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3597,6 +4701,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3612,6 +4720,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3623,6 +4735,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3634,6 +4750,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3645,6 +4765,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3656,6 +4780,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3672,6 +4800,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3685,6 +4817,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3698,6 +4834,10 @@
         "crit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3709,6 +4849,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3725,6 +4869,10 @@
         "ability-damage"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": [
         "Weak without AP or ability-focused scaling."
       ]
@@ -3738,6 +4886,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3749,6 +4901,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3760,6 +4916,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3773,6 +4933,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3786,6 +4950,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3797,6 +4965,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3810,6 +4982,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3821,6 +4997,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3836,6 +5016,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3850,6 +5034,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3863,6 +5051,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3876,6 +5068,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3891,6 +5087,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3906,6 +5106,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3919,6 +5123,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3932,6 +5140,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3945,6 +5157,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3958,6 +5174,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3973,6 +5193,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3986,6 +5210,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -3997,6 +5225,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4008,6 +5240,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4019,6 +5255,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4030,6 +5270,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4043,6 +5287,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4056,6 +5304,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4067,6 +5319,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4081,6 +5337,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4095,6 +5355,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4106,6 +5370,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4117,6 +5385,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4130,6 +5402,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4141,6 +5417,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4152,6 +5432,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4165,6 +5449,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4180,6 +5468,10 @@
         "dot"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4191,6 +5483,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4205,6 +5501,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4221,6 +5521,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4235,6 +5539,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4246,6 +5554,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4259,6 +5571,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4272,6 +5588,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4283,6 +5603,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4294,6 +5618,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4307,6 +5635,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4321,6 +5653,10 @@
         "cc"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4336,6 +5672,10 @@
         "support"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4349,6 +5689,10 @@
         "attack-speed"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4360,6 +5704,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4373,6 +5721,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4386,6 +5738,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4399,6 +5755,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4410,6 +5770,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4423,6 +5787,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4436,6 +5804,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4447,6 +5819,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4458,6 +5834,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4471,6 +5851,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4482,6 +5866,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4495,6 +5883,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4508,6 +5900,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4521,6 +5917,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4532,6 +5932,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4545,6 +5949,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4558,6 +5966,10 @@
         "cc"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4571,6 +5983,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4585,6 +6001,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4596,6 +6016,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4610,6 +6034,10 @@
         "heal-shield"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4623,6 +6051,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4636,6 +6068,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4647,6 +6083,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4658,6 +6098,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4669,6 +6113,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4680,6 +6128,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4691,6 +6143,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4702,6 +6158,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4715,6 +6175,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4726,6 +6190,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4737,6 +6205,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4748,6 +6220,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4761,6 +6237,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4775,6 +6255,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4789,6 +6273,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4803,6 +6291,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4816,6 +6308,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4829,6 +6325,10 @@
         "burn"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4842,6 +6342,10 @@
         "burn"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4853,6 +6357,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4864,6 +6372,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4875,6 +6387,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4888,6 +6404,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4899,6 +6419,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4912,6 +6436,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4925,6 +6453,10 @@
         "on-hit"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4936,6 +6468,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4947,6 +6483,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4960,6 +6500,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4974,6 +6518,10 @@
         "dash"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4987,6 +6535,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -4998,6 +6550,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5009,6 +6565,10 @@
       "base_power": 48,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5023,6 +6583,10 @@
         "burn"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5034,6 +6598,10 @@
       "base_power": 42,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5048,6 +6616,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5062,6 +6634,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5073,6 +6649,10 @@
       "base_power": 55,
       "tags": [],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5086,6 +6666,10 @@
         "ap"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5099,6 +6683,10 @@
         "ability-haste"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     },
     {
@@ -5112,6 +6700,10 @@
         "tank"
       ],
       "requires": [],
+      "required_capabilities": [],
+      "excluded_capabilities": [],
+      "allowed_champions": [],
+      "excluded_champions": [],
       "warnings": []
     }
   ],
@@ -5128,5 +6720,6 @@
       "score_delta": 10,
       "note": "Mystic Shot (Q) applies on-hit cooldown refund for near-permanent spell uptime."
     }
-  ]
+  ],
+  "stats": {}
 }

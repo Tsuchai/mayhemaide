@@ -1,4 +1,5 @@
 export type AugmentTier = 'Silver' | 'Gold' | 'Prismatic';
+export type AvailabilityFilter = 'Available' | 'Unavailable' | 'All';
 
 export interface ChampionProfile {
   id: string;
@@ -6,6 +7,7 @@ export interface ChampionProfile {
   icon: string;
   preferredTags: string[];
   antiSynergyTags: string[];
+  capabilities: string[];
 }
 
 export interface AugmentRecommendation {
@@ -18,6 +20,11 @@ export interface AugmentRecommendation {
   grade: string;
   matchedTags: string[];
   warnings: string[];
+  available: boolean;
+  pickRate?: number;
+  winRate?: number;
+  winRateDiff?: number;
+  sampleGames?: number;
 }
 
 export interface RecommendRequest {
@@ -25,6 +32,7 @@ export interface RecommendRequest {
   searchQuery?: string;
   tierFilter?: AugmentTier;
   alreadyPickedTags?: string[];
+  availabilityFilter?: AvailabilityFilter;
 }
 
 export interface LiveMatchSnapshot {

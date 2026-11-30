@@ -3,7 +3,9 @@
 pub mod engine;
 pub mod models;
 
-use models::{AugmentRecommendation, AugmentTier, ChampionProfile, LiveMatchSnapshot};
+use models::{
+    AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile, LiveMatchSnapshot,
+};
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 
@@ -26,6 +28,7 @@ pub fn recommend_augments(
     search_query: Option<String>,
     tier_filter: Option<AugmentTier>,
     already_picked_tags: Option<Vec<String>>,
+    availability_filter: Option<AvailabilityFilter>,
 ) -> Vec<AugmentRecommendation> {
     let tags = already_picked_tags.unwrap_or_default();
     engine::score_augments_for_champion(
@@ -33,6 +36,7 @@ pub fn recommend_augments(
         search_query.as_deref(),
         tier_filter,
         &tags,
+        availability_filter.unwrap_or(AvailabilityFilter::Available),
     )
 }
 

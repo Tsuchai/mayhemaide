@@ -10,6 +10,15 @@ pub enum AugmentTier {
     Prismatic,
 }
 
+/// Filter for champion augment availability.
+#[napi(string_enum)]
+#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AvailabilityFilter {
+    Available,
+    Unavailable,
+    All,
+}
+
 /// Static definition of an augment in the curated dataset.
 #[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -26,7 +35,7 @@ pub struct AugmentDefinition {
     pub warnings: Vec<String>,
 }
 
-/// Curated champion profile describing preferred synergy tags.
+/// Curated champion profile describing preferred synergy tags and capabilities.
 #[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChampionProfile {
@@ -36,6 +45,8 @@ pub struct ChampionProfile {
     pub icon: String,
     pub preferred_tags: Vec<String>,
     pub anti_synergy_tags: Vec<String>,
+    #[serde(default)]
+    pub capabilities: Vec<String>,
 }
 
 /// Scored augment recommendation returned to the Electron UI.
@@ -52,6 +63,11 @@ pub struct AugmentRecommendation {
     pub grade: String,
     pub matched_tags: Vec<String>,
     pub warnings: Vec<String>,
+    pub available: bool,
+    pub pick_rate: Option<f64>,
+    pub win_rate: Option<f64>,
+    pub win_rate_diff: Option<f64>,
+    pub sample_games: Option<u32>,
 }
 
 /// Normalized snapshot parsed from Riot's local Live Client Data API or Overwolf GEP.

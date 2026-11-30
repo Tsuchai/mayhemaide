@@ -2,6 +2,7 @@ import type {
   AppStatus,
   AugmentRecommendation,
   AugmentTier,
+  AvailabilityFilter,
   ChampionProfile
 } from '../../shared/types';
 import { createIconElement } from '../assets.js';
@@ -30,6 +31,7 @@ const tierButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.ti
 let champions: ChampionProfile[] = [];
 let selectedChampion = 'Brand';
 let selectedTier: AugmentTier | '' = '';
+let selectedAvailability: AvailabilityFilter = 'Available';
 let isLiveGameDetected = false;
 
 function normalizeKey(value: string): string {
@@ -229,6 +231,42 @@ function renderRecommendations(items: AugmentRecommendation[]): void {
 
     card.append(head, desc);
 
+    if (item.pickRate != null || item.winRate != null || item.available === false) {
+      const statsRow = document.createElement('div');
+      statsRow.className = 'augment-stats';
+
+      if (item.available === false) {
+        const unavail = document.createElement('span');
+        unavail.className = 'stat-chip unavailable';
+        unavail.textContent = 'Unavailable';
+        statsRow.appendChild(unavail);
+      }
+
+      if (item.pickRate != null) {
+        const pr = document.createElement('span');
+        pr.className = 'stat-chip';
+        pr.textContent = `PR ${item.pickRate.toFixed(2)}%`;
+        statsRow.appendChild(pr);
+      }
+
+      if (item.winRate != null) {
+        const wr = document.createElement('span');
+        wr.className = 'stat-chip';
+        wr.textContent = `WR ${item.winRate.toFixed(2)}%`;
+        statsRow.appendChild(wr);
+      }
+
+      if (item.winRateDiff != null) {
+        const diff = document.createElement('span');
+        const sign = item.winRateDiff >= 0 ? '+' : '';
+        diff.className = `stat-chip ${item.winRateDiff >= 0 ? 'pos' : 'neg'}`;
+        diff.textContent = `${sign}${item.winRateDiff.toFixed(2)}%`;
+        statsRow.appendChild(diff);
+      }
+
+      card.appendChild(statsRow);
+    }
+
     if (item.matchedTags.length > 0) {
       const tagRow = document.createElement('div');
       tagRow.className = 'tag-row';
@@ -256,7 +294,8 @@ async function refreshRecommendations(): Promise<void> {
   const items = await window.mayhemApi.recommendAugments({
     championName: selectedChampion || 'Brand',
     searchQuery: searchInput.value.trim() || undefined,
-    tierFilter: selectedTier || undefined
+    tierFilter: selectedTier || undefined,
+    availabilityFilter: selectedAvailability
   });
   renderRecommendations(items);
 }
@@ -322,7 +361,13 @@ async function init(): Promise<void> {
 
   for (const btn of tierButtons) {
     btn.addEventListener('click', () => {
-      selectedTier = (btn.dataset.tier as AugmentTier | '') || '';
+      if (btn.dataset.availability === 'Unavailable') {
+        selectedAvailability = 'Unavailable';
+        selectedTier = '';
+      } else {
+        selectedAvailability = 'Available';
+        selectedTier = (btn.dataset.tier as AugmentTier | '') || '';
+      }
       for (const b of tierButtons) {
         b.classList.toggle('active', b === btn);
       }
