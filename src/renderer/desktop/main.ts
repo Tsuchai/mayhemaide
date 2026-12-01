@@ -187,7 +187,15 @@ function renderChampionList(): void {
 
 function renderRecommendations(items: AugmentRecommendation[]): void {
   resultsEl.replaceChildren();
-  resultsMetaEl.textContent = `${items.length} ${items.length === 1 ? 'augment' : 'augments'}`;
+  const unit =
+    selectedAvailability === 'Event'
+      ? items.length === 1
+        ? 'event augment'
+        : 'event augments'
+      : items.length === 1
+        ? 'augment'
+        : 'augments';
+  resultsMetaEl.textContent = `${items.length} ${unit}`;
 
   if (items.length === 0) {
     const empty = document.createElement('div');
@@ -548,6 +556,9 @@ async function init(): Promise<void> {
     btn.addEventListener('click', () => {
       if (btn.dataset.availability === 'Unavailable') {
         selectedAvailability = 'Unavailable';
+        selectedTier = '';
+      } else if (btn.dataset.availability === 'Event') {
+        selectedAvailability = 'Event';
         selectedTier = '';
       } else {
         selectedAvailability = 'Available';

@@ -1,5 +1,5 @@
 export type AugmentTier = 'Silver' | 'Gold' | 'Prismatic';
-export type AvailabilityFilter = 'Available' | 'Unavailable' | 'All';
+export type AvailabilityFilter = 'Available' | 'Unavailable' | 'Event' | 'All';
 
 export interface ChampionProfile {
   id: string;

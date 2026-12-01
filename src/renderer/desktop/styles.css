@@ -529,6 +529,12 @@ body {
   color: var(--tier-silver);
 }
 
+.pill-btn.tier-filter-event.active {
+  background: rgba(10, 200, 185, 0.14);
+  border-color: rgba(10, 200, 185, 0.5);
+  color: var(--hextech-cyan);
+}
+
 .pill-btn.tier-filter-unavailable.active {
   background: rgba(248, 113, 113, 0.14);
   border-color: rgba(248, 113, 113, 0.45);

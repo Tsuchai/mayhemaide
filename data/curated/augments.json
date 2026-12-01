@@ -77,16 +77,29 @@
       "tags": ["tank", "tenacity"]
     },
     "heavy": {
-      "summary": "Empower your Q ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+      "name": "Pentakill · HEAVY (Q)",
+      "isEvent": true,
+      "summary": "Guest of Honor (Pentakill): Empower your Q ability with +20 Ability Haste, +10% damage, and +10% healing and shielding.",
+      "tags": ["ability-haste"]
     },
     "power": {
-      "summary": "Empower your W ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+      "name": "Pentakill · POWER (W)",
+      "isEvent": true,
+      "summary": "Guest of Honor (Pentakill): Empower your W ability with +20 Ability Haste, +10% damage, and +10% healing and shielding.",
+      "tags": ["ability-haste"]
     },
     "thrash": {
-      "summary": "Empower your E ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+      "name": "Pentakill · THRASH (E)",
+      "isEvent": true,
+      "summary": "Guest of Honor (Pentakill): Empower your E ability with +20 Ability Haste, +10% damage, and +10% healing and shielding.",
+      "tags": ["ability-haste"]
     },
     "doom": {
-      "summary": "Empower your R ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+      "name": "Pentakill · DOOM (R)",
+      "isEvent": true,
+      "summary": "Guest of Honor (Pentakill): Empower your Ultimate (R) with +20 Ability Haste, +10% damage, and +10% healing and shielding.",
+      "tags": ["ability-haste"],
+      "warnings": ["Unlocked at Level 18 as your second Pentakill empowerment."]
     },
     "minionmancer": {
       "requiredCapabilities": ["summon"]

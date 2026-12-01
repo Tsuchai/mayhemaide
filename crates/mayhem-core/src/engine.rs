@@ -83,6 +83,8 @@ struct BundleAugment {
     #[serde(default)]
     explicitly_disabled: bool,
     #[serde(default)]
+    is_event: bool,
+    #[serde(default)]
     warnings: Vec<String>,
 }
 
@@ -633,8 +635,9 @@ pub fn score_augments_for_champion(
         .filter_map(|aug| {
             let available = is_augment_available(aug, profile, champ_stats);
             let matches_availability = match availability_filter {
-                AvailabilityFilter::Available => available,
-                AvailabilityFilter::Unavailable => !available,
+                AvailabilityFilter::Available => !aug.is_event && available,
+                AvailabilityFilter::Unavailable => !aug.is_event && !available,
+                AvailabilityFilter::Event => aug.is_event,
                 AvailabilityFilter::All => true,
             };
             if !matches_availability {
@@ -658,6 +661,42 @@ pub fn score_augments_for_champion(
                     }
                     if champ.anti_synergy_tags.contains(tag) {
                         score -= 18.0;
+                    }
+                }
+
+                // Score Pentakill ability-slot empowerments (`heavy`=Q, `power`=W, `thrash`=E, `doom`=R)
+                // using the champion's signature spell and slot haste/scaling capabilities.
+                let pentakill_slot = match aug.id.as_str() {
+                    "heavy" => Some("q"),
+                    "power" => Some("w"),
+                    "thrash" => Some("e"),
+                    "doom" => Some("r"),
+                    _ => None,
+                };
+                if let Some(slot) = pentakill_slot {
+                    let has_cap = |target_cap: &str| {
+                        champ
+                            .capabilities
+                            .iter()
+                            .any(|c| c.eq_ignore_ascii_case(target_cap))
+                    };
+                    if has_cap(&format!("sig-{slot}")) {
+                        score += 24.0;
+                        matched_tags.push("signature-spell".into());
+                    }
+                    if has_cap(&format!("active-{slot}")) {
+                        score += 10.0;
+                    }
+                    if slot != "r" && !has_cap(&format!("{slot}-haste")) {
+                        score -= 25.0;
+                        warnings.push(format!(
+                            "{} slot is passive or does not benefit from Ability Haste on {}.",
+                            slot.to_ascii_uppercase(),
+                            champ.name
+                        ));
+                    }
+                    if !available {
+                        score -= 30.0;
                     }
                 }
 
@@ -850,6 +889,7 @@ mod tests {
             allowed_champions: vec![],
             excluded_champions: vec![],
             explicitly_disabled: false,
+            is_event: false,
             warnings: vec![],
         };
         assert!(!is_augment_available(&mana_aug, Some(&champ), None));
@@ -897,6 +937,7 @@ mod tests {
             allowed_champions: vec![],
             excluded_champions: vec![],
             explicitly_disabled: false,
+            is_event: false,
             warnings: vec![],
         };
         assert!(!is_augment_available(&mobility_aug, Some(&champ), None));
@@ -923,6 +964,7 @@ mod tests {
             allowed_champions: vec![],
             excluded_champions: vec![],
             explicitly_disabled: false,
+            is_event: false,
             warnings: vec![],
         };
         let mut aug_stats = HashMap::new();
@@ -972,7 +1014,17 @@ mod tests {
             &[],
             AvailabilityFilter::Unavailable,
         );
-        assert_eq!(kayle_avail.len() + kayle_unavail.len(), kayle_all.len());
+        let kayle_events = score_augments_for_champion(
+            "Kayle",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Event,
+        );
+        assert_eq!(
+            kayle_avail.len() + kayle_unavail.len() + kayle_events.len(),
+            kayle_all.len()
+        );
         assert!(
             (115..=125).contains(&kayle_avail.len()),
             "expected Kayle available pool to match live Patch 16.23 (~116..=120 augments), got {} / {}",
@@ -1055,6 +1107,60 @@ mod tests {
             "Brand Q stuns -> courage-of-the-colossus should be available"
         );
         assert!(!brand_has("dashing"), "immobile Brand should exclude dashing");
+    }
+
+    #[test]
+    fn event_filter_scores_pentakill_without_cluttering_standard_pool() {
+        let kayle_avail = score_augments_for_champion(
+            "Kayle",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Available,
+        );
+        assert!(
+            !kayle_avail.iter().any(|a| a.id == "thrash" || a.id == "heavy"),
+            "event augments must not clutter the standard Available pool"
+        );
+
+        let kayle_events = score_augments_for_champion(
+            "Kayle",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Event,
+        );
+        assert_eq!(
+            kayle_events.len(),
+            4,
+            "expected 4 Pentakill event augments (HEAVY/POWER/THRASH/DOOM), got {}",
+            kayle_events.len()
+        );
+
+        let thrash = kayle_events.iter().find(|a| a.id == "thrash").expect("THRASH (E) present");
+        let heavy = kayle_events.iter().find(|a| a.id == "heavy").expect("HEAVY (Q) present");
+        assert!(
+            thrash.score > heavy.score,
+            "Kayle signature E (THRASH={}) should outscore Q (HEAVY={})",
+            thrash.score,
+            heavy.score
+        );
+
+        let yasuo_events = score_augments_for_champion(
+            "Yasuo",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Event,
+        );
+        let yasuo_q = yasuo_events.iter().find(|a| a.id == "heavy").expect("HEAVY (Q) present");
+        assert!(
+            yasuo_q
+                .warnings
+                .iter()
+                .any(|w| w.contains("Ability Haste")),
+            "Yasuo Q should warn that Q does not benefit from Ability Haste"
+        );
     }
 
     #[test]
@@ -1204,5 +1310,93 @@ mod tests {
         let unknown = recommend_build_for_champion("UnknownChampXYZ");
         assert_eq!(unknown.core.len(), 5);
         assert_eq!(unknown.situational.len(), 3);
+    }
+
+    #[test]
+    fn bundle_item_summaries_are_accurate_and_formatted_multiline() {
+        let cryptbloom = get_item_by_id("3137").expect("Cryptbloom (3137) should exist in bundle");
+        assert!(
+            !cryptbloom.summary.contains("remove all debuffs"),
+            "Cryptbloom must not use stale Dervish Blade plaintext: {}",
+            cryptbloom.summary
+        );
+        let crypt_lines: Vec<&str> = cryptbloom.summary.lines().collect();
+        assert!(
+            crypt_lines.contains(&"75 Ability Power")
+                && crypt_lines.contains(&"30% Magic Penetration")
+                && crypt_lines.contains(&"20 Ability Haste"),
+            "Cryptbloom stats should each appear on their own line: {:?}",
+            crypt_lines
+        );
+        assert!(
+            cryptbloom.summary.contains("Life from Death") && cryptbloom.summary.contains("heals"),
+            "Cryptbloom summary should describe Life from Death passive: {}",
+            cryptbloom.summary
+        );
+
+        let blackfire =
+            get_item_by_id("2503").expect("Blackfire Torch (2503) should exist in bundle");
+        let bf_lines: Vec<&str> = blackfire.summary.lines().collect();
+        assert!(
+            bf_lines.contains(&"80 Ability Power")
+                && bf_lines.contains(&"600 Mana")
+                && bf_lines.contains(&"20 Ability Haste"),
+            "Blackfire Torch stats should each appear on their own line: {:?}",
+            bf_lines
+        );
+        assert!(
+            blackfire.summary.contains("\n\nBaleful Blaze\n")
+                && blackfire.summary.contains("\n\nBlackfire\n"),
+            "Blackfire Torch passive headers should be separated onto their own lines: {}",
+            blackfire.summary
+        );
+        assert!(
+            !blackfire.summary.contains(" .") && !blackfire.summary.contains(" ,"),
+            "Blackfire Torch summary should not have spaces before punctuation: {}",
+            blackfire.summary
+        );
+
+        let hexplate =
+            get_item_by_id("3073").expect("Experimental Hexplate (3073) should exist in bundle");
+        assert!(
+            !hexplate.summary.contains("Mana is spent") && !hexplate.summary.contains(" % "),
+            "Experimental Hexplate must have accurate resolved Overdrive stats: {}",
+            hexplate.summary
+        );
+
+        for item in list_items(None, None, false) {
+            assert!(
+                !item.summary.trim().is_empty(),
+                "item {} ({}) should have a non-empty summary",
+                item.id,
+                item.name
+            );
+            assert!(
+                !item.summary.contains('<') && !item.summary.contains('>'),
+                "item {} ({}) leaked raw HTML tags: {}",
+                item.id,
+                item.name,
+                item.summary
+            );
+            assert!(
+                !item.summary.contains('@')
+                    && !item.summary.contains("{{")
+                    && !item.summary.contains("%i:"),
+                "item {} ({}) leaked unresolved tooltip placeholders: {}",
+                item.id,
+                item.name,
+                item.summary
+            );
+            assert!(
+                !item.summary.contains(" .")
+                    && !item.summary.contains(" ,")
+                    && !item.summary.contains(" ;")
+                    && !item.summary.contains("(0s)"),
+                "item {} ({}) has formatting/punctuation artifacts: {}",
+                item.id,
+                item.name,
+                item.summary
+            );
+        }
     }
 }

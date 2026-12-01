@@ -16,6 +16,7 @@ pub enum AugmentTier {
 pub enum AvailabilityFilter {
     Available,
     Unavailable,
+    Event,
     All,
 }
 

@@ -24,6 +24,7 @@ const CDRAGON_ROOT = `https://raw.communitydragon.org/${CDRAGON_BRANCH}`;
 const CDRAGON_KIWI_BIN_URL = `${CDRAGON_ROOT}/game/maps/modespecificdata/kiwi.bin.json`;
 const CDRAGON_AUGMENT_LISTS_URL = `${CDRAGON_ROOT}/plugins/rcp-be-lol-game-data/global/default/v1/augment-lists.json`;
 const CDRAGON_CHERRY_AUGMENTS_URL = `${CDRAGON_ROOT}/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json`;
+const CDRAGON_ITEMS_BIN_URL = `${CDRAGON_ROOT}/game/items.cdtb.bin.json`;
 const CDRAGON_STRINGTABLE_URL = `${CDRAGON_ROOT}/game/en_us/data/menu/en_us/lol.stringtable.json`;
 const CDRAGON_GAME_BASE = `${CDRAGON_ROOT}/game/`;
 
@@ -98,6 +99,498 @@ function stripHtml(text) {
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function decodeHtmlEntities(text) {
+  return String(text ?? '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'");
+}
+
+function formatNumberPrecision(num, precision = 1) {
+  if (!Number.isFinite(num)) return '';
+  const factor = 10 ** precision;
+  const rounded =
+    Math.abs(num - Math.round(num)) < 1e-4 ? Math.round(num) : Math.round(num * factor) / factor;
+  return String(rounded);
+}
+
+/**
+ * Format Riot HTML item tooltip markup (`<stats>`, `<passive>`, `<active>`, `<br>`, `<li>`)
+ * into clean multi-line plain text without flattening lines or inserting spaces before punctuation.
+ */
+export function formatItemDescription(description, plaintext = '') {
+  let s = String(description ?? '').trim();
+  if (!s) {
+    return stripHtml(plaintext || '')
+      .replace(/\s+([.,!?;:])/g, '$1')
+      .trim();
+  }
+
+  // Remove sprite icon macros (`%i:scaleAP%`) and lore flavor quotes (`<flavorText>`).
+  s = s.replace(/%i:[^%\s]+%/gi, '');
+  s = s.replace(/<flavorText>[\s\S]*?<\/flavorText>/gi, '');
+
+  // Ensure `<stats>` and `<section>` blocks are separated by blank lines.
+  s = s.replace(/<\/stats>\s*(?:<br\s*\/?>\s*)*/gi, '\n\n');
+  s = s.replace(/<\/section>\s*<section>/gi, '\n\n');
+
+  // Split ability headings that immediately follow a sentence period without `<br><br>` (e.g. Knight's Vow).
+  s = s.replace(/([.!?])\s*(<(?:active|passive|aura)\b[^>]*>)/gi, '$1\n\n$2');
+
+  // Convert line breaks and list items (`\b` avoids matching `<lifeSteal>`).
+  s = s.replace(/<br\s*\/?>/gi, '\n');
+  s = s.replace(/<li\b[^>]*>/gi, '\n• ');
+
+  // Strip remaining XML/HTML tags without inserting spaces so inline tags before `.` or `,` stay tight.
+  s = s.replace(/<[^>]+>/g, '');
+  s = decodeHtmlEntities(s);
+
+  const normalized = s
+    .split('\n')
+    .map((line) =>
+      line
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\s*\(\s*0s?\s*\)/gi, '')
+        .replace(/\s+([.,!?;:])/g, '$1')
+        .replace(/[ \t]+/g, ' ')
+        .trim()
+    )
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  // Deduplicate accidental back-to-back identical blocks in Riot mode-variant descriptions.
+  const blocks = normalized.split('\n\n');
+  const deduped = blocks.filter((blk, idx) => idx === 0 || blk !== blocks[idx - 1]);
+  return deduped.join('\n\n');
+}
+
+function fnv1aHash(name) {
+  let h = 0x811c9dc5;
+  const lower = String(name ?? '').toLowerCase();
+  for (let i = 0; i < lower.length; i++) {
+    h ^= lower.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return `{${h.toString(16).padStart(8, '0')}}`;
+}
+
+const ITEM_STAT_LABELS = {
+  0: 'AP',
+  1: 'Armor',
+  2: 'AD',
+  3: 'Attack Speed',
+  5: 'Magic Resist',
+  6: 'Move Speed',
+  7: 'Crit Chance',
+  11: 'Ability Haste',
+  12: 'Health',
+  18: 'Life Steal',
+  26: 'Omnivamp',
+  28: 'Lethality',
+  29: 'Armor Pen',
+  30: 'Magic Pen',
+  34: 'Heal & Shield Power'
+};
+
+function itemStatLabel(mStat, mStatFormula, partType) {
+  if (partType === 'AbilityResourceByCoefficientCalculationPart') {
+    return mStatFormula === 2 ? 'bonus Mana' : 'Mana';
+  }
+  const base = ITEM_STAT_LABELS[mStat ?? 0] ?? 'AP';
+  if (base === 'AP') return 'AP';
+  if (mStatFormula === 2) return `bonus ${base}`;
+  if (mStatFormula === 1) return `base ${base}`;
+  return base;
+}
+
+function buildItemDataValueMap(itemBin) {
+  const dvMap = new Map();
+  const setVal = (rawKey, rawVal) => {
+    const val = Number(rawVal);
+    if (!rawKey || !Number.isFinite(val)) return;
+    const lower = String(rawKey).toLowerCase();
+    dvMap.set(lower, val);
+    dvMap.set(fnv1aHash(lower), val);
+  };
+
+  for (const dv of itemBin?.mDataValues ?? []) {
+    if (dv?.mValue !== undefined) setVal(dv.mName, dv.mValue);
+  }
+  // Apply ARAM-specific balance overrides (e.g. Heartsteel, Liandry's, Tear/RoA, Lifeline cooldowns).
+  for (const dv of itemBin?.DataValuesModeOverride?.ARAM?.DataValues ?? []) {
+    if (dv?.mValue !== undefined) setVal(dv.mName, dv.mValue);
+  }
+  if (Array.isArray(itemBin?.mEffectAmount)) {
+    itemBin.mEffectAmount.forEach((v, idx) => setVal(`Effect${idx + 1}Amount`, v));
+  }
+
+  const statFields = [
+    ['FlatMagicDamageMod', itemBin?.mFlatMagicDamageMod],
+    ['FlatPhysicalDamageMod', itemBin?.mFlatPhysicalDamageMod],
+    ['FlatHPPoolMod', itemBin?.mFlatHPPoolMod],
+    ['FlatMPPoolMod', itemBin?.flatMPPoolMod ?? itemBin?.mFlatMPPoolMod],
+    ['FlatArmorMod', itemBin?.mFlatArmorMod],
+    ['FlatSpellBlockMod', itemBin?.mFlatSpellBlockMod],
+    ['FlatMovementSpeedMod', itemBin?.mFlatMovementSpeedMod],
+    ['PercentMovementSpeedMod', itemBin?.mPercentMovementSpeedMod],
+    ['PercentAttackSpeedMod', itemBin?.mPercentAttackSpeedMod],
+    ['FlatCritChanceMod', itemBin?.mFlatCritChanceMod],
+    ['PercentLifeStealMod', itemBin?.mPercentLifeStealMod],
+    ['FlatHPRegenMod', itemBin?.flatHPRegenMod ?? itemBin?.mFlatHPRegenMod],
+    ['FlatMPRegenMod', itemBin?.flatMPRegenMod ?? itemBin?.mFlatMPRegenMod],
+    ['PercentBaseHPRegenMod', itemBin?.mPercentBaseHPRegenMod],
+    ['PercentBaseMPRegenMod', itemBin?.mPercentBaseMPRegenMod],
+    ['PercentMagicPenetrationMod', itemBin?.mPercentMagicPenetrationMod],
+    ['PercentArmorPenetrationMod', itemBin?.mPercentArmorPenetrationMod],
+    ['PercentBonusArmorPenetrationMod', itemBin?.mPercentBonusArmorPenetrationMod],
+    ['AbilityHasteMod', itemBin?.mAbilityHasteMod],
+    ['PhysicalLethality', itemBin?.PhysicalLethality]
+  ];
+  for (const [k, v] of statFields) {
+    if (v !== undefined) setVal(k, v);
+  }
+  return dvMap;
+}
+
+function evalItemBreakpointsRange(part) {
+  const start = Number(part.mLevel1Value ?? 0);
+  let cur = start;
+  let rate = Number(part.mInitialBonusPerLevel ?? 0);
+  const byLevel = new Map();
+  for (const bp of part.mBreakpoints ?? []) {
+    if (bp?.mLevel) byLevel.set(Number(bp.mLevel), bp);
+  }
+  for (let lvl = 2; lvl <= 18; lvl++) {
+    const bp = byLevel.get(lvl);
+    if (bp) {
+      if (bp.mBonusPerLevelAtAndAfter !== undefined) rate = Number(bp.mBonusPerLevelAtAndAfter);
+      if (bp.mAdditionalBonusAtThisLevel !== undefined) cur += Number(bp.mAdditionalBonusAtThisLevel);
+    }
+    cur += rate;
+  }
+  return [start, cur];
+}
+
+function evalItemPart(part, dvMap, asPercent = false) {
+  if (!part || typeof part !== 'object') return null;
+  const t = part.__type;
+  const getDv = (key) => (key ? dvMap.get(String(key).toLowerCase()) : undefined);
+  const pctMult = asPercent ? 100 : 1;
+
+  if (t === 'NumberCalculationPart') {
+    const n = Number(part.mNumber ?? 0) * pctMult;
+    return { kind: 'range', min: n, max: n, isPct: asPercent };
+  }
+  if (t === 'NamedDataValueCalculationPart') {
+    const raw = getDv(part.mDataValue);
+    if (raw === undefined) return null;
+    const n = raw * pctMult;
+    return { kind: 'range', min: n, max: n, isPct: asPercent };
+  }
+  if (t === 'ProductOfSubPartsCalculationPart') {
+    const p1 = evalItemPart(part.mPart1, dvMap, false);
+    const p2 = evalItemPart(part.mPart2, dvMap, false);
+    if (!p1 || !p2 || p1.kind !== 'range' || p2.kind !== 'range') return null;
+    return {
+      kind: 'range',
+      min: p1.min * p2.min * pctMult,
+      max: p1.max * p2.max * pctMult,
+      isPct: asPercent
+    };
+  }
+  if (t === 'ByCharLevelInterpolationCalculationPart') {
+    const s = Number(part.mStartValue ?? 0) * pctMult;
+    const e = Number(part.mEndValue ?? s) * pctMult;
+    return { kind: 'range', min: s, max: e, isPct: asPercent };
+  }
+  if (t === 'ByCharLevelBreakpointsCalculationPart') {
+    const [s, e] = evalItemBreakpointsRange(part);
+    return { kind: 'range', min: s * pctMult, max: e * pctMult, isPct: asPercent };
+  }
+  if (t === 'StatByNamedDataValueCalculationPart') {
+    const coeff = getDv(part.mDataValue);
+    if (coeff === undefined) return null;
+    return {
+      kind: 'ratio',
+      coeffPct: coeff * 100,
+      stat: itemStatLabel(part.mStat, part.mStatFormula, t)
+    };
+  }
+  if (
+    t === 'StatByCoefficientCalculationPart' ||
+    t === 'AbilityResourceByCoefficientCalculationPart'
+  ) {
+    const coeff = Number(part.mCoefficient ?? 0);
+    return {
+      kind: 'ratio',
+      coeffPct: coeff * 100,
+      stat: itemStatLabel(part.mStat, part.mStatFormula, t)
+    };
+  }
+  if (t === 'StatBySubPartCalculationPart') {
+    const sub = evalItemPart(part.mSubpart, dvMap, true);
+    if (!sub || sub.kind !== 'range') return null;
+    return {
+      kind: 'ratioRange',
+      minPct: sub.min,
+      maxPct: sub.max,
+      stat: itemStatLabel(part.mStat, part.mStatFormula, t)
+    };
+  }
+  return null;
+}
+
+function evalItemCalcTerms(calcName, itemBin, dvMap, depth = 0) {
+  if (depth > 4) return null;
+  const calcs = itemBin?.mItemCalculations ?? {};
+  const targetLower = String(calcName).toLowerCase();
+  const targetHash = fnv1aHash(targetLower);
+  const entryKey = Object.keys(calcs).find((k) => {
+    const kl = k.toLowerCase();
+    return kl === targetLower || kl === targetHash;
+  });
+  const calc = entryKey ? calcs[entryKey] : null;
+  if (!calc) return null;
+
+  if (calc.__type === 'GameCalculationConditional') {
+    const defTerms = calc.mDefaultGameCalculation
+      ? evalItemCalcTerms(calc.mDefaultGameCalculation, itemBin, dvMap, depth + 1)
+      : null;
+    const condTerms = calc.mConditionalGameCalculation
+      ? evalItemCalcTerms(calc.mConditionalGameCalculation, itemBin, dvMap, depth + 1)
+      : null;
+    if (defTerms && condTerms) return { kind: 'split', melee: defTerms, ranged: condTerms };
+    return defTerms ?? condTerms;
+  }
+
+  if (calc.__type === 'GameCalculationModified' && calc.mModifiedGameCalculation) {
+    const inner = evalItemCalcTerms(calc.mModifiedGameCalculation, itemBin, dvMap, depth + 1);
+    const mp = evalItemPart(calc.mMultiplier, dvMap, false);
+    if (!inner || !mp || mp.kind !== 'range') return null;
+    const k = mp.min;
+    const scaleTerms = (terms) => ({
+      ...terms,
+      parts: terms.parts.map((p) => {
+        if (p.kind === 'range') return { ...p, min: p.min * k, max: p.max * k };
+        if (p.kind === 'ratio') return { ...p, coeffPct: p.coeffPct * k };
+        if (p.kind === 'ratioRange') return { ...p, minPct: p.minPct * k, maxPct: p.maxPct * k };
+        return p;
+      })
+    });
+    if (inner.kind === 'split') {
+      return { kind: 'split', melee: scaleTerms(inner.melee), ranged: scaleTerms(inner.ranged) };
+    }
+    return scaleTerms(inner);
+  }
+
+  const asPct = Boolean(calc.mDisplayAsPercent);
+  const precision = calc.mPrecision ?? 1;
+  const parts = [];
+  for (const fp of calc.mFormulaParts ?? []) {
+    const r = evalItemPart(fp, dvMap, asPct);
+    if (!r) return null;
+    parts.push(r);
+  }
+  if (parts.length === 0) return null;
+
+  let multVal = 1;
+  if (calc.mMultiplier) {
+    const mp = evalItemPart(calc.mMultiplier, dvMap, false);
+    if (!mp || mp.kind !== 'range') return null;
+    multVal = mp.min;
+  }
+
+  let rangedMult = null;
+  if (calc.mRangedMultiplier) {
+    const rp = evalItemPart(calc.mRangedMultiplier, dvMap, false);
+    if (rp?.kind === 'range') rangedMult = rp.min;
+  }
+
+  const scaledParts = parts.map((p) => {
+    if (p.kind === 'range') return { ...p, min: p.min * multVal, max: p.max * multVal };
+    if (p.kind === 'ratio') return { ...p, coeffPct: p.coeffPct * multVal };
+    if (p.kind === 'ratioRange') {
+      return { ...p, minPct: p.minPct * multVal, maxPct: p.maxPct * multVal };
+    }
+    return p;
+  });
+
+  return { kind: 'terms', parts: scaledParts, precision, rangedMult };
+}
+
+function renderItemRange(min, max, isPct, precision = 1) {
+  const sfx = isPct ? '%' : '';
+  if (Math.abs(min - max) < 1e-4) return `${formatNumberPrecision(min, precision)}${sfx}`;
+  return `${formatNumberPrecision(min, precision)}–${formatNumberPrecision(max, precision)}${sfx}`;
+}
+
+function renderItemTerms(termsObj) {
+  if (!termsObj) return undefined;
+  if (termsObj.kind === 'split') {
+    const m = renderItemTerms(termsObj.melee);
+    const r = renderItemTerms(termsObj.ranged);
+    if (m && r && m !== r) return `${m} / ${r}`;
+    return m ?? r;
+  }
+
+  const { parts, precision, rangedMult } = termsObj;
+  const fmtOne = (scale) => {
+    const bases = [];
+    const ratios = [];
+    for (const p of parts) {
+      if (p.kind === 'range') {
+        bases.push(renderItemRange(p.min * scale, p.max * scale, p.isPct, precision));
+      } else if (p.kind === 'ratio') {
+        ratios.push(`${formatNumberPrecision(p.coeffPct * scale, precision)}% ${p.stat}`);
+      } else if (p.kind === 'ratioRange') {
+        ratios.push(
+          `${renderItemRange(p.minPct * scale, p.maxPct * scale, true, precision)} ${p.stat}`
+        );
+      }
+    }
+    if (bases.length > 0 && ratios.length > 0) {
+      return `${bases.join(' + ')} (+${ratios.join(' + ')})`;
+    }
+    if (bases.length > 0) return bases.join(' + ');
+    if (ratios.length > 0) return ratios.join(' + ');
+    return undefined;
+  };
+
+  const meleeStr = fmtOne(1);
+  if (rangedMult !== null && Math.abs(rangedMult - 1) > 1e-3) {
+    const rangedStr = fmtOne(rangedMult);
+    if (meleeStr && rangedStr && meleeStr !== rangedStr) {
+      return `${meleeStr} (${rangedStr} ranged)`;
+    }
+  }
+  return meleeStr;
+}
+
+function resolveItemExpr(rawExpr, itemBin, dvMap) {
+  const cleaned = rawExpr.trim();
+  const multMatch = cleaned.match(/^([A-Za-z0-9_{}]+)(?:\s*\*\s*(-?[0-9.]+))?$/);
+  if (!multMatch) return undefined;
+  const varName = multMatch[1];
+  const lower = varName.toLowerCase();
+  const hash = fnv1aHash(lower);
+  const mult = multMatch[2] ? Number(multMatch[2]) : 1;
+
+  if (dvMap.has(lower)) return formatNumberPrecision(dvMap.get(lower) * mult);
+  if (dvMap.has(hash)) return formatNumberPrecision(dvMap.get(hash) * mult);
+
+  const strCalcs = itemBin?.StringCalculations ?? {};
+  const strKey = Object.keys(strCalcs).find((k) => {
+    const kl = k.toLowerCase();
+    return kl === lower || kl === hash;
+  });
+  if (strKey) {
+    const sc = strCalcs[strKey];
+    const resolveSub = (tpl) =>
+      String(tpl ?? '').replace(
+        /@([^@]+)@/g,
+        (_m, sub) => resolveItemExpr(sub, itemBin, dvMap) ?? ''
+      );
+    const melee = resolveSub(sc.MeleeResult);
+    const ranged = resolveSub(sc.RangedResult);
+    if (melee && ranged && melee !== ranged) return `${melee} / ${ranged}`;
+    if (melee) return melee;
+  }
+
+  return renderItemTerms(evalItemCalcTerms(varName, itemBin, dvMap));
+}
+
+/**
+ * Resolve an item's full multi-line tooltip using DDragon `<stats>` + CommunityDragon
+ * `items.cdtb.bin.json` (with ARAM `DataValuesModeOverride`), falling back to DDragon HTML.
+ */
+export function resolveCdragonItemTooltip(id, ddragonItem, itemsBin, stringMap) {
+  const statsMatch = String(ddragonItem?.description ?? '').match(/<stats>([\s\S]*?)<\/stats>/i);
+  const statsHtml = statsMatch ? `<stats>${statsMatch[1]}</stats>` : '';
+
+  const itemBin = itemsBin?.[`Items/${id}`] ?? itemsBin?.[`Items/${Number(id) % 10000}`];
+  if (itemBin && stringMap) {
+    const dvMap = buildItemDataValueMap(itemBin);
+    const genKey = String(
+      itemBin?.mItemDataClient?.mDescription ?? `GeneratedTip_Item_${id}_Description`
+    ).toLowerCase();
+    const genDesc = stringMap.get(genKey);
+    if (genDesc) {
+      const sections = [...genDesc.matchAll(/<section>([\s\S]*?)<\/section>/gi)].map((m) =>
+        m[1].trim()
+      );
+      const bodySections = sections.slice(2).filter((sec) => sec && !/^<flavorText>/i.test(sec));
+      const rawBody = bodySections.join('<br><br>');
+
+      if (!rawBody && statsHtml) {
+        return formatItemDescription(statsHtml, ddragonItem?.plaintext);
+      }
+
+      if (rawBody) {
+        // Strip live in-game buff tracker parentheticals like `(@f1@)` or `(<healing>@f2@</healing>)`.
+        let text = rawBody.replace(/\s*\((?:<[^>]+>|\s)*@f\d+@(?:<[^>]+>|\s)*\)/gi, '');
+
+        for (let pass = 0; pass < 3; pass++) {
+          text = text.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_m, rawKey) => {
+            const key = rawKey.trim().toLowerCase();
+            if (key === 'item_cooldown') {
+              const cd =
+                dvMap.get('cooldown') ??
+                dvMap.get('itemcooldown') ??
+                dvMap.get('pertargetcooldown');
+              return cd && cd > 0 ? `(${formatNumberPrecision(cd)}s)` : '';
+            }
+            if (key === 'item_manacost') return '';
+            const splitMatch = key.match(
+              /^item_melee_ranged_split(?:_dynamic)?(?:_([b-d]))?$/
+            );
+            if (splitMatch) {
+              const sfx = (splitMatch[1] ?? '').toLowerCase();
+              if (!sfx) {
+                const m = dvMap.get('meleevalue');
+                const r = dvMap.get('rangedvalue');
+                if (m !== undefined && r !== undefined) {
+                  return `${formatNumberPrecision(m * 100)}% / ${formatNumberPrecision(r * 100)}%`;
+                }
+              } else {
+                const m = dvMap.get(`meleeitemcalcvalue${sfx}`);
+                const r = dvMap.get(`rangeditemcalcvalue${sfx}`);
+                if (m !== undefined && r !== undefined) {
+                  return m !== r
+                    ? `${formatNumberPrecision(m)} / ${formatNumberPrecision(r)}`
+                    : formatNumberPrecision(m);
+                }
+              }
+            }
+            return stringMap.get(key) ?? '';
+          });
+        }
+
+        let hasUnresolved = false;
+        text = text.replace(/@([^@]+)@/g, (_m, expr) => {
+          const val = resolveItemExpr(expr, itemBin, dvMap);
+          if (val === undefined || val === '') {
+            hasUnresolved = true;
+            return '';
+          }
+          return val;
+        });
+
+        if (!hasUnresolved) {
+          const combined = statsHtml ? `${statsHtml}<br><br>${text}` : text;
+          const formatted = formatItemDescription(combined, ddragonItem?.plaintext);
+          if (formatted) return formatted;
+        }
+      }
+    }
+  }
+
+  return formatItemDescription(ddragonItem?.description, ddragonItem?.plaintext);
 }
 
 function mapCdragonTier(rarity) {
@@ -344,9 +837,10 @@ async function syncChampionCapabilities(rawChampions) {
         const root = rootEntryKey ? bin[rootEntryKey] : null;
         const slotSpellPaths = Array.isArray(root?.spellNames) ? root.spellNames : [];
 
-        // Check Q/W/E slot Ability Haste eligibility (excludes passive slots & Yasuo/Yone/Zeri Q).
-        const slotCaps = ['q-haste', 'w-haste', 'e-haste'];
-        for (let slotIdx = 0; slotIdx < 3; slotIdx++) {
+        // Check Q/W/E/R slot Ability Haste, Signature Spell, and Active Damage/Heal/Shield traits.
+        const slotLetters = ['q', 'w', 'e', 'r'];
+        for (let slotIdx = 0; slotIdx < 4; slotIdx++) {
+          const slot = slotLetters[slotIdx];
           const relPath = slotSpellPaths[slotIdx];
           if (!relPath) continue;
           const fullKey = Object.keys(bin).find(
@@ -359,8 +853,21 @@ async function syncChampionCapabilities(rawChampions) {
               t === 'Trait_NoCooldown' ||
               t === 'Trait_NotBenefitFromHaste'
           );
-          if (!blocked) {
-            caps.add(slotCaps[slotIdx]);
+          if (slotIdx < 3 && !blocked) {
+            caps.add(`${slot}-haste`);
+          }
+          if (spTags.includes('Trait_SignatureSpell')) {
+            caps.add(`sig-${slot}`);
+          }
+          if (
+            spTags.some(
+              (t) =>
+                t === 'Trait_DamageAbility' ||
+                t === 'Trait_ActiveHeal' ||
+                t === 'Trait_Shield'
+            )
+          ) {
+            caps.add(`${slot === 'r' ? 'active-r' : `active-${slot}`}`);
           }
         }
 
@@ -583,9 +1090,19 @@ async function syncKiwiAugments() {
     const kiwiMode = (Array.isArray(augmentLists) ? augmentLists : []).find(
       (entry) => entry?.modeName === 'KIWI'
     );
-    const activePaths =
-      kiwiMode?.augmentList ??
-      Object.keys(kiwiBin).filter((k) => kiwiBin[k]?.__type === 'AugmentData');
+    const gohPentakillKeys = Object.keys(kiwiBin).filter(
+      (k) =>
+        kiwiBin[k]?.__type === 'AugmentData' &&
+        String(kiwiBin[k]?.AugmentNameId ?? '').startsWith('GoH_PentakillAug_') &&
+        kiwiBin[k]?.AugmentNameId !== 'GoH_PentakillAug_Generic'
+    );
+    const activePaths = Array.from(
+      new Set([
+        ...(kiwiMode?.augmentList ??
+          Object.keys(kiwiBin).filter((k) => kiwiBin[k]?.__type === 'AugmentData')),
+        ...gohPentakillKeys
+      ])
+    );
 
     const normalizedAugments = [];
     for (const augPath of activePaths) {
@@ -649,7 +1166,8 @@ async function syncKiwiAugments() {
         iconSmall,
         mAugmentTags: Number(augData.mAugmentTags ?? 0),
         mBuildTags: Number(augData.mBuildTags ?? 0),
-        isAbilityAugment: Boolean(augData.IsAbilityAugment)
+        isAbilityAugment: Boolean(augData.IsAbilityAugment),
+        isEvent: apiName.startsWith('GoH_')
       });
     }
 
@@ -774,6 +1292,47 @@ async function syncAramhexAvailability(rawChampions, rawAugments, patch) {
   }
 }
 
+async function syncCdragonItemTooltips(rawItems) {
+  const cachePath = path.join(RAW_DIR, 'item-tooltips.json');
+  if (OFFLINE || !rawItems?.data) {
+    return readJsonIfExists(cachePath, {});
+  }
+
+  try {
+    console.log(`[sync-data] Resolving CommunityDragon ARAM item tooltips (${CDRAGON_BRANCH})...`);
+    const [itemsBin, stringTable] = await Promise.all([
+      fetchJson(CDRAGON_ITEMS_BIN_URL),
+      fetchJson(CDRAGON_STRINGTABLE_URL)
+    ]);
+
+    const entries = stringTable?.entries ?? stringTable ?? {};
+    const stringMap = new Map();
+    for (const [k, v] of Object.entries(entries)) {
+      stringMap.set(k.toLowerCase(), String(v));
+    }
+
+    const tooltipsById = {};
+    for (const [rawId, item] of Object.entries(rawItems.data)) {
+      const id = String(rawId);
+      const resolved = resolveCdragonItemTooltip(id, item, itemsBin, stringMap);
+      if (resolved) {
+        tooltipsById[id] = resolved;
+      }
+    }
+
+    await fs.writeFile(cachePath, JSON.stringify(tooltipsById, null, 2));
+    console.log(
+      `[sync-data] Cached resolved tooltips for ${Object.keys(tooltipsById).length} items.`
+    );
+    return tooltipsById;
+  } catch (err) {
+    console.warn(
+      `[sync-data] CommunityDragon item tooltips fetch failed (${err.message}); falling back to cache/DDragon.`
+    );
+    return readJsonIfExists(cachePath, {});
+  }
+}
+
 async function syncRawData() {
   await fs.mkdir(RAW_DIR, { recursive: true });
 
@@ -782,12 +1341,14 @@ async function syncRawData() {
     const rawChampions = await readJsonIfExists(path.join(RAW_DIR, 'champions.json'), null);
     const rawAugments = await syncKiwiAugments();
     const rawItems = await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null);
+    const rawItemTooltips = await syncCdragonItemTooltips(rawItems);
     const rawCapabilities = await syncChampionCapabilities(rawChampions);
     return {
       patch: 'offline',
       rawChampions,
       rawAugments,
       rawItems,
+      rawItemTooltips,
       rawCapabilities
     };
   }
@@ -828,9 +1389,10 @@ async function syncRawData() {
     rawItems = await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null);
   }
 
-  const [rawAugments, rawCapabilities] = await Promise.all([
+  const [rawAugments, rawCapabilities, rawItemTooltips] = await Promise.all([
     syncKiwiAugments(),
-    syncChampionCapabilities(rawChampions)
+    syncChampionCapabilities(rawChampions),
+    syncCdragonItemTooltips(rawItems)
   ]);
 
   return {
@@ -838,6 +1400,7 @@ async function syncRawData() {
     rawChampions,
     rawAugments,
     rawItems,
+    rawItemTooltips,
     rawCapabilities
   };
 }
@@ -1001,17 +1564,19 @@ function buildAugments(rawAugments, curatedAugments, availabilityMatrix, iconTas
   const rawList = Array.isArray(rawAugments?.augments) ? rawAugments.augments : [];
   for (const aug of rawList) {
     if (!aug?.name) continue;
-    const id = slugify(aug.name);
+    const id = slugify(aug.idSlug || aug.name);
     const tier = mapCdragonTier(aug.rarity);
     const summary = stripHtml(aug.desc || aug.tooltip || '');
     const curated = curatedMap[id];
 
-    const iconKey = `augments/${id}.png`;
-    const rawIconPath = aug.iconSmall || aug.iconLarge || '';
-    const iconUrl = rawIconPath
-      ? `${CDRAGON_GAME_BASE}${String(rawIconPath).replace(/^\/+/, '').toLowerCase()}`
-      : '';
-    iconTasks.push({ iconKey, url: iconUrl });
+    const iconKey = aug.iconOverride || `augments/${id}.png`;
+    if (!aug.iconOverride) {
+      const rawIconPath = aug.iconSmall || aug.iconLarge || '';
+      const iconUrl = rawIconPath
+        ? `${CDRAGON_GAME_BASE}${String(rawIconPath).replace(/^\/+/, '').toLowerCase()}`
+        : '';
+      iconTasks.push({ iconKey, url: iconUrl });
+    }
 
     const mAugmentTags = Number(aug.mAugmentTags ?? 0);
     const isTrackedInMatrix = trackedSet.has(id);
@@ -1069,6 +1634,7 @@ function buildAugments(rawAugments, curatedAugments, availabilityMatrix, iconTas
       allowed_champions: allowedChampions,
       excluded_champions: curated?.excludedChampions ?? [],
       explicitly_disabled: explicitlyDisabled,
+      is_event: Boolean(curated?.isEvent ?? aug.isEvent ?? false),
       warnings: curated?.warnings ?? []
     });
   }
@@ -1105,7 +1671,7 @@ function buildAugments(rawAugments, curatedAugments, availabilityMatrix, iconTas
   return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function buildItems(rawItems, curatedItems, patch, iconTasks) {
+function buildItems(rawItems, rawItemTooltips, curatedItems, patch, iconTasks) {
   const curatedMap = curatedItems?.items ?? {};
   const excludedSet = new Set((curatedItems?.excludedIds ?? []).map(String));
   const byId = new Map();
@@ -1136,7 +1702,8 @@ function buildItems(rawItems, curatedItems, patch, iconTasks) {
 
       const summary =
         curated?.summary ??
-        stripHtml(item.plaintext || item.description || '');
+        rawItemTooltips?.[id] ??
+        formatItemDescription(item.description, item.plaintext);
       const goldTotal = Number(curated?.goldTotal ?? item?.gold?.total ?? 0);
       const goldBase = Number(curated?.goldBase ?? item?.gold?.base ?? 0);
       const depth = Number(curated?.depth ?? item?.depth ?? 1);
@@ -1251,7 +1818,8 @@ async function main() {
     { stats: {} }
   );
 
-  const { patch, rawChampions, rawAugments, rawItems, rawCapabilities } = await syncRawData();
+  const { patch, rawChampions, rawAugments, rawItems, rawItemTooltips, rawCapabilities } =
+    await syncRawData();
   const availabilityMatrix = await syncAramhexAvailability(rawChampions, rawAugments, patch);
   const iconTasks = [];
   const champions = buildChampions(
@@ -1262,7 +1830,7 @@ async function main() {
     iconTasks
   );
   const augments = buildAugments(rawAugments, curatedAugments, availabilityMatrix, iconTasks);
-  const items = buildItems(rawItems, curatedItems, patch, iconTasks);
+  const items = buildItems(rawItems, rawItemTooltips, curatedItems, patch, iconTasks);
   const availableIcons = await syncIcons(iconTasks);
 
   for (const champ of champions) {
@@ -1316,7 +1884,12 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error('[sync-data] Fatal error:', err);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error('[sync-data] Fatal error:', err);
+    process.exit(1);
+  });
+}
