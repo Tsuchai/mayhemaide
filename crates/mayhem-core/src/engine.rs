@@ -1,10 +1,10 @@
 use crate::models::{
-    AugmentDefinition, AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionProfile,
-    ItemDefinition, LiveMatchSnapshot,
+    AugmentDefinition, AugmentRecommendation, AugmentTier, AvailabilityFilter, ChampionBuild,
+    ChampionProfile, ItemDefinition, LiveMatchSnapshot,
 };
 use serde::Deserialize;
 use std::borrow::Cow;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
 const BUNDLE_JSON: &str = include_str!("../../../data/bundle.json");
@@ -17,17 +17,37 @@ struct DataBundle {
     #[serde(default)]
     items: Vec<ItemDefinition>,
     #[serde(default)]
+    builds: HashMap<String, CuratedBuild>,
+    #[serde(default)]
     overrides: Vec<AugmentOverride>,
     #[serde(default)]
     stats: HashMap<String, ChampionStats>,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
+struct CuratedBuild {
+    #[serde(default)]
+    boots: Option<String>,
+    #[serde(default)]
+    core: Vec<String>,
+    #[serde(default)]
+    situational: Vec<String>,
+    #[serde(default)]
+    note: String,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
 struct ChampionStats {
+    #[serde(default)]
     games: u32,
+    #[serde(default)]
     wins: u32,
     #[serde(default)]
     augments: HashMap<String, AugmentStats>,
+    /// Augment IDs positively observed in-game (e.g., offered via GEP or picked in a lobby),
+    /// which immediately override static capability exclusions even when `games < 100`.
+    #[serde(default)]
+    observed_augments: Vec<String>,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -53,11 +73,15 @@ struct BundleAugment {
     #[serde(default)]
     required_capabilities: Vec<String>,
     #[serde(default)]
+    required_any_capabilities: Vec<String>,
+    #[serde(default)]
     excluded_capabilities: Vec<String>,
     #[serde(default)]
     allowed_champions: Vec<String>,
     #[serde(default)]
     excluded_champions: Vec<String>,
+    #[serde(default)]
+    explicitly_disabled: bool,
     #[serde(default)]
     warnings: Vec<String>,
 }
@@ -211,6 +235,257 @@ pub fn get_item_by_id(item_id: &str) -> Option<ItemDefinition> {
         .cloned()
 }
 
+fn is_primary_role_tag(tag: &str) -> bool {
+    matches!(
+        tag,
+        "ap" | "ad"
+            | "crit"
+            | "on-hit"
+            | "attack-speed"
+            | "tank"
+            | "heal-shield"
+            | "burn"
+            | "lethality"
+    )
+}
+
+fn score_boots_for_champion(item: &ItemDefinition, champ: Option<&ChampionProfile>) -> f64 {
+    let mut score = 0.0;
+    let Some(c) = champ else {
+        // Fallback: Ionian Boots / Mercury's Treads are broadly useful.
+        if item.tags.iter().any(|t| t == "ability-haste") {
+            score += 12.0;
+        }
+        return score;
+    };
+
+    let prefers = |tag: &str| c.preferred_tags.iter().any(|t| t.eq_ignore_ascii_case(tag));
+    let avoids = |tag: &str| {
+        c.anti_synergy_tags
+            .iter()
+            .any(|t| t.eq_ignore_ascii_case(tag))
+    };
+
+    for tag in &item.tags {
+        if tag == "boots" {
+            continue;
+        }
+        if prefers(tag) {
+            score += 20.0;
+        }
+        if avoids(tag) {
+            score -= 25.0;
+        }
+    }
+
+    // Archetype-specific boot affinities.
+    if (prefers("ap") || prefers("burn")) && item.tags.iter().any(|t| t == "magic-pen") {
+        score += 28.0;
+    }
+    if (prefers("attack-speed") || prefers("crit") || prefers("on-hit"))
+        && item.tags.iter().any(|t| t == "attack-speed")
+    {
+        score += 28.0;
+    }
+    if (prefers("heal-shield") || prefers("support") || prefers("ability-haste"))
+        && item.tags.iter().any(|t| t == "ability-haste")
+    {
+        score += 20.0;
+    }
+    if (prefers("tank") || prefers("cc") || prefers("bruiser"))
+        && item.tags.iter().any(|t| t == "tenacity" || t == "tank")
+    {
+        score += 22.0;
+    }
+
+    score
+}
+
+fn score_item_for_champion(item: &ItemDefinition, champ: Option<&ChampionProfile>) -> f64 {
+    let mut score = 0.0;
+
+    if item.gold_total >= 2200 && item.gold_total <= 3600 {
+        score += 4.0;
+    }
+
+    let Some(c) = champ else {
+        return score;
+    };
+
+    let prefers = |tag: &str| c.preferred_tags.iter().any(|t| t.eq_ignore_ascii_case(tag));
+    let avoids = |tag: &str| {
+        c.anti_synergy_tags
+            .iter()
+            .any(|t| t.eq_ignore_ascii_case(tag))
+    };
+
+    for tag in &item.tags {
+        if prefers(tag) {
+            score += if is_primary_role_tag(tag) { 24.0 } else { 14.0 };
+        }
+        if avoids(tag) {
+            score -= 26.0;
+        }
+    }
+
+    let prefers_ap = prefers("ap") || prefers("burn");
+    let prefers_ad = prefers("ad") || prefers("crit") || prefers("lethality") || prefers("on-hit");
+    let item_has = |tag: &str| item.tags.iter().any(|t| t.eq_ignore_ascii_case(tag));
+
+    if prefers_ap && !prefers_ad {
+        if item_has("ad") || item_has("crit") || item_has("lethality") {
+            score -= 22.0;
+        }
+        if item_has("magic-pen") {
+            score += 12.0;
+        }
+    }
+
+    if prefers_ad && !prefers_ap {
+        if item_has("ap") || item_has("magic-pen") {
+            score -= 22.0;
+        }
+        if item_has("armor-pen") {
+            score += 10.0;
+        }
+    }
+
+    if (prefers("heal-shield") || prefers("support")) && item_has("heal-shield") {
+        score += 14.0;
+    }
+
+    score
+}
+
+/// Recommend a generic ARAM: Mayhem build (boots + 5 core + 3 situational) for a champion.
+/// Uses `data/curated/builds.json` overrides when present, otherwise auto-scores from tags.
+pub fn recommend_build_for_champion(champion_name: &str) -> ChampionBuild {
+    let bundle = load_bundle();
+    let champ_key = normalize(champion_name);
+    let champ = bundle
+        .champions
+        .iter()
+        .find(|c| normalize(&c.id) == champ_key || normalize(&c.name) == champ_key);
+
+    let champion_id = champ
+        .map(|c| c.id.clone())
+        .unwrap_or_else(|| champ_key.clone());
+    let champion_display = champ
+        .map(|c| c.name.clone())
+        .unwrap_or_else(|| champion_name.trim().to_string());
+
+    let item_by_id: HashMap<&str, &ItemDefinition> = bundle
+        .items
+        .iter()
+        .map(|item| (item.id.as_str(), item))
+        .collect();
+
+    // 1. Check curated override first.
+    if let Some((_, curated)) = bundle
+        .builds
+        .iter()
+        .find(|(k, _)| normalize(k) == normalize(&champion_id))
+    {
+        let boots = curated
+            .boots
+            .as_deref()
+            .and_then(|id| item_by_id.get(id).copied().cloned());
+        let core: Vec<ItemDefinition> = curated
+            .core
+            .iter()
+            .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
+            .take(5)
+            .collect();
+        let situational: Vec<ItemDefinition> = curated
+            .situational
+            .iter()
+            .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
+            .take(3)
+            .collect();
+        let total_gold = boots.as_ref().map_or(0, |b| b.gold_total)
+            + core.iter().map(|i| i.gold_total).sum::<u32>();
+
+        return ChampionBuild {
+            champion_id,
+            champion_name: champion_display,
+            is_curated: true,
+            boots,
+            core,
+            situational,
+            total_gold,
+            note: curated.note.clone(),
+        };
+    }
+
+    // 2. Auto-generate generic build from champion & item tags.
+    let mut boot_candidates: Vec<(&ItemDefinition, f64)> = bundle
+        .items
+        .iter()
+        .filter(|item| {
+            item.is_boots && item.is_completed && item.purchasable && item.gold_total >= 900
+        })
+        .map(|item| (item, score_boots_for_champion(item, champ)))
+        .collect();
+
+    boot_candidates.sort_by(|a, b| {
+        b.1.total_cmp(&a.1)
+            .then_with(|| b.0.gold_total.cmp(&a.0.gold_total))
+            .then_with(|| a.0.name.cmp(&b.0.name))
+    });
+    let boots = boot_candidates.first().map(|(item, _)| (*item).clone());
+
+    let mut item_candidates: Vec<(&ItemDefinition, f64)> = bundle
+        .items
+        .iter()
+        .filter(|item| {
+            item.is_completed
+                && !item.is_boots
+                && !item.is_starter
+                && item.purchasable
+                && item.gold_total >= 2000
+                && !item
+                    .tags
+                    .iter()
+                    .any(|t| t == "consumable" || t == "trinket")
+        })
+        .map(|item| (item, score_item_for_champion(item, champ)))
+        .collect();
+
+    item_candidates.sort_by(|a, b| {
+        b.1.total_cmp(&a.1)
+            .then_with(|| b.0.gold_total.cmp(&a.0.gold_total))
+            .then_with(|| a.0.name.cmp(&b.0.name))
+    });
+
+    let mut seen_names: HashSet<String> = HashSet::new();
+    let mut selected: Vec<ItemDefinition> = Vec::with_capacity(8);
+    for (item, _) in item_candidates {
+        let key = normalize(&item.name);
+        if seen_names.insert(key) {
+            selected.push(item.clone());
+            if selected.len() == 8 {
+                break;
+            }
+        }
+    }
+
+    let core: Vec<ItemDefinition> = selected.iter().take(5).cloned().collect();
+    let situational: Vec<ItemDefinition> = selected.into_iter().skip(5).take(3).collect();
+    let total_gold = boots.as_ref().map_or(0, |b| b.gold_total)
+        + core.iter().map(|i| i.gold_total).sum::<u32>();
+
+    ChampionBuild {
+        champion_id,
+        champion_name: champion_display,
+        is_curated: false,
+        boots,
+        core,
+        situational,
+        total_gold,
+        note: String::new(),
+    }
+}
+
 /// Normalize free-form champion or query names for case-insensitive matching.
 fn normalize(value: &str) -> String {
     value
@@ -240,6 +515,26 @@ fn is_augment_available(
     champ: Option<&ChampionProfile>,
     champ_stats: Option<&ChampionStats>,
 ) -> bool {
+    let aug_key = normalize(&aug.id);
+
+    // Positive in-game observation (`picks >= 1` or explicitly observed via GEP/lobby)
+    // proves the augment is rollable on this champion and overrides static exclusions.
+    if let Some(stats) = champ_stats {
+        let picks = stats.augments.get(&aug.id).map(|a| a.picks).unwrap_or(0);
+        if picks > 0
+            || stats
+                .observed_augments
+                .iter()
+                .any(|obs| normalize(obs) == aug_key)
+        {
+            return true;
+        }
+    }
+
+    if aug.explicitly_disabled {
+        return false;
+    }
+
     if let Some(c) = champ {
         let champ_key = normalize(&c.id);
 
@@ -264,6 +559,16 @@ fn is_augment_available(
             if !c.capabilities.iter().any(|cap| normalize(cap) == normalize(req)) {
                 return false;
             }
+        }
+
+        if !aug.required_any_capabilities.is_empty()
+            && !aug.required_any_capabilities.iter().any(|req| {
+                c.capabilities
+                    .iter()
+                    .any(|cap| normalize(cap) == normalize(req))
+            })
+        {
+            return false;
         }
 
         for exc in &aug.excluded_capabilities {
@@ -540,12 +845,68 @@ mod tests {
             tags: vec![],
             requires: vec![],
             required_capabilities: vec!["mana".into()],
+            required_any_capabilities: vec![],
             excluded_capabilities: vec![],
             allowed_champions: vec![],
             excluded_champions: vec![],
+            explicitly_disabled: false,
             warnings: vec![],
         };
         assert!(!is_augment_available(&mana_aug, Some(&champ), None));
+
+        // Positive observation (`picks >= 1` or `observed_augments`) overrides static exclusions.
+        let mut positive_picks = HashMap::new();
+        positive_picks.insert("mind-to-matter".into(), AugmentStats { picks: 1, wins: 1 });
+        let observed_by_pick = ChampionStats {
+            games: 5,
+            wins: 3,
+            augments: positive_picks,
+            observed_augments: vec![],
+        };
+        assert!(is_augment_available(
+            &mana_aug,
+            Some(&champ),
+            Some(&observed_by_pick)
+        ));
+
+        let observed_by_gep = ChampionStats {
+            games: 0,
+            wins: 0,
+            augments: HashMap::new(),
+            observed_augments: vec!["mind-to-matter".into()],
+        };
+        assert!(is_augment_available(
+            &mana_aug,
+            Some(&champ),
+            Some(&observed_by_gep)
+        ));
+
+        // `required_any_capabilities` matches if the champion holds at least one listed capability.
+        let mobility_aug = BundleAugment {
+            id: "shadow-runner".into(),
+            name: "Shadow Runner".into(),
+            tier: AugmentTier::Silver,
+            icon: String::new(),
+            summary: String::new(),
+            base_power: None,
+            tags: vec![],
+            requires: vec![],
+            required_capabilities: vec![],
+            required_any_capabilities: vec!["dash".into(), "stealth".into()],
+            excluded_capabilities: vec![],
+            allowed_champions: vec![],
+            excluded_champions: vec![],
+            explicitly_disabled: false,
+            warnings: vec![],
+        };
+        assert!(!is_augment_available(&mobility_aug, Some(&champ), None));
+        let mut stealth_champ = champ.clone();
+        stealth_champ.capabilities.push("stealth".into());
+        assert!(is_augment_available(
+            &mobility_aug,
+            Some(&stealth_champ),
+            None
+        ));
 
         let general_aug = BundleAugment {
             id: "deft".into(),
@@ -557,9 +918,11 @@ mod tests {
             tags: vec![],
             requires: vec![],
             required_capabilities: vec![],
+            required_any_capabilities: vec![],
             excluded_capabilities: vec![],
             allowed_champions: vec![],
             excluded_champions: vec![],
+            explicitly_disabled: false,
             warnings: vec![],
         };
         let mut aug_stats = HashMap::new();
@@ -568,8 +931,130 @@ mod tests {
             games: 500,
             wins: 250,
             augments: aug_stats,
+            observed_augments: vec![],
         };
         assert!(!is_augment_available(&general_aug, Some(&champ), Some(&stats)));
+    }
+
+    #[test]
+    fn bundle_uses_kiwi_mayhem_pool_and_filters_per_champion() {
+        let all_augs = starter_augments();
+        assert!(
+            all_augs.len() >= 220,
+            "expected KIWI ARAM: Mayhem pool (>= 220 augments), got {}",
+            all_augs.len()
+        );
+        let has_aug = |id: &str| all_augs.iter().any(|a| a.id == id);
+        assert!(has_aug("protein-shake"), "expected Mayhem augment protein-shake");
+        assert!(has_aug("get-excited"), "expected Mayhem augment get-excited");
+        assert!(!has_aug("warmup-routine"), "Arena-only warmup-routine should be excluded");
+        assert!(!has_aug("snapback"), "disabled SnapBack should be excluded");
+        assert!(!has_aug("sneakerhead"), "disabled Sneakerhead should be excluded");
+
+        let kayle_all = score_augments_for_champion(
+            "Kayle",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::All,
+        );
+        let kayle_avail = score_augments_for_champion(
+            "Kayle",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Available,
+        );
+        let kayle_unavail = score_augments_for_champion(
+            "Kayle",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Unavailable,
+        );
+        assert_eq!(kayle_avail.len() + kayle_unavail.len(), kayle_all.len());
+        assert!(
+            (115..=125).contains(&kayle_avail.len()),
+            "expected Kayle available pool to match live Patch 16.23 (~116..=120 augments), got {} / {}",
+            kayle_avail.len(),
+            kayle_all.len()
+        );
+
+        let kayle_has = |id: &str| kayle_avail.iter().any(|a| a.id == id);
+        assert!(kayle_has("dual-wield"), "Kayle should have dual-wield available");
+        assert!(kayle_has("ominous-pact"), "Kayle should have ominous-pact available");
+        assert!(kayle_has("scopier-weapons"), "Kayle should have scopier-weapons available");
+        assert!(kayle_has("mystic-punch"), "Kayle should have mystic-punch available");
+        assert!(kayle_has("marksmage"), "Kayle should have marksmage available");
+        assert!(kayle_has("pursuit-of-power"), "Kayle has pursuit-of-power in live Mayhem");
+        assert!(kayle_has("final-form"), "Kayle has final-form in live Mayhem");
+        assert!(kayle_has("skilled-sniper"), "Kayle has skilled-sniper in live Mayhem");
+        assert!(
+            !kayle_has("blunt-force"),
+            "Riot server excludes blunt-force on Kayle"
+        );
+        assert!(
+            !kayle_has("it-s-critical"),
+            "Riot server excludes it-s-critical on Kayle"
+        );
+        assert!(
+            !kayle_has("tank-engine"),
+            "Riot server excludes tank-engine on Kayle"
+        );
+        assert!(
+            !kayle_has("all-for-you"),
+            "Kayle is excluded from Support-gated all-for-you"
+        );
+        assert!(
+            !kayle_has("steel-your-heart"),
+            "Kayle is excluded from frontline-gated steel-your-heart"
+        );
+        assert!(
+            !kayle_has("courage-of-the-colossus"),
+            "Kayle lacks hard CC -> courage-of-the-colossus should be unavailable"
+        );
+        assert!(
+            !kayle_has("king-me"),
+            "Hotfix-disabled king-me should be unavailable"
+        );
+        assert!(
+            !kayle_has("cruelty"),
+            "Kayle lacks hard CC -> cruelty should be unavailable"
+        );
+        assert!(
+            !kayle_has("dashing"),
+            "Kayle lacks a dash/blink -> dashing should be unavailable"
+        );
+        assert!(
+            !kayle_has("minionmancer"),
+            "Kayle lacks pets/summons -> minionmancer should be unavailable"
+        );
+
+        let garen_avail = score_augments_for_champion(
+            "Garen",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Available,
+        );
+        let garen_has = |id: &str| garen_avail.iter().any(|a| a.id == id);
+        assert!(!garen_has("mind-to-matter"), "manaless Garen should exclude mind-to-matter");
+        assert!(!garen_has("overflow"), "manaless Garen should exclude overflow");
+        assert!(!garen_has("draw-your-sword"), "melee Garen should exclude draw-your-sword");
+
+        let brand_avail = score_augments_for_champion(
+            "Brand",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Available,
+        );
+        let brand_has = |id: &str| brand_avail.iter().any(|a| a.id == id);
+        assert!(
+            brand_has("courage-of-the-colossus"),
+            "Brand Q stuns -> courage-of-the-colossus should be available"
+        );
+        assert!(!brand_has("dashing"), "immobile Brand should exclude dashing");
     }
 
     #[test]
@@ -684,5 +1169,40 @@ mod tests {
             "get_item_by_id should find existing item"
         );
         assert!(get_item_by_id("nonexistent-item-999999").is_none());
+    }
+
+    #[test]
+    fn recommends_generic_build_for_champions() {
+        let brand = recommend_build_for_champion("Brand");
+        assert!(brand.boots.is_some(), "Brand should have recommended boots");
+        assert_eq!(brand.core.len(), 5, "Brand should have 5 core items");
+        assert_eq!(
+            brand.situational.len(),
+            3,
+            "Brand should have 3 situational items"
+        );
+        assert!(brand.total_gold > 10_000);
+        assert!(
+            brand
+                .core
+                .iter()
+                .all(|item| item.tags.iter().any(|t| t == "ap" || t == "burn" || t == "magic-pen")),
+            "Brand core items should be AP/burn/magic-pen oriented"
+        );
+
+        let jinx = recommend_build_for_champion("Jinx");
+        assert!(jinx.boots.is_some());
+        assert_eq!(jinx.core.len(), 5);
+        assert!(
+            jinx.core.iter().any(|item| item
+                .tags
+                .iter()
+                .any(|t| t == "crit" || t == "attack-speed" || t == "ad")),
+            "Jinx core items should be AD/crit/attack-speed oriented"
+        );
+
+        let unknown = recommend_build_for_champion("UnknownChampXYZ");
+        assert_eq!(unknown.core.len(), 5);
+        assert_eq!(unknown.situational.len(), 3);
     }
 }

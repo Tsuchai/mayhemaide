@@ -12,11 +12,20 @@ const ICONS_DIR = path.join(ROOT, 'assets', 'icons');
 
 const OFFLINE = process.argv.includes('--offline');
 const SKIP_ICONS = process.argv.includes('--no-icons');
+const USE_PBE = process.argv.includes('--pbe');
+const SKIP_ARAMHEX = process.argv.includes('--no-aramhex');
 
 const DDRAGON_VERSIONS_URL = 'https://ddragon.leagueoflegends.com/api/versions.json';
-const CDRAGON_ARENA_URL =
-  'https://raw.communitydragon.org/latest/cdragon/arena/en_us.json';
-const CDRAGON_GAME_BASE = 'https://raw.communitydragon.org/latest/game/';
+const ARAMHEX_API_PATCHES_URL =
+  'https://api.github.com/repos/czgreat/aramhex-data/contents/patches';
+const ARAMHEX_RAW_BASE = 'https://raw.githubusercontent.com/czgreat/aramhex-data/main';
+const CDRAGON_BRANCH = USE_PBE ? 'pbe' : 'latest';
+const CDRAGON_ROOT = `https://raw.communitydragon.org/${CDRAGON_BRANCH}`;
+const CDRAGON_KIWI_BIN_URL = `${CDRAGON_ROOT}/game/maps/modespecificdata/kiwi.bin.json`;
+const CDRAGON_AUGMENT_LISTS_URL = `${CDRAGON_ROOT}/plugins/rcp-be-lol-game-data/global/default/v1/augment-lists.json`;
+const CDRAGON_CHERRY_AUGMENTS_URL = `${CDRAGON_ROOT}/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json`;
+const CDRAGON_STRINGTABLE_URL = `${CDRAGON_ROOT}/game/en_us/data/menu/en_us/lol.stringtable.json`;
+const CDRAGON_GAME_BASE = `${CDRAGON_ROOT}/game/`;
 
 /** Map DDragon item tags to normalized synergy/category tags. */
 const DDRAGON_ITEM_TAG_MAP = {
@@ -84,6 +93,8 @@ function slugify(value) {
 
 function stripHtml(text) {
   return String(text ?? '')
+    .replace(/%i:[^%\s]+%/g, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -95,21 +106,180 @@ function mapCdragonTier(rarity) {
   return 'Silver';
 }
 
-function inferAugmentTags(name, summary) {
+function formatNumber(num) {
+  if (!Number.isFinite(num)) return '';
+  const rounded = Math.abs(num - Math.round(num)) < 1e-4 ? Math.round(num) : Number(num.toFixed(1));
+  return String(rounded);
+}
+
+/** Resolve CommunityDragon stringtable templates and RootSpell `@Var@` placeholders. */
+function resolveKiwiTooltip(rawTemplate, stringMap, spellDataMap) {
+  if (!rawTemplate) return '';
+  let text = String(rawTemplate);
+
+  // Expand nested `{{StringTableKey}}` references up to 2 levels deep.
+  for (let pass = 0; pass < 2; pass++) {
+    text = text.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_match, rawKey) => {
+      const key = rawKey.trim();
+      if (/^spellname$/i.test(key)) return 'your ability';
+      const resolved = stringMap.get(key.toLowerCase());
+      return resolved !== undefined ? resolved : key.replace(/_/g, ' ');
+    });
+  }
+
+  // Resolve `@Var@`, `@Var*100@`, `@spell.Name:Var*100@` against RootSpell DataValues.
+  text = text.replace(/@([^@]+)@/g, (_match, expr) => {
+    const cleaned = expr.trim();
+    const multMatch = cleaned.match(/^(?:spell\.[^:]+:)?([A-Za-z0-9_]+)(?:\s*\*\s*([0-9.]+))?$/);
+    if (!multMatch) {
+      return '';
+    }
+    const varName = multMatch[1].toLowerCase();
+    const mult = multMatch[2] ? Number(multMatch[2]) : 1;
+    const baseVal = spellDataMap.get(varName);
+    if (baseVal === undefined) {
+      return '';
+    }
+    return formatNumber(baseVal * mult);
+  });
+
+  return stripHtml(text)
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function inferAugmentTags(name, summary, mAugmentTags = 0) {
   const haystack = `${name} ${summary}`.toLowerCase();
   const tags = new Set();
-  if (/\b(ability power|ap|magic damage)\b/.test(haystack)) tags.add('ap');
-  if (/\b(attack damage|ad|physical damage)\b/.test(haystack)) tags.add('ad');
+  if ((mAugmentTags & 0x0002) !== 0 || /\b(ability power|ap|magic damage)\b/.test(haystack)) {
+    tags.add('ap');
+  }
+  if ((mAugmentTags & 0x0004) !== 0 || /\b(attack damage|ad|physical damage)\b/.test(haystack)) {
+    tags.add('ad');
+  }
   if (/\b(attack speed)\b/.test(haystack)) tags.add('attack-speed');
   if (/\b(on-hit|on hit|attacks)\b/.test(haystack)) tags.add('on-hit');
   if (/\b(crit|critical)\b/.test(haystack)) tags.add('crit');
   if (/\b(ability haste|cooldown)\b/.test(haystack)) tags.add('ability-haste');
   if (/\b(burn|damage over time|dot)\b/.test(haystack)) tags.add('burn');
-  if (/\b(heal|shield)\b/.test(haystack)) tags.add('heal-shield');
-  if (/\b(immobilize|stun|root|cc|knock)\b/.test(haystack)) tags.add('cc');
-  if (/\b(health|armor|magic resist|tank)\b/.test(haystack)) tags.add('tank');
-  if (/\b(dash|blink|movement speed)\b/.test(haystack)) tags.add('dash');
+  if (
+    (mAugmentTags & 0x1800) !== 0 ||
+    /\b(heal|healing|shield|shielding)\b/.test(haystack)
+  ) {
+    tags.add('heal-shield');
+  }
+  if (
+    (mAugmentTags & 0x0010) !== 0 ||
+    /\b(immobiliz|stun|root|grounding|taunt|polymorph|knock)\b/.test(haystack)
+  ) {
+    tags.add('cc');
+  }
+  if (
+    (mAugmentTags & 0x0200) !== 0 ||
+    /\b(max health|bonus health|armor|magic resist)\b/.test(haystack)
+  ) {
+    tags.add('tank');
+  }
+  if (
+    (mAugmentTags & 0x0020) !== 0 ||
+    /\b(dash|blink|movement speed|move speed)\b/.test(haystack)
+  ) {
+    tags.add('dash');
+  }
   return Array.from(tags);
+}
+
+/**
+ * Infer baseline champion capability gates from Riot's `mAugmentTags` bitmask
+ * and mechanical tooltip phrasing (also handles brand-new augments on big patches).
+ */
+function inferAugmentCapabilityGates(id, name, summary, mAugmentTags = 0) {
+  const required = new Set();
+  const requiredAny = new Set();
+  const haystack = `${name} ${summary}`.toLowerCase();
+
+  // 0x0008 = Mana-gated augments (Overflow, Juiced, Mind to Matter, Ocean Soul).
+  if (
+    (mAugmentTags & 0x0008) !== 0 ||
+    /\b(mana costs|of your mana|mana you spend|mana from your items)\b/.test(haystack)
+  ) {
+    required.add('mana');
+  }
+
+  // 0x0010 = Immobilize / Grounding CC augments (exclude Shield-based Bolstered override).
+  if (
+    id !== 'bolstered' &&
+    ((mAugmentTags & 0x0010) !== 0 ||
+      /\b(immobilizing|when you immobilize|after immobilizing)\b/.test(haystack))
+  ) {
+    required.add('immobilize');
+  }
+
+  // 0x0080 = Long-range / poke skillshot augments (Skilled Sniper, From Downtown).
+  if ((mAugmentTags & 0x0080) !== 0) {
+    required.add('ranged-poke');
+  }
+
+  // 0x0100 = Ranged basic-attacker augments (Draw Your Sword, Critical Rhythm).
+  if ((mAugmentTags & 0x0100) !== 0) {
+    required.add('ranged');
+  }
+
+  // 0x0400 = Active Ultimate augments (Ultimate Revolution, Fey Magic, Can't Touch This, etc.).
+  if ((mAugmentTags & 0x0400) !== 0) {
+    required.add('ultimate-active');
+  }
+
+  // 0x0800 = Self or Ally Heal/Shield augments (excluding spell-hit quests Pursuit of Power/Haste).
+  if (
+    (mAugmentTags & 0x0800) !== 0 &&
+    !/\bquest:\s*hit enemy champions\b/.test(haystack)
+  ) {
+    requiredAny.add('heal');
+    requiredAny.add('shield');
+  }
+
+  // 0x1000 = Enchanter / Ally Heal & Shield augments.
+  if ((mAugmentTags & 0x1000) !== 0) {
+    if (id === 'sonata' || id === 'protein-shake') {
+      requiredAny.add('heal');
+      requiredAny.add('shield');
+      requiredAny.add('ally-heal-shield');
+    } else {
+      required.add('ally-heal-shield');
+    }
+  }
+
+  // 0x0002 = AP-scaling augments (only when tooltip actually scales with or grants Ability Power).
+  if ((mAugmentTags & 0x0002) !== 0 && /\bability power\b/.test(haystack)) {
+    required.add('ap-scaling');
+  }
+
+  // Tooltip-level mechanical fallback for newly added patch augments:
+  if (/\b(dash, leap, blink|after a dash or blink|using a dash, blink)\b/.test(haystack)) {
+    if (/\bstealth\b/.test(haystack)) {
+      requiredAny.add('dash');
+      requiredAny.add('stealth');
+    } else {
+      required.add('dash');
+    }
+  }
+  if (/\byour summons\b/.test(haystack)) {
+    required.add('summon');
+  }
+  if (/\bhealing or shielding alli|used on an ally|shielding an ally\b/.test(haystack)) {
+    required.add('ally-heal-shield');
+  }
+  if (/\bspend channeling\b/.test(haystack)) {
+    required.add('channel');
+  }
+
+  return {
+    requiredCapabilities: Array.from(required),
+    requiredAnyCapabilities: Array.from(requiredAny)
+  };
 }
 
 async function readJsonIfExists(filePath, fallback) {
@@ -129,22 +299,501 @@ async function fetchJson(url) {
   return res.json();
 }
 
+/** Extract deterministic champion capabilities from CommunityDragon character `.bin.json` files. */
+async function syncChampionCapabilities(rawChampions) {
+  const cachePath = path.join(RAW_DIR, 'champion-capabilities.json');
+  if (OFFLINE || !rawChampions?.data) {
+    return readJsonIfExists(cachePath, {});
+  }
+
+  const champs = Object.values(rawChampions.data);
+  console.log(
+    `[sync-data] Extracting spell capabilities for ${champs.length} champions from CommunityDragon (${CDRAGON_BRANCH})...`
+  );
+
+  const capabilitiesById = {};
+  let cursor = 0;
+  let fetched = 0;
+
+  async function worker() {
+    while (cursor < champs.length) {
+      const champ = champs[cursor++];
+      const id = slugify(champ.id || champ.name);
+      const binKey = String(champ.id || '').toLowerCase();
+      const url = `${CDRAGON_ROOT}/game/data/characters/${binKey}/${binKey}.bin.json`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const bin = await res.json();
+        fetched++;
+
+        const caps = new Set();
+        const classes = champ.tags ?? [];
+        const attackRange = Number(champ.stats?.attackrange ?? 0);
+        if (attackRange > 0) {
+          caps.add(attackRange <= 300 ? 'melee' : 'ranged');
+        }
+        if (typeof champ.partype === 'string') {
+          caps.add(champ.partype.toLowerCase() === 'mana' ? 'mana' : 'manaless');
+        }
+
+        const rootEntryKey = Object.keys(bin).find(
+          (k) => k.toLowerCase() === `characters/${binKey}/characterrecords/root`
+        );
+        const root = rootEntryKey ? bin[rootEntryKey] : null;
+        const slotSpellPaths = Array.isArray(root?.spellNames) ? root.spellNames : [];
+
+        // Check Q/W/E slot Ability Haste eligibility (excludes passive slots & Yasuo/Yone/Zeri Q).
+        const slotCaps = ['q-haste', 'w-haste', 'e-haste'];
+        for (let slotIdx = 0; slotIdx < 3; slotIdx++) {
+          const relPath = slotSpellPaths[slotIdx];
+          if (!relPath) continue;
+          const fullKey = Object.keys(bin).find(
+            (k) => k.toLowerCase() === `characters/${binKey}/spells/${String(relPath).toLowerCase()}`
+          );
+          const spTags = fullKey ? bin[fullKey]?.mSpell?.mSpellTags ?? [] : [];
+          const blocked = spTags.some(
+            (t) =>
+              t === 'Trait_PassiveSlot' ||
+              t === 'Trait_NoCooldown' ||
+              t === 'Trait_NotBenefitFromHaste'
+          );
+          if (!blocked) {
+            caps.add(slotCaps[slotIdx]);
+          }
+        }
+
+        const allSpellTags = new Set();
+        let apParts = 0;
+        let adParts = 0;
+        let hasMissile = false;
+        let hasSingleMissile = false;
+        let hasLongRangeBasicSpell = false;
+        let hasSlow = false;
+        let hasSelfAoe = false;
+
+        const basicSlotSet = new Set(
+          slotSpellPaths
+            .slice(0, 3)
+            .filter(Boolean)
+            .map((rel) => `characters/${binKey}/spells/${String(rel).toLowerCase()}`)
+        );
+
+        for (const [k, v] of Object.entries(bin)) {
+          if (!v || v.__type !== 'SpellObject') continue;
+          const lowerKey = k.toLowerCase();
+          if (!lowerKey.startsWith(`characters/${binKey}/spells/`)) continue;
+          const sp = v.mSpell;
+          if (!sp) continue;
+
+          const spTags = sp.mSpellTags ?? [];
+          for (const t of spTags) {
+            allSpellTags.add(t);
+          }
+
+          if (sp.mMissileSpec) {
+            hasMissile = true;
+          }
+          if (spTags.includes('Trait_Ranged_StopsFirstHit')) {
+            hasSingleMissile = true;
+          }
+
+          const isBasicSlot =
+            basicSlotSet.has(lowerKey) || !spTags.includes('Trait_Ultimate');
+          const castRange = Array.isArray(sp.castRange) ? Math.max(...sp.castRange) : 0;
+          if (isBasicSlot && castRange >= 1000 && spTags.includes('Trait_DamageAbility')) {
+            hasLongRangeBasicSpell = true;
+          }
+          if (
+            isBasicSlot &&
+            spTags.includes('Trait_AoE') &&
+            (sp.mTargetingTypeData?.__type === 'SelfAoe' ||
+              sp.mTargetingTypeData?.__type === 'Self')
+          ) {
+            hasSelfAoe = true;
+          }
+
+          const calcStr = JSON.stringify(sp.mSpellCalculations ?? {});
+          const coeffMatches =
+            calcStr.match(/\{[^{}]*StatByCoefficientCalculationPart[^{}]*\}/g) ?? [];
+          for (const rawPart of coeffMatches) {
+            try {
+              const parsed = JSON.parse(rawPart);
+              if (parsed.mStat === undefined || parsed.mStat === 0) apParts++;
+              if (parsed.mStat === 2) adParts++;
+            } catch {
+              // Ignore malformed snippet
+            }
+          }
+
+          const spellStr = JSON.stringify(sp);
+          if (/Slow|MoveSpeedMod/i.test(spellStr)) {
+            hasSlow = true;
+          }
+        }
+
+        if (apParts >= 2 || classes.includes('Mage') || classes.includes('Support')) {
+          caps.add('ap-scaling');
+        }
+        if (
+          adParts >= 1 ||
+          classes.includes('Marksman') ||
+          classes.includes('Fighter') ||
+          classes.includes('Assassin')
+        ) {
+          caps.add('ad-scaling');
+        }
+        if (
+          caps.has('melee') ||
+          classes.includes('Tank') ||
+          classes.includes('Fighter')
+        ) {
+          caps.add('frontline');
+        }
+        if (classes.includes('Assassin')) {
+          caps.add('assassin-skirmisher');
+        }
+
+        const hasAnyTag = (...candidates) => candidates.some((t) => allSpellTags.has(t));
+
+        if (
+          hasAnyTag(
+            'Trait_ImmobilizingCCSpell',
+            'Trait_ImmobilizingCCAbility',
+            'Trait_SwapsIntoImmobilizingCCAbility',
+            'Trait_KnockBack'
+          )
+        ) {
+          caps.add('immobilize');
+        }
+        if (hasAnyTag('Trait_KnockBack')) {
+          caps.add('knockback');
+        }
+        if (hasSlow || caps.has('immobilize')) {
+          caps.add('slow');
+        }
+        if (
+          hasAnyTag(
+            'PositiveEffect_MoveBlock',
+            'Trait_PlayerSelectedDashDirection',
+            'PositiveEffect_Teleport'
+          )
+        ) {
+          caps.add('dash');
+        }
+        if (hasAnyTag('Trait_Invisibility', 'Trait_Camouflage')) {
+          caps.add('stealth');
+        }
+        if (hasAnyTag('Trait_ActiveHeal', 'Trait_SelfHeal')) {
+          caps.add('heal');
+        }
+        if (hasAnyTag('Trait_Shield', 'Trait_PassiveShield')) {
+          caps.add('shield');
+        }
+        if (
+          classes.includes('Support') &&
+          allSpellTags.has('PositiveEffect_Boon') &&
+          (caps.has('heal') || caps.has('shield'))
+        ) {
+          caps.add('ally-heal-shield');
+        }
+        if (hasAnyTag('Trait_Pet', 'Trait_CreateClone')) {
+          caps.add('summon');
+        }
+        if (hasAnyTag('Trait_ChannelSpell')) {
+          caps.add('channel');
+        }
+        if (hasAnyTag('Trait_CreateTerrain')) {
+          caps.add('create-terrain');
+        }
+        if (allSpellTags.has('Trait_Ultimate')) {
+          caps.add('ultimate-active');
+        }
+        if (
+          hasMissile ||
+          hasAnyTag('Trait_Ranged_StopsFirstHit', 'Trait_Ranged_Piercing')
+        ) {
+          caps.add('missile');
+        }
+        if (hasSingleMissile) {
+          caps.add('single-missile');
+        }
+        if (hasLongRangeBasicSpell) {
+          caps.add('ranged-poke');
+        }
+        if (hasAnyTag('PositiveEffect_EmpowerAttack', 'Trait_AttackReset', 'Trait_Strike')) {
+          caps.add('empower-attack');
+        }
+        if (hasAnyTag('Trait_AttackBuff_Duration', 'Trait_Toggle')) {
+          caps.add('duration-buff');
+        }
+        if (hasSelfAoe) {
+          caps.add('self-aoe');
+        }
+
+        capabilitiesById[id] = Array.from(caps).sort();
+      } catch {
+        // Fallback handled gracefully via DDragon + curated overrides
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: 16 }, () => worker()));
+  if (fetched > 0) {
+    await fs.writeFile(cachePath, JSON.stringify(capabilitiesById, null, 2));
+    console.log(`[sync-data] Cached capabilities for ${fetched} champions.`);
+  } else {
+    return readJsonIfExists(cachePath, {});
+  }
+  return capabilitiesById;
+}
+
+/** Fetch and normalize the active ARAM: Mayhem (`KIWI`) augment pool from CommunityDragon. */
+async function syncKiwiAugments() {
+  const kiwiCachePath = path.join(RAW_DIR, 'kiwi-augments.json');
+  if (OFFLINE) {
+    const cachedKiwi = await readJsonIfExists(kiwiCachePath, null);
+    if (cachedKiwi) return cachedKiwi;
+    return readJsonIfExists(path.join(RAW_DIR, 'augments.json'), null);
+  }
+
+  try {
+    console.log(`[sync-data] Fetching CommunityDragon KIWI augments (${CDRAGON_BRANCH})...`);
+    const [kiwiBin, augmentLists, cherryAugments, stringTable] = await Promise.all([
+      fetchJson(CDRAGON_KIWI_BIN_URL),
+      fetchJson(CDRAGON_AUGMENT_LISTS_URL),
+      fetchJson(CDRAGON_CHERRY_AUGMENTS_URL),
+      fetchJson(CDRAGON_STRINGTABLE_URL)
+    ]);
+
+    const entries = stringTable?.entries ?? stringTable ?? {};
+    const stringMap = new Map();
+    for (const [k, v] of Object.entries(entries)) {
+      stringMap.set(k.toLowerCase(), String(v));
+    }
+
+    const cherryByApi = new Map();
+    for (const item of Array.isArray(cherryAugments) ? cherryAugments : []) {
+      if (item?.augmentNameId) {
+        cherryByApi.set(String(item.augmentNameId).toLowerCase(), item);
+      }
+    }
+
+    const kiwiMode = (Array.isArray(augmentLists) ? augmentLists : []).find(
+      (entry) => entry?.modeName === 'KIWI'
+    );
+    const activePaths =
+      kiwiMode?.augmentList ??
+      Object.keys(kiwiBin).filter((k) => kiwiBin[k]?.__type === 'AugmentData');
+
+    const normalizedAugments = [];
+    for (const augPath of activePaths) {
+      const augData = kiwiBin[augPath];
+      if (!augData || augData.__type !== 'AugmentData') continue;
+      if (augData.Enabled === false) continue;
+
+      const apiName = String(augData.AugmentNameId || augPath.split('/').pop() || '');
+      if (!apiName || apiName === 'GoH_PentakillAug_Generic') continue;
+
+      const stem = apiName.replace(/^ARAM_/i, '').toLowerCase();
+      const cherryMeta = cherryByApi.get(apiName.toLowerCase()) ?? cherryByApi.get(stem);
+
+      const rawName =
+        stringMap.get(String(augData.NameTra ?? '').toLowerCase()) ||
+        cherryMeta?.nameTRA ||
+        stringMap.get(`kiwi_${apiName.toLowerCase()}_name`) ||
+        stringMap.get(`cherry_${stem}_name`) ||
+        '';
+      const name = stripHtml(rawName);
+      if (!name) continue;
+
+      // Extract DataValues from RootSpell (and AdditionalSpells) for tooltip placeholder resolution.
+      const spellDataMap = new Map();
+      const spellKeys = [augData.RootSpell, ...(augData.AdditionalSpells ?? [])].filter(Boolean);
+      for (const spKey of spellKeys) {
+        const spObj = kiwiBin[spKey];
+        for (const dv of spObj?.mSpell?.DataValues ?? []) {
+          if (dv?.name && Array.isArray(dv.values) && dv.values.length > 0) {
+            const key = String(dv.name).toLowerCase();
+            if (!spellDataMap.has(key)) {
+              spellDataMap.set(key, Number(dv.values[0]));
+            }
+          }
+        }
+      }
+
+      const rawDescTemplate =
+        stringMap.get(String(augData.DescriptionTra ?? '').toLowerCase()) ||
+        stringMap.get(String(augData.AugmentTooltipTra ?? '').toLowerCase()) ||
+        stringMap.get(`kiwi_${stem}_summary`) ||
+        stringMap.get(`kiwi_${stem}_tooltip`) ||
+        stringMap.get(`cherry_${stem}_summary`) ||
+        stringMap.get(`cherry_${stem}_tooltip`) ||
+        cherryMeta?.summaryDescription ||
+        '';
+
+      const desc = resolveKiwiTooltip(rawDescTemplate, stringMap, spellDataMap);
+
+      const rawTexIcon = augData.AugmentSmallIconPath || augData.AugmentLargeIconPath || '';
+      const iconSmall = rawTexIcon
+        ? String(rawTexIcon).replace(/\.tex$/i, '.png').toLowerCase()
+        : '';
+
+      normalizedAugments.push({
+        id: augData.AugmentPlatformId ?? cherryMeta?.id ?? 0,
+        apiName,
+        name,
+        rarity: augData.rarity ?? cherryMeta?.rarity ?? 0,
+        desc,
+        iconSmall,
+        mAugmentTags: Number(augData.mAugmentTags ?? 0),
+        mBuildTags: Number(augData.mBuildTags ?? 0),
+        isAbilityAugment: Boolean(augData.IsAbilityAugment)
+      });
+    }
+
+    const payload = {
+      mode: 'KIWI',
+      branch: CDRAGON_BRANCH,
+      augments: normalizedAugments
+    };
+    await fs.writeFile(kiwiCachePath, JSON.stringify(payload, null, 2));
+    console.log(`[sync-data] Cached ${normalizedAugments.length} active KIWI augments.`);
+    return payload;
+  } catch (err) {
+    console.warn(`[sync-data] KIWI CDragon fetch failed (${err.message}); falling back to cache.`);
+    const cachedKiwi = await readJsonIfExists(kiwiCachePath, null);
+    if (cachedKiwi) return cachedKiwi;
+    return readJsonIfExists(path.join(RAW_DIR, 'augments.json'), null);
+  }
+}
+
+/**
+ * Sync pure boolean per-champion augment rollability (`true`/`false` only — zero win/pick rates)
+ * from `czgreat/aramhex-data` into `data/curated/availability.json`.
+ */
+async function syncAramhexAvailability(rawChampions, rawAugments, patch) {
+  const availabilityPath = path.join(CURATED_DIR, 'availability.json');
+  const fallback = {
+    $schema: 'mayhem-aide/curated-availability/v1',
+    patch: 'unknown',
+    trackedAugments: [],
+    champions: {}
+  };
+
+  if (OFFLINE || SKIP_ARAMHEX || !rawChampions?.data || !Array.isArray(rawAugments?.augments)) {
+    return readJsonIfExists(availabilityPath, fallback);
+  }
+
+  try {
+    const cleanPatch = String(patch ?? '').replace(/-pbe$/, '');
+    const majorMinor = cleanPatch.split('.').slice(0, 2).join('.');
+    let targetPatch = USE_PBE && majorMinor ? `${majorMinor}-pbe` : majorMinor;
+
+    // Verify target patch exists on GitHub or fall back to latest published patch folder.
+    let heroes = null;
+    let heroAugments = null;
+    try {
+      if (targetPatch) {
+        [heroes, heroAugments] = await Promise.all([
+          fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/heroes.json`),
+          fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/hero_augments.json`)
+        ]);
+      }
+    } catch {
+      const dirs = await fetchJson(ARAMHEX_API_PATCHES_URL);
+      const candidates = (Array.isArray(dirs) ? dirs : [])
+        .map((d) => String(d?.name ?? ''))
+        .filter((name) => /^\d+\.\d+$/.test(name))
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      targetPatch = candidates.at(-1) ?? '';
+      if (!targetPatch) {
+        throw new Error('No valid patch directories found in aramhex-data');
+      }
+      [heroes, heroAugments] = await Promise.all([
+        fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/heroes.json`),
+        fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/hero_augments.json`)
+      ]);
+    }
+
+    const champSlugByHeroId = new Map();
+    for (const champ of Object.values(rawChampions.data)) {
+      if (champ?.key) {
+        champSlugByHeroId.set(String(champ.key), slugify(champ.id || champ.name));
+      }
+    }
+
+    const augSlugByPlatformId = new Map();
+    const trackedAugmentsSet = new Set();
+    for (const aug of rawAugments.augments) {
+      const pid = Number(aug?.id ?? 0);
+      const augSlug = slugify(aug?.name);
+      if (pid > 0 && augSlug) {
+        augSlugByPlatformId.set(String(pid), augSlug);
+        trackedAugmentsSet.add(augSlug);
+      }
+    }
+
+    const champions = {};
+    for (const [heroId, champSlug] of [...champSlugByHeroId.entries()].sort((a, b) =>
+      a[1].localeCompare(b[1])
+    )) {
+      const heroGames = Number(heroes?.[heroId]?.games ?? 0);
+      const augStatsMap = heroAugments?.[heroId] ?? {};
+      // 0.02% pick-rate floor strips 1-2 game Transmute: Chaos flukes while keeping 100% of real rolls.
+      const minGamesFloor = Math.max(10, Math.floor(heroGames * 0.0002));
+      const validSlugs = new Set();
+      for (const [pid, stat] of Object.entries(augStatsMap)) {
+        const augSlug = augSlugByPlatformId.get(String(pid));
+        if (!augSlug) continue;
+        if (Number(stat?.games ?? 0) >= minGamesFloor) {
+          validSlugs.add(augSlug);
+        }
+      }
+      champions[champSlug] = Array.from(validSlugs).sort();
+    }
+
+    const availabilityPayload = {
+      $schema: 'mayhem-aide/curated-availability/v1',
+      patch: targetPatch,
+      trackedAugments: Array.from(trackedAugmentsSet).sort(),
+      champions
+    };
+
+    await fs.writeFile(availabilityPath, JSON.stringify(availabilityPayload, null, 2));
+    console.log(
+      `[sync-data] Updated data/curated/availability.json from patch ${targetPatch} (${Object.keys(champions).length} champions, ${availabilityPayload.trackedAugments.length} tracked augments).`
+    );
+    return availabilityPayload;
+  } catch (err) {
+    console.warn(
+      `[sync-data] Availability matrix sync skipped (${err.message}); using local data/curated/availability.json.`
+    );
+    return readJsonIfExists(availabilityPath, fallback);
+  }
+}
+
 async function syncRawData() {
   await fs.mkdir(RAW_DIR, { recursive: true });
 
   if (OFFLINE) {
     console.log('[sync-data] Offline mode: using cached data/raw/*.json');
+    const rawChampions = await readJsonIfExists(path.join(RAW_DIR, 'champions.json'), null);
+    const rawAugments = await syncKiwiAugments();
+    const rawItems = await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null);
+    const rawCapabilities = await syncChampionCapabilities(rawChampions);
     return {
       patch: 'offline',
-      rawChampions: await readJsonIfExists(path.join(RAW_DIR, 'champions.json'), null),
-      rawArena: await readJsonIfExists(path.join(RAW_DIR, 'augments.json'), null),
-      rawItems: await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null)
+      rawChampions,
+      rawAugments,
+      rawItems,
+      rawCapabilities
     };
   }
 
   let patch = 'unknown';
   let rawChampions = null;
-  let rawArena = null;
   let rawItems = null;
 
   try {
@@ -179,19 +828,18 @@ async function syncRawData() {
     rawItems = await readJsonIfExists(path.join(RAW_DIR, 'items.json'), null);
   }
 
-  try {
-    console.log('[sync-data] Fetching CommunityDragon augments...');
-    rawArena = await fetchJson(CDRAGON_ARENA_URL);
-    await fs.writeFile(
-      path.join(RAW_DIR, 'augments.json'),
-      JSON.stringify(rawArena, null, 2)
-    );
-  } catch (err) {
-    console.warn(`[sync-data] CDragon fetch failed (${err.message}); falling back to cache.`);
-    rawArena = await readJsonIfExists(path.join(RAW_DIR, 'augments.json'), null);
-  }
+  const [rawAugments, rawCapabilities] = await Promise.all([
+    syncKiwiAugments(),
+    syncChampionCapabilities(rawChampions)
+  ]);
 
-  return { patch, rawChampions, rawArena, rawItems };
+  return {
+    patch: USE_PBE ? `${patch}-pbe` : patch,
+    rawChampions,
+    rawAugments,
+    rawItems,
+    rawCapabilities
+  };
 }
 
 async function fileExists(filePath) {
@@ -260,9 +908,10 @@ async function syncIcons(tasks) {
   return available;
 }
 
-function buildChampions(rawChampions, curatedChampions, patch, iconTasks) {
+function buildChampions(rawChampions, rawCapabilities, curatedChampions, patch, iconTasks) {
   const curatedMap = curatedChampions?.champions ?? {};
   const byId = new Map();
+  const cleanPatch = String(patch ?? '').replace(/-pbe$/, '');
 
   if (rawChampions?.data) {
     for (const champ of Object.values(rawChampions.data)) {
@@ -275,29 +924,37 @@ function buildChampions(rawChampions, curatedChampions, patch, iconTasks) {
       }
       const curated = curatedMap[id];
       const iconKey = `champions/${id}.png`;
-      if (champ.image?.full && patch && patch !== 'unknown' && patch !== 'offline') {
+      if (champ.image?.full && cleanPatch && cleanPatch !== 'unknown' && cleanPatch !== 'offline') {
         iconTasks.push({
           iconKey,
-          url: `https://ddragon.leagueoflegends.com/cdn/${patch}/img/champion/${champ.image.full}`
+          url: `https://ddragon.leagueoflegends.com/cdn/${cleanPatch}/img/champion/${champ.image.full}`
         });
       } else {
         iconTasks.push({ iconKey, url: '' });
       }
-      const capabilities = new Set(curated?.capabilities ?? []);
+
+      const capabilities = new Set(rawCapabilities?.[id] ?? []);
       const attackRange = Number(champ.stats?.attackrange ?? 0);
-      if (attackRange > 0) {
+      if (attackRange > 0 && !capabilities.has('melee') && !capabilities.has('ranged')) {
         capabilities.add(attackRange <= 300 ? 'melee' : 'ranged');
       }
-      if (typeof champ.partype === 'string') {
+      if (typeof champ.partype === 'string' && !capabilities.has('mana') && !capabilities.has('manaless')) {
         capabilities.add(champ.partype.toLowerCase() === 'mana' ? 'mana' : 'manaless');
       }
+      for (const cap of curated?.capabilities ?? []) {
+        capabilities.add(cap);
+      }
+      for (const rem of curated?.removeCapabilities ?? []) {
+        capabilities.delete(rem);
+      }
+
       byId.set(id, {
         id,
         name: champ.name,
         icon: iconKey,
         preferred_tags: curated?.preferredTags ?? Array.from(baseTags),
         anti_synergy_tags: curated?.antiSynergyTags ?? [],
-        capabilities: Array.from(capabilities)
+        capabilities: Array.from(capabilities).sort()
       });
     }
   }
@@ -307,13 +964,17 @@ function buildChampions(rawChampions, curatedChampions, patch, iconTasks) {
     if (!byId.has(id)) {
       const iconKey = `champions/${id}.png`;
       iconTasks.push({ iconKey, url: '' });
+      const caps = new Set(curated.capabilities ?? []);
+      for (const rem of curated.removeCapabilities ?? []) {
+        caps.delete(rem);
+      }
       byId.set(id, {
         id,
         name: id.charAt(0).toUpperCase() + id.slice(1),
         icon: iconKey,
         preferred_tags: curated.preferredTags ?? [],
         anti_synergy_tags: curated.antiSynergyTags ?? [],
-        capabilities: curated.capabilities ?? []
+        capabilities: Array.from(caps).sort()
       });
     }
   }
@@ -321,11 +982,23 @@ function buildChampions(rawChampions, curatedChampions, patch, iconTasks) {
   return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function buildAugments(rawArena, curatedAugments, iconTasks) {
+function buildAugments(rawAugments, curatedAugments, availabilityMatrix, iconTasks) {
   const curatedMap = curatedAugments?.augments ?? {};
   const byId = new Map();
+  const isKiwiPool = rawAugments?.mode === 'KIWI';
 
-  const rawList = Array.isArray(rawArena?.augments) ? rawArena.augments : [];
+  const trackedSet = new Set(availabilityMatrix?.trackedAugments ?? []);
+  const allowedChampsByAug = new Map();
+  for (const [champSlug, validList] of Object.entries(availabilityMatrix?.champions ?? {})) {
+    for (const augSlug of Array.isArray(validList) ? validList : []) {
+      if (!allowedChampsByAug.has(augSlug)) {
+        allowedChampsByAug.set(augSlug, []);
+      }
+      allowedChampsByAug.get(augSlug).push(champSlug);
+    }
+  }
+
+  const rawList = Array.isArray(rawAugments?.augments) ? rawAugments.augments : [];
   for (const aug of rawList) {
     if (!aug?.name) continue;
     const id = slugify(aug.name);
@@ -340,46 +1013,92 @@ function buildAugments(rawArena, curatedAugments, iconTasks) {
       : '';
     iconTasks.push({ iconKey, url: iconUrl });
 
+    const mAugmentTags = Number(aug.mAugmentTags ?? 0);
+    const isTrackedInMatrix = trackedSet.has(id);
+
+    let reqCaps = new Set();
+    let reqAnyCaps = new Set();
+    let allowedChampions = curated?.allowedChampions ?? [];
+    let explicitlyDisabled = Boolean(curated?.explicitlyDisabled ?? false);
+
+    if (isTrackedInMatrix) {
+      // Exact server-verified per-champion allowlist from `data/curated/availability.json`.
+      const matrixAllowed = new Set([
+        ...(allowedChampsByAug.get(id) ?? []),
+        ...(curated?.allowedChampions ?? [])
+      ]);
+      for (const exc of curated?.excludedChampions ?? []) {
+        matrixAllowed.delete(slugify(exc));
+      }
+      allowedChampions = Array.from(matrixAllowed).sort();
+      if (allowedChampions.length === 0 && !curated?.allowedChampions?.length) {
+        explicitlyDisabled = true;
+      }
+    } else {
+      // Patch Day-0 / PBE fallback for brand-new augments not yet in `availability.json`.
+      const inferredGates = inferAugmentCapabilityGates(id, aug.name, summary, mAugmentTags);
+      reqCaps = new Set([
+        ...inferredGates.requiredCapabilities,
+        ...(curated?.requiredCapabilities ?? [])
+      ]);
+      reqAnyCaps = new Set([
+        ...inferredGates.requiredAnyCapabilities,
+        ...(curated?.requiredAnyCapabilities ?? [])
+      ]);
+      if (curated?.requiredCapabilities?.length && !curated?.requiredAnyCapabilities?.length) {
+        reqAnyCaps.clear();
+      }
+      if (curated?.requiredAnyCapabilities?.length && !curated?.requiredCapabilities?.length) {
+        reqCaps.clear();
+      }
+    }
+
     const defaultPower = tier === 'Prismatic' ? 55 : tier === 'Gold' ? 48 : 42;
     byId.set(id, {
       id,
       name: curated?.name ?? aug.name,
       tier: curated?.tier ?? tier,
       icon: iconKey,
-      summary: curated?.summary ?? (summary || 'Arena / Mayhem augment.'),
+      summary: curated?.summary ?? (summary || 'ARAM: Mayhem augment.'),
       base_power: curated?.basePower ?? defaultPower,
-      tags: curated?.tags ?? inferAugmentTags(aug.name, summary),
+      tags: curated?.tags ?? inferAugmentTags(aug.name, summary, mAugmentTags),
       requires: curated?.requires ?? [],
-      required_capabilities: curated?.requiredCapabilities ?? [],
-      excluded_capabilities: curated?.excludedCapabilities ?? [],
-      allowed_champions: curated?.allowedChampions ?? [],
+      required_capabilities: Array.from(reqCaps).sort(),
+      required_any_capabilities: Array.from(reqAnyCaps).sort(),
+      excluded_capabilities: isTrackedInMatrix ? [] : (curated?.excludedCapabilities ?? []),
+      allowed_champions: allowedChampions,
       excluded_champions: curated?.excludedChampions ?? [],
+      explicitly_disabled: explicitlyDisabled,
       warnings: curated?.warnings ?? []
     });
   }
 
-  // Include curated augments even if CDragon was unavailable or renamed an entry.
-  for (const [id, curated] of Object.entries(curatedMap)) {
-    if (!byId.has(id)) {
-      const tier = curated.tier ?? 'Gold';
-      const defaultPower = tier === 'Prismatic' ? 55 : tier === 'Gold' ? 48 : 42;
-      const iconKey = `augments/${id}.png`;
-      iconTasks.push({ iconKey, url: '' });
-      byId.set(id, {
-        id,
-        name: curated.name ?? id,
-        tier,
-        icon: iconKey,
-        summary: curated.summary ?? '',
-        base_power: curated.basePower ?? defaultPower,
-        tags: curated.tags ?? [],
-        requires: curated.requires ?? [],
-        required_capabilities: curated.requiredCapabilities ?? [],
-        excluded_capabilities: curated.excludedCapabilities ?? [],
-        allowed_champions: curated.allowedChampions ?? [],
-        excluded_champions: curated.excludedChampions ?? [],
-        warnings: curated.warnings ?? []
-      });
+  // Only synthesize standalone curated augments when CDragon raw data is completely absent
+  // (curated entries without `name` are rule-only overlays for KIWI augments).
+  if (!isKiwiPool || rawList.length === 0) {
+    for (const [id, curated] of Object.entries(curatedMap)) {
+      if (!byId.has(id) && curated.name) {
+        const tier = curated.tier ?? 'Gold';
+        const defaultPower = tier === 'Prismatic' ? 55 : tier === 'Gold' ? 48 : 42;
+        const iconKey = `augments/${id}.png`;
+        iconTasks.push({ iconKey, url: '' });
+        byId.set(id, {
+          id,
+          name: curated.name,
+          tier,
+          icon: iconKey,
+          summary: curated.summary ?? '',
+          base_power: curated.basePower ?? defaultPower,
+          tags: curated.tags ?? [],
+          requires: curated.requires ?? [],
+          required_capabilities: curated.requiredCapabilities ?? [],
+          required_any_capabilities: curated.requiredAnyCapabilities ?? [],
+          excluded_capabilities: curated.excludedCapabilities ?? [],
+          allowed_champions: curated.allowedChampions ?? [],
+          excluded_champions: curated.excludedChampions ?? [],
+          warnings: curated.warnings ?? []
+        });
+      }
     }
   }
 
@@ -390,6 +1109,7 @@ function buildItems(rawItems, curatedItems, patch, iconTasks) {
   const curatedMap = curatedItems?.items ?? {};
   const excludedSet = new Set((curatedItems?.excludedIds ?? []).map(String));
   const byId = new Map();
+  const cleanPatch = String(patch ?? '').replace(/-pbe$/, '');
 
   if (rawItems?.data) {
     for (const [rawId, item] of Object.entries(rawItems.data)) {
@@ -444,10 +1164,10 @@ function buildItems(rawItems, curatedItems, patch, iconTasks) {
           (isBoots && fromItems.length > 0));
 
       const iconKey = `items/${id}.png`;
-      if (item.image?.full && patch && patch !== 'unknown' && patch !== 'offline') {
+      if (item.image?.full && cleanPatch && cleanPatch !== 'unknown' && cleanPatch !== 'offline') {
         iconTasks.push({
           iconKey,
-          url: `https://ddragon.leagueoflegends.com/cdn/${patch}/img/item/${item.image.full}`
+          url: `https://ddragon.leagueoflegends.com/cdn/${cleanPatch}/img/item/${item.image.full}`
         });
       } else {
         iconTasks.push({ iconKey, url: '' });
@@ -518,6 +1238,10 @@ async function main() {
     path.join(CURATED_DIR, 'items.json'),
     { excludedIds: [], items: {} }
   );
+  const curatedBuilds = await readJsonIfExists(
+    path.join(CURATED_DIR, 'builds.json'),
+    { builds: {} }
+  );
   const curatedOverrides = await readJsonIfExists(
     path.join(CURATED_DIR, 'overrides.json'),
     { overrides: [] }
@@ -527,10 +1251,17 @@ async function main() {
     { stats: {} }
   );
 
-  const { patch, rawChampions, rawArena, rawItems } = await syncRawData();
+  const { patch, rawChampions, rawAugments, rawItems, rawCapabilities } = await syncRawData();
+  const availabilityMatrix = await syncAramhexAvailability(rawChampions, rawAugments, patch);
   const iconTasks = [];
-  const champions = buildChampions(rawChampions, curatedChampions, patch, iconTasks);
-  const augments = buildAugments(rawArena, curatedAugments, iconTasks);
+  const champions = buildChampions(
+    rawChampions,
+    rawCapabilities,
+    curatedChampions,
+    patch,
+    iconTasks
+  );
+  const augments = buildAugments(rawAugments, curatedAugments, availabilityMatrix, iconTasks);
   const items = buildItems(rawItems, curatedItems, patch, iconTasks);
   const availableIcons = await syncIcons(iconTasks);
 
@@ -556,19 +1287,32 @@ async function main() {
     note: String(o.note ?? '')
   }));
 
+  const builds = {};
+  for (const [rawChampId, entry] of Object.entries(curatedBuilds.builds ?? {})) {
+    const champId = slugify(rawChampId);
+    if (!champId || !entry || typeof entry !== 'object') continue;
+    builds[champId] = {
+      boots: entry.boots ? String(entry.boots) : null,
+      core: Array.isArray(entry.core) ? entry.core.map(String) : [],
+      situational: Array.isArray(entry.situational) ? entry.situational.map(String) : [],
+      note: entry.note ? String(entry.note) : ''
+    };
+  }
+
   const bundle = {
     version: patch,
     generated_at: new Date().toISOString(),
     champions,
     augments,
     items,
+    builds,
     overrides,
     stats: empiricalStats.stats ?? {}
   };
 
   await fs.writeFile(BUNDLE_PATH, JSON.stringify(bundle, null, 2));
   console.log(
-    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${items.length} items, ${overrides.length} overrides)`
+    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${items.length} items, ${Object.keys(builds).length} curated builds, ${overrides.length} overrides)`
   );
 }
 

@@ -12,6 +12,199 @@
     "jinx": {
       "preferredTags": ["crit", "attack-speed", "on-hit", "ad"],
       "antiSynergyTags": ["heal-shield", "ap"]
+    },
+    "kayle": {
+      "preferredTags": ["on-hit", "attack-speed", "ap", "ad", "crit", "heal-shield"],
+      "antiSynergyTags": ["tank", "cc"],
+      "capabilities": ["ranged", "mana", "ap-scaling", "ad-scaling", "heal"],
+      "removeCapabilities": ["melee", "frontline", "ally-heal-shield", "immobilize", "dash", "stealth", "shield", "summon", "ranged-poke", "single-missile"]
+    },
+    "jayce": {
+      "capabilities": ["melee", "ranged", "form-swapper"],
+      "removeCapabilities": ["ultimate-active"]
+    },
+    "nidalee": {
+      "capabilities": ["melee", "ranged", "form-swapper", "heal", "ally-heal-shield"],
+      "removeCapabilities": ["ultimate-active"]
+    },
+    "elise": {
+      "capabilities": ["melee", "ranged", "form-swapper", "summon"],
+      "removeCapabilities": ["ultimate-active"]
+    },
+    "gnar": {
+      "capabilities": ["melee", "ranged", "form-swapper"]
+    },
+    "udyr": {
+      "removeCapabilities": ["ultimate-active"]
+    },
+    "aphelios": {
+      "removeCapabilities": ["q-haste", "w-haste", "e-haste"]
+    },
+    "yuumi": {
+      "capabilities": ["heal", "shield", "ally-heal-shield"],
+      "removeCapabilities": ["dash"]
+    },
+    "soraka": {
+      "capabilities": ["heal", "ally-heal-shield"]
+    },
+    "sona": {
+      "capabilities": ["heal", "shield", "ally-heal-shield"]
+    },
+    "nami": {
+      "capabilities": ["heal", "ally-heal-shield"]
+    },
+    "janna": {
+      "capabilities": ["heal", "shield", "ally-heal-shield", "knockback"]
+    },
+    "lulu": {
+      "capabilities": ["shield", "ally-heal-shield"]
+    },
+    "karma": {
+      "capabilities": ["shield", "ally-heal-shield", "ultimate-active"]
+    },
+    "milio": {
+      "capabilities": ["heal", "shield", "ally-heal-shield", "knockback"]
+    },
+    "renata": {
+      "capabilities": ["shield", "ally-heal-shield"]
+    },
+    "taric": {
+      "capabilities": ["heal", "shield", "ally-heal-shield"]
+    },
+    "rakan": {
+      "capabilities": ["heal", "shield", "ally-heal-shield"]
+    },
+    "seraphine": {
+      "capabilities": ["heal", "shield", "ally-heal-shield"]
+    },
+    "senna": {
+      "capabilities": ["heal", "shield", "ally-heal-shield", "stacking"]
+    },
+    "ivern": {
+      "capabilities": ["shield", "ally-heal-shield", "summon"]
+    },
+    "bard": {
+      "capabilities": ["heal", "ally-heal-shield", "stacking"]
+    },
+    "thresh": {
+      "capabilities": ["shield", "ally-heal-shield", "stacking"]
+    },
+    "braum": {
+      "capabilities": ["ally-heal-shield"]
+    },
+    "shen": {
+      "capabilities": ["shield", "ally-heal-shield"]
+    },
+    "orianna": {
+      "capabilities": ["shield", "ally-heal-shield"]
+    },
+    "morgana": {
+      "capabilities": ["shield", "ally-heal-shield"]
+    },
+    "lux": {
+      "capabilities": ["shield", "ally-heal-shield"]
+    },
+    "alistar": {
+      "capabilities": ["heal", "ally-heal-shield", "knockback"]
+    },
+    "leesin": {
+      "capabilities": ["shield", "ally-heal-shield", "knockback"]
+    },
+    "annie": {
+      "capabilities": ["shield", "ally-heal-shield", "summon"]
+    },
+    "zyra": {
+      "capabilities": ["summon"]
+    },
+    "yorick": {
+      "capabilities": ["summon", "create-terrain"]
+    },
+    "heimerdinger": {
+      "capabilities": ["summon", "ultimate-active"]
+    },
+    "malzahar": {
+      "capabilities": ["summon"]
+    },
+    "azir": {
+      "capabilities": ["summon", "create-terrain", "knockback"]
+    },
+    "shaco": {
+      "capabilities": ["summon", "stealth"]
+    },
+    "naafiri": {
+      "capabilities": ["summon"]
+    },
+    "belveth": {
+      "capabilities": ["summon", "stacking"]
+    },
+    "illaoi": {
+      "capabilities": ["summon"]
+    },
+    "lissandra": {
+      "capabilities": ["summon"]
+    },
+    "maokai": {
+      "capabilities": ["summon"]
+    },
+    "monkeyking": {
+      "capabilities": ["summon", "spin", "stealth"]
+    },
+    "garen": {
+      "capabilities": ["spin"],
+      "removeCapabilities": ["ap-scaling"]
+    },
+    "katarina": {
+      "capabilities": ["spin"]
+    },
+    "samira": {
+      "capabilities": ["spin"]
+    },
+    "darius": {
+      "capabilities": ["spin"],
+      "removeCapabilities": ["ap-scaling"]
+    },
+    "lillia": {
+      "capabilities": ["spin"]
+    },
+    "tryndamere": {
+      "capabilities": ["spin"]
+    },
+    "jax": {
+      "capabilities": ["spin"]
+    },
+    "akshan": {
+      "capabilities": ["spin", "stealth"]
+    },
+    "aurelionsol": {
+      "capabilities": ["stacking", "channel"]
+    },
+    "veigar": {
+      "capabilities": ["stacking"]
+    },
+    "nasus": {
+      "capabilities": ["stacking"]
+    },
+    "sion": {
+      "capabilities": ["stacking", "channel"]
+    },
+    "chogath": {
+      "capabilities": ["stacking"]
+    },
+    "smolder": {
+      "capabilities": ["stacking"]
+    },
+    "swain": {
+      "capabilities": ["stacking"]
+    },
+    "kindred": {
+      "capabilities": ["stacking"]
+    },
+    "shyvana": {
+      "capabilities": ["stacking", "ultimate-active"]
+    },
+    "draven": {
+      "capabilities": ["stacking"],
+      "removeCapabilities": ["ap-scaling"]
     }
   }
 }

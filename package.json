@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "sync:data": "node scripts/sync-data.mjs",
+    "sync:data:pbe": "node scripts/sync-data.mjs --pbe",
     "sync:data:offline": "node scripts/sync-data.mjs --offline",
     "build:native": "npm --prefix crates/mayhem-core run build",
     "build:native:debug": "npm --prefix crates/mayhem-core run build:debug",

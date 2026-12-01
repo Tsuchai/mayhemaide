@@ -25,8 +25,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Notes
+# Notes & local task tracking
 notes.md
+.tasks/
 
 # Raw DDragon / CDragon cache & downloaded icons (regenerated via npm run sync:data)
 data/raw/

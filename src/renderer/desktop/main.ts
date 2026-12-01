@@ -3,7 +3,9 @@ import type {
   AugmentRecommendation,
   AugmentTier,
   AvailabilityFilter,
-  ChampionProfile
+  ChampionBuild,
+  ChampionProfile,
+  ItemDefinition
 } from '../../shared/types';
 import { createIconElement } from '../assets.js';
 
@@ -23,6 +25,7 @@ const activeChampionTagsEl = document.getElementById('active-champion-tags')!;
 const liveBadgeEl = document.getElementById('live-badge')!;
 
 const searchInput = document.getElementById('search-input') as HTMLInputElement;
+const buildStripEl = document.getElementById('champion-build')!;
 const resultsMetaEl = document.getElementById('results-meta')!;
 const resultsEl = document.getElementById('results')!;
 const toggleOverlayBtn = document.getElementById('toggle-overlay-btn')!;
@@ -290,13 +293,195 @@ function renderRecommendations(items: AugmentRecommendation[]): void {
   }
 }
 
+const itemTooltipEl = document.createElement('div');
+itemTooltipEl.className = 'item-tooltip hidden';
+itemTooltipEl.setAttribute('role', 'tooltip');
+document.body.appendChild(itemTooltipEl);
+
+function formatItemCost(item: ItemDefinition): string {
+  if (item.goldBase > 0 && item.goldBase < item.goldTotal) {
+    return `Cost: ${item.goldTotal} (${item.goldBase})`;
+  }
+  return `Cost: ${item.goldTotal}`;
+}
+
+function showItemTooltip(item: ItemDefinition, anchor: HTMLElement): void {
+  itemTooltipEl.replaceChildren();
+
+  const nameEl = document.createElement('div');
+  nameEl.className = 'item-tooltip-name';
+  nameEl.textContent = item.name;
+  itemTooltipEl.appendChild(nameEl);
+
+  if (item.summary) {
+    const summaryEl = document.createElement('div');
+    summaryEl.className = 'item-tooltip-summary';
+    summaryEl.textContent = item.summary;
+    itemTooltipEl.appendChild(summaryEl);
+  }
+
+  const costEl = document.createElement('div');
+  costEl.className = 'item-tooltip-cost';
+  costEl.textContent = formatItemCost(item);
+  itemTooltipEl.appendChild(costEl);
+
+  itemTooltipEl.classList.remove('hidden');
+
+  const anchorRect = anchor.getBoundingClientRect();
+  const tipRect = itemTooltipEl.getBoundingClientRect();
+  const pad = 10;
+
+  let left = anchorRect.left + anchorRect.width / 2 - tipRect.width / 2;
+  left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
+
+  let top = anchorRect.bottom + 8;
+  if (top + tipRect.height > window.innerHeight - pad) {
+    top = Math.max(pad, anchorRect.top - tipRect.height - 8);
+  }
+
+  itemTooltipEl.style.left = `${Math.round(left)}px`;
+  itemTooltipEl.style.top = `${Math.round(top)}px`;
+}
+
+function hideItemTooltip(): void {
+  itemTooltipEl.classList.add('hidden');
+}
+
+function createBuildItemChip(item: ItemDefinition, badgeText?: string): HTMLElement {
+  const chip = document.createElement('div');
+  chip.className = 'build-item';
+  chip.tabIndex = 0;
+
+  const iconWrap = document.createElement('div');
+  iconWrap.className = 'build-item-icon-wrap';
+
+  const iconEl = createIconElement(item.icon, item.name, 'build-item-icon');
+  if (iconEl) {
+    iconWrap.appendChild(iconEl);
+  } else {
+    const fallback = document.createElement('span');
+    fallback.className = 'build-item-fallback';
+    fallback.textContent = item.name.slice(0, 2).toUpperCase();
+    iconWrap.appendChild(fallback);
+  }
+
+  if (badgeText) {
+    const badge = document.createElement('span');
+    badge.className = 'build-item-badge';
+    badge.textContent = badgeText;
+    iconWrap.appendChild(badge);
+  }
+
+  const label = document.createElement('span');
+  label.className = 'build-item-name';
+  label.textContent = item.name;
+
+  chip.append(iconWrap, label);
+  chip.addEventListener('mouseenter', () => showItemTooltip(item, chip));
+  chip.addEventListener('mouseleave', hideItemTooltip);
+  chip.addEventListener('focus', () => showItemTooltip(item, chip));
+  chip.addEventListener('blur', hideItemTooltip);
+  return chip;
+}
+
+function renderChampionBuild(build: ChampionBuild | null): void {
+  buildStripEl.replaceChildren();
+
+  if (!build || (!build.boots && build.core.length === 0)) {
+    buildStripEl.classList.add('hidden');
+    return;
+  }
+
+  buildStripEl.classList.remove('hidden');
+
+  const header = document.createElement('div');
+  header.className = 'build-header';
+
+  const titleGroup = document.createElement('div');
+  titleGroup.className = 'build-title-group';
+
+  const title = document.createElement('span');
+  title.className = 'build-title';
+  title.textContent = 'Generic Build';
+
+  const sourceBadge = document.createElement('span');
+  sourceBadge.className = `build-source-badge${build.isCurated ? ' curated' : ''}`;
+  sourceBadge.textContent = build.isCurated ? 'Curated' : 'Auto';
+
+  titleGroup.append(title, sourceBadge);
+
+  const goldEl = document.createElement('span');
+  goldEl.className = 'build-gold';
+  goldEl.textContent = `${build.totalGold.toLocaleString()}g`;
+
+  header.append(titleGroup, goldEl);
+  buildStripEl.appendChild(header);
+
+  const groupsRow = document.createElement('div');
+  groupsRow.className = 'build-groups';
+
+  // Core 6-slot group (Boots + 5 Core)
+  const coreGroup = document.createElement('div');
+  coreGroup.className = 'build-group';
+
+  const coreLabel = document.createElement('div');
+  coreLabel.className = 'build-group-label';
+  coreLabel.textContent = 'Core Build';
+
+  const coreRow = document.createElement('div');
+  coreRow.className = 'build-items-row';
+
+  if (build.boots) {
+    coreRow.appendChild(createBuildItemChip(build.boots, 'Boots'));
+  }
+  for (const item of build.core) {
+    coreRow.appendChild(createBuildItemChip(item));
+  }
+
+  coreGroup.append(coreLabel, coreRow);
+  groupsRow.appendChild(coreGroup);
+
+  // Situational group (3 items)
+  if (build.situational.length > 0) {
+    const sitGroup = document.createElement('div');
+    sitGroup.className = 'build-group build-group-situational';
+
+    const sitLabel = document.createElement('div');
+    sitLabel.className = 'build-group-label';
+    sitLabel.textContent = 'Situational';
+
+    const sitRow = document.createElement('div');
+    sitRow.className = 'build-items-row';
+    for (const item of build.situational) {
+      sitRow.appendChild(createBuildItemChip(item));
+    }
+
+    sitGroup.append(sitLabel, sitRow);
+    groupsRow.appendChild(sitGroup);
+  }
+
+  buildStripEl.appendChild(groupsRow);
+
+  if (build.note) {
+    const noteEl = document.createElement('div');
+    noteEl.className = 'build-note';
+    noteEl.textContent = build.note;
+    buildStripEl.appendChild(noteEl);
+  }
+}
+
 async function refreshRecommendations(): Promise<void> {
-  const items = await window.mayhemApi.recommendAugments({
-    championName: selectedChampion || 'Brand',
-    searchQuery: searchInput.value.trim() || undefined,
-    tierFilter: selectedTier || undefined,
-    availabilityFilter: selectedAvailability
-  });
+  const championName = selectedChampion || 'Brand';
+  const [items, build] = await Promise.all([
+    window.mayhemApi.recommendAugments({
+      championName,
+      searchQuery: searchInput.value.trim() || undefined,
+      tierFilter: selectedTier || undefined,
+      availabilityFilter: selectedAvailability
+    }),
+    window.mayhemApi.recommendBuild(championName)
+  ]);
+  renderChampionBuild(build);
   renderRecommendations(items);
 }
 

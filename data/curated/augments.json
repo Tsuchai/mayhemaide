@@ -17,6 +17,7 @@
       "basePower": 58,
       "tags": ["on-hit", "attack-speed", "ability-haste"],
       "requires": [],
+      "excludedChampions": ["yuumi"],
       "warnings": []
     },
     "infernal-conduit": {
@@ -44,6 +45,7 @@
       "basePower": 50,
       "tags": ["ap", "poke", "dot"],
       "requires": [],
+      "requiredCapabilities": ["ap-scaling"],
       "warnings": []
     },
     "deft": {
@@ -53,7 +55,281 @@
       "basePower": 44,
       "tags": ["attack-speed", "on-hit", "crit"],
       "requires": [],
+      "excludedChampions": ["yuumi"],
       "warnings": []
+    },
+    "mystic-guard": {
+      "name": "Mystic Guard",
+      "tier": "Silver",
+      "summary": "Gain 20 Magic Resist and 25% bonus Magic Resist.",
+      "tags": ["tank"]
+    },
+    "fortified": {
+      "name": "Fortified",
+      "tier": "Silver",
+      "summary": "Gain 20 Armor and 25% bonus Armor.",
+      "tags": ["tank"]
+    },
+    "steadfaster-presence": {
+      "name": "Steadfaster Presence",
+      "tier": "Gold",
+      "summary": "Gain 16% bonus Armor and Magic Resist and 20% Tenacity, doubled below 40% Health.",
+      "tags": ["tank", "tenacity"]
+    },
+    "heavy": {
+      "summary": "Empower your Q ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+    },
+    "power": {
+      "summary": "Empower your W ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+    },
+    "thrash": {
+      "summary": "Empower your E ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+    },
+    "doom": {
+      "summary": "Empower your R ability with 20 Ability Haste, 10% increased damage, and 10% increased healing and shielding."
+    },
+    "minionmancer": {
+      "requiredCapabilities": ["summon"]
+    },
+    "spin-to-win": {
+      "requiredCapabilities": ["spin"]
+    },
+    "stackosaurus-rex": {
+      "requiredCapabilities": ["stacking"]
+    },
+    "don-t-change-the-channel": {
+      "requiredCapabilities": ["channel"]
+    },
+    "draw-your-sword": {
+      "requiredCapabilities": ["ranged"],
+      "excludedCapabilities": ["form-swapper"],
+      "excludedChampions": ["kayle", "aphelios", "samira", "urgot", "zeri", "yuumi"]
+    },
+    "dashing": {
+      "requiredCapabilities": ["dash"]
+    },
+    "outlaw-s-grit": {
+      "requiredCapabilities": ["dash"]
+    },
+    "earthwake": {
+      "requiredCapabilities": ["dash"]
+    },
+    "swift-and-safe": {
+      "requiredCapabilities": ["dash"]
+    },
+    "shadow-runner": {
+      "requiredAnyCapabilities": ["dash", "stealth"]
+    },
+    "nightstalking": {
+      "requiredAnyCapabilities": ["assassin-skirmisher", "stealth", "dash"]
+    },
+    "clown-college": {
+      "requiredAnyCapabilities": ["assassin-skirmisher", "melee"]
+    },
+    "gift-of-the-drowned": {
+      "requiredCapabilities": ["ad-scaling"],
+      "requiredAnyCapabilities": ["assassin-skirmisher", "frontline"]
+    },
+    "blue-barrier": {
+      "requiredCapabilities": ["mana"]
+    },
+    "archmage": {
+      "requiredCapabilities": ["mana"]
+    },
+    "no-mana-no-problem": {
+      "requiredCapabilities": ["mana"]
+    },
+    "ice-cold": {
+      "requiredCapabilities": ["slow"]
+    },
+    "mighty-shield": {
+      "requiredCapabilities": ["shield"]
+    },
+    "bolstered": {
+      "requiredCapabilities": ["shield"]
+    },
+    "sound-barrier": {
+      "requiredCapabilities": ["ally-heal-shield", "shield"]
+    },
+    "critical-healing": {
+      "requiredAnyCapabilities": ["heal", "shield"]
+    },
+    "first-aid-kit": {
+      "requiredAnyCapabilities": ["heal", "shield"]
+    },
+    "windspeaker-s-blessing": {
+      "requiredAnyCapabilities": ["heal", "shield"]
+    },
+    "circle-of-death": {
+      "requiredCapabilities": ["heal"]
+    },
+    "sonata": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "protein-shake": {
+      "requiredAnyCapabilities": ["ally-heal-shield", "frontline"]
+    },
+    "upgrade-sword-of-blossoming-dawn": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "salvation": {
+      "requiredAnyCapabilities": ["ally-heal-shield", "shield"]
+    },
+    "spirit-bomb": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "enchanting-butterflies": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "mercy-s-strike": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "group-hug": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "pursuit-of-power": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "pursuit-of-haste": {
+      "requiredCapabilities": ["ally-heal-shield"]
+    },
+    "quickstep": {
+      "requiredAnyCapabilities": ["frontline", "assassin-skirmisher"]
+    },
+    "slime-time": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "blade-waltz": {
+      "requiredAnyCapabilities": ["melee", "assassin-skirmisher"]
+    },
+    "kill-secured": {
+      "requiredAnyCapabilities": ["assassin-skirmisher", "frontline"]
+    },
+    "rite-of-ascension": {
+      "requiredAnyCapabilities": ["assassin-skirmisher", "frontline"]
+    },
+    "rise": {
+      "requiredAnyCapabilities": ["assassin-skirmisher", "frontline"]
+    },
+    "bread-and-butter": {
+      "requiredCapabilities": ["q-haste"]
+    },
+    "bread-and-jam": {
+      "requiredCapabilities": ["w-haste"]
+    },
+    "bread-and-cheese": {
+      "requiredCapabilities": ["e-haste"]
+    },
+    "terrain-d": {
+      "requiredCapabilities": ["create-terrain"]
+    },
+    "chain-reaction": {
+      "requiredCapabilities": ["knockback"]
+    },
+    "ravenous-bind": {
+      "requiredCapabilities": ["immobilize"]
+    },
+    "spell-split": {
+      "requiredCapabilities": ["single-missile"]
+    },
+    "tripleshot": {
+      "requiredCapabilities": ["single-missile"]
+    },
+    "multishot": {
+      "requiredCapabilities": ["missile"]
+    },
+    "echo-cast": {
+      "requiredCapabilities": ["self-aoe"]
+    },
+    "bonk": {
+      "requiredCapabilities": ["empower-attack", "melee"]
+    },
+    "trusty-weapon": {
+      "requiredCapabilities": ["melee"]
+    },
+    "lil-extra-help": {
+      "requiredCapabilities": ["duration-buff", "ranged"]
+    },
+    "it-s-go-time": {
+      "requiredCapabilities": ["duration-buff", "frontline"]
+    },
+    "pin-cushion": {
+      "requiredCapabilities": ["duration-buff"]
+    },
+    "reload": {
+      "requiredCapabilities": ["duration-buff"]
+    },
+    "mosh-monster": {
+      "requiredCapabilities": ["melee"]
+    },
+    "terror": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "siphon": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "rejuvenation": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "stay-resolute": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "adaptive-ward": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "steel-your-heart": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "ultra-hydra": {
+      "requiredCapabilities": ["ad-scaling", "melee"]
+    },
+    "upgrade-ravenous-hydra": {
+      "requiredCapabilities": ["ad-scaling", "melee"]
+    },
+    "upgrade-sundered-sky": {
+      "requiredCapabilities": ["ad-scaling", "frontline"]
+    },
+    "upgrade-death-s-dance": {
+      "requiredCapabilities": ["ad-scaling", "frontline"]
+    },
+    "armored-impact": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "pressure-cooker": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "porcupine": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "squishy-slappy-grab": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "lonely-warrior": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "hellbent": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "prom-queen": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "upgrade-immolate": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "icathia-s-fall": {
+      "requiredCapabilities": ["frontline"]
+    },
+    "stuck-in-here-with-me": {
+      "requiredCapabilities": ["frontline", "ultimate-active"]
+    },
+    "final-form": {
+      "requiredCapabilities": ["frontline", "ultimate-active"]
+    },
+    "ultimate-recursion": {
+      "requiredCapabilities": ["ultimate-active"]
+    },
+    "arcane-axiom": {
+      "requiredCapabilities": ["ultimate-active"]
     }
   }
 }

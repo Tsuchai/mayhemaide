@@ -116,3 +116,21 @@ pub struct ItemDefinition {
     #[serde(default)]
     pub is_starter: bool,
 }
+
+/// Generic recommended item build for a champion in ARAM: Mayhem.
+#[napi(object)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ChampionBuild {
+    pub champion_id: String,
+    pub champion_name: String,
+    /// True when sourced from curated overrides, false when auto-generated from tags.
+    pub is_curated: bool,
+    pub boots: Option<ItemDefinition>,
+    /// 5 core completed items (combined with boots = 6-slot build).
+    pub core: Vec<ItemDefinition>,
+    /// 3 situational completed items.
+    pub situational: Vec<ItemDefinition>,
+    pub total_gold: u32,
+    #[serde(default)]
+    pub note: String,
+}
