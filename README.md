@@ -43,15 +43,22 @@ A compliant, open-source in-game overlay for **League of Legends — ARAM: Mayhe
    ```
 
 4. **Configure Overwolf Dev Mode credentials** (see `.env.example`):
-   ```powershell
-   $env:OW_CLI_EMAIL = "you@example.com"
-   $env:OW_CLI_API_KEY = "your-overwolf-dev-api-key"
-   ```
+   - **Pre-QA (approved dev status on `dev.overwolf.com`):**
+     ```powershell
+     $env:OW_DEV_KEY = "your-developer-key"
+     ```
+   - **Post-QA (Developer Console access):**
+     ```powershell
+     $env:OW_CLI_EMAIL = "you@example.com"
+     $env:OW_CLI_API_KEY = "your-overwolf-dev-api-key"
+     ```
 
 5. **Run with `ow-electron`:**
    ```powershell
    npm start
    ```
+
+> See [`docs/cc.md`](./docs/cc.md) for the full list of initialization, build, test, and Overwolf Dev Mode commands.
 
 ### Common Commands (When to Run What)
 

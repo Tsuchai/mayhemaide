@@ -76,6 +76,7 @@ ARAM: Mayhem combines ARAM's fast pace with Arena-style **Augments**, creating c
 
 ### Out of Scope for MVP (Post-MVP Ideas)
 - Crowdsourced opt-in post-game telemetry backend (to compute real empirical win rates).
+- Multi-archetype Bayesian build pivots & offline-trained Factorization Machine synergy embeddings — see [`docs/ml-and-data-roadmap.md`](./docs/ml-and-data-roadmap.md) for the full technical design, GEP keys, cold-start data roadmap, and compliance matrix.
 - Enemy/ally augment combo summaries (only from visible in-game scoreboard data).
 - Auto-updating remote augment data bundle (CDN JSON with version checks).
 - Monetization / Overwolf `<owadview/>` (strictly opt-in and compliant if ever added).
