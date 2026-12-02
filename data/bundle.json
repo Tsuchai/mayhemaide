@@ -1,6 +1,6 @@
 {
-  "version": "16.23.1",
-  "generated_at": "2026-12-01T07:43:46.277Z",
+  "version": "offline",
+  "generated_at": "2026-12-02T02:50:09.963Z",
   "champions": [
     {
       "id": "aatrox",
@@ -39405,6 +39405,2776 @@
     }
   ],
   "builds": {},
+  "empirical_builds": {
+    "aatrox": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "2501",
+        "3084"
+      ],
+      "situational": [
+        "3083",
+        "3161",
+        "6699"
+      ],
+      "note": "Patch 16.23 match data (126,852 games)"
+    },
+    "ahri": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "2503",
+        "4646"
+      ],
+      "situational": [
+        "3118",
+        "3135",
+        "6653"
+      ],
+      "note": "Patch 16.23 match data (424,392 games)"
+    },
+    "akali": {
+      "boots": null,
+      "core": [
+        "3146",
+        "4645",
+        "3089",
+        "4646",
+        "3135"
+      ],
+      "situational": [
+        "3100",
+        "3157",
+        "4633"
+      ],
+      "note": "Patch 16.23 match data (147,129 games)"
+    },
+    "akshan": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "6696",
+        "3153"
+      ],
+      "situational": [
+        "3072",
+        "6672",
+        "3094"
+      ],
+      "note": "Patch 16.23 match data (230,747 games)"
+    },
+    "alistar": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "3065",
+        "6665"
+      ],
+      "situational": [
+        "3075",
+        "2504",
+        "6664"
+      ],
+      "note": "Patch 16.23 match data (187,586 games)"
+    },
+    "ambessa": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "3036",
+        "6699"
+      ],
+      "situational": [
+        "3161",
+        "6696",
+        "6692"
+      ],
+      "note": "Patch 16.23 match data (205,172 games)"
+    },
+    "amumu": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6664",
+        "6665"
+      ],
+      "situational": [
+        "3068",
+        "8020",
+        "3075"
+      ],
+      "note": "Patch 16.23 match data (100,611 games)"
+    },
+    "anivia": {
+      "boots": null,
+      "core": [
+        "6657",
+        "3003",
+        "6653",
+        "3089",
+        "3118"
+      ],
+      "situational": [
+        "3116",
+        "2503",
+        "4645"
+      ],
+      "note": "Patch 16.23 match data (146,735 games)"
+    },
+    "annie": {
+      "boots": null,
+      "core": [
+        "3118",
+        "6653",
+        "3116",
+        "3089",
+        "4645"
+      ],
+      "situational": [
+        "2503",
+        "4646",
+        "3135"
+      ],
+      "note": "Patch 16.23 match data (67,747 games)"
+    },
+    "aphelios": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "3072",
+        "3085"
+      ],
+      "situational": [
+        "3153",
+        "2523",
+        "3032"
+      ],
+      "note": "Patch 16.23 match data (239,954 games)"
+    },
+    "ashe": {
+      "boots": null,
+      "core": [
+        "4005",
+        "3118",
+        "4628",
+        "3089",
+        "3085"
+      ],
+      "situational": [
+        "3137",
+        "3031",
+        "3153"
+      ],
+      "note": "Patch 16.23 match data (778,299 games)"
+    },
+    "aurelionsol": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "3116",
+        "3089",
+        "4645"
+      ],
+      "situational": [
+        "6657",
+        "8010",
+        "3083"
+      ],
+      "note": "Patch 16.23 match data (242,228 games)"
+    },
+    "aurora": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "3135",
+        "4646"
+      ],
+      "situational": [
+        "2503",
+        "3157",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data (432,466 games)"
+    },
+    "azir": {
+      "boots": null,
+      "core": [
+        "3115",
+        "6653",
+        "4645",
+        "3089",
+        "3135"
+      ],
+      "situational": [
+        "3157",
+        "3116",
+        "2510"
+      ],
+      "note": "Patch 16.23 match data (117,137 games)"
+    },
+    "bard": {
+      "boots": null,
+      "core": [
+        "6655",
+        "3100",
+        "3115",
+        "3089",
+        "124011"
+      ],
+      "situational": [
+        "3087",
+        "4645",
+        "3124"
+      ],
+      "note": "Patch 16.23 match data (39,150 games)"
+    },
+    "belveth": {
+      "boots": null,
+      "core": [
+        "6672",
+        "3153",
+        "6333",
+        "3031",
+        "3124"
+      ],
+      "situational": [
+        "3036",
+        "3302",
+        "2517"
+      ],
+      "note": "Patch 16.23 match data (148,982 games)"
+    },
+    "blitzcrank": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3119",
+        "3083",
+        "3118",
+        "3089"
+      ],
+      "situational": [
+        "4645",
+        "4646",
+        "2504"
+      ],
+      "note": "Patch 16.23 match data (179,196 games)"
+    },
+    "brand": {
+      "boots": null,
+      "core": [
+        "6653",
+        "2503",
+        "3116",
+        "4645",
+        "3089"
+      ],
+      "situational": [
+        "8010",
+        "3118",
+        "3135"
+      ],
+      "note": "Patch 16.23 match data (126,408 games)"
+    },
+    "braum": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6665",
+        "3109"
+      ],
+      "situational": [
+        "3075",
+        "2504",
+        "3065"
+      ],
+      "note": "Patch 16.23 match data (55,119 games)"
+    },
+    "briar": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "3036",
+        "6676"
+      ],
+      "situational": [
+        "3031",
+        "3065",
+        "2501"
+      ],
+      "note": "Patch 16.23 match data (21,045 games)"
+    },
+    "caitlyn": {
+      "boots": null,
+      "core": [
+        "3032",
+        "3031",
+        "3036",
+        "6676",
+        "6696"
+      ],
+      "situational": [
+        "2523",
+        "3072",
+        "3094"
+      ],
+      "note": "Patch 16.23 match data (167,781 games)"
+    },
+    "camille": {
+      "boots": null,
+      "core": [
+        "3078",
+        "3074",
+        "6333",
+        "2517",
+        "3161"
+      ],
+      "situational": [
+        "3053",
+        "6610",
+        "3156"
+      ],
+      "note": "Patch 16.23 match data (115,280 games)"
+    },
+    "cassiopeia": {
+      "boots": null,
+      "core": [
+        "6657",
+        "3003",
+        "6653",
+        "3116",
+        "3089"
+      ],
+      "situational": [
+        "2503",
+        "4633",
+        "4645"
+      ],
+      "note": "Patch 16.23 match data (161,406 games)"
+    },
+    "chogath": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6665",
+        "3065"
+      ],
+      "situational": [
+        "4633",
+        "2504",
+        "3075"
+      ],
+      "note": "Patch 16.23 match data (587,152 games)"
+    },
+    "corki": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "2517",
+        "3072"
+      ],
+      "situational": [
+        "3508",
+        "3078",
+        "3033"
+      ],
+      "note": "Patch 16.23 match data (561,786 games)"
+    },
+    "darius": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2501",
+        "6333",
+        "3065"
+      ],
+      "situational": [
+        "2502",
+        "3053",
+        "6631"
+      ],
+      "note": "Patch 16.23 match data (62,326 games)"
+    },
+    "diana": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "4633",
+        "3083",
+        "3089"
+      ],
+      "situational": [
+        "2510",
+        "4645",
+        "3065"
+      ],
+      "note": "Patch 16.23 match data (86,491 games)"
+    },
+    "draven": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6676",
+        "3031",
+        "6696",
+        "3036"
+      ],
+      "situational": [
+        "3072",
+        "2517",
+        "3508"
+      ],
+      "note": "Patch 16.23 match data (294,979 games)"
+    },
+    "drmundo": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "3065",
+        "2502",
+        "2501"
+      ],
+      "situational": [
+        "2525",
+        "6665",
+        "3075"
+      ],
+      "note": "Patch 16.23 match data (409,127 games)"
+    },
+    "ekko": {
+      "boots": null,
+      "core": [
+        "2510",
+        "4645",
+        "3089",
+        "3135",
+        "4646"
+      ],
+      "situational": [
+        "6655",
+        "3100",
+        "3115"
+      ],
+      "note": "Patch 16.23 match data (713,146 games)"
+    },
+    "elise": {
+      "boots": null,
+      "core": [
+        "3100",
+        "4645",
+        "3089",
+        "6655",
+        "4646"
+      ],
+      "situational": [
+        "3135",
+        "2503",
+        "6653"
+      ],
+      "note": "Patch 16.23 match data (6,345 games)"
+    },
+    "evelynn": {
+      "boots": null,
+      "core": [
+        "3100",
+        "4645",
+        "3089",
+        "3135",
+        "4646"
+      ],
+      "situational": [
+        "3102",
+        "3157",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data (40,913 games)"
+    },
+    "ezreal": {
+      "boots": null,
+      "core": [
+        "3078",
+        "3004",
+        "3161",
+        "3508",
+        "2517"
+      ],
+      "situational": [
+        "3089",
+        "3118",
+        "3100"
+      ],
+      "note": "Patch 16.23 match data (339,371 games)"
+    },
+    "fiddlesticks": {
+      "boots": null,
+      "core": [
+        "3118",
+        "6653",
+        "4645",
+        "3089",
+        "3157"
+      ],
+      "situational": [
+        "3135",
+        "3116",
+        "2503"
+      ],
+      "note": "Patch 16.23 match data (210,954 games)"
+    },
+    "fiora": {
+      "boots": null,
+      "core": [
+        "3074",
+        "6333",
+        "2517",
+        "3161",
+        "3078"
+      ],
+      "situational": [
+        "126697",
+        "3156",
+        "3065"
+      ],
+      "note": "Patch 16.23 match data (113,155 games)"
+    },
+    "fizz": {
+      "boots": null,
+      "core": [
+        "3100",
+        "4645",
+        "3089",
+        "3135",
+        "3157"
+      ],
+      "situational": [
+        "4646",
+        "6655",
+        "2510"
+      ],
+      "note": "Patch 16.23 match data (290,213 games)"
+    },
+    "galio": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "3083",
+        "4633",
+        "6665"
+      ],
+      "situational": [
+        "3089",
+        "6664",
+        "2504"
+      ],
+      "note": "Patch 16.23 match data (93,072 games)"
+    },
+    "gangplank": {
+      "boots": null,
+      "core": [
+        "3508",
+        "6676",
+        "3031",
+        "3036",
+        "2517"
+      ],
+      "situational": [
+        "126697",
+        "6696",
+        "6699"
+      ],
+      "note": "Patch 16.23 match data (304,642 games)"
+    },
+    "garen": {
+      "boots": null,
+      "core": [
+        "6631",
+        "3046",
+        "3031",
+        "3036",
+        "2517"
+      ],
+      "situational": [
+        "6333",
+        "3084",
+        "6676"
+      ],
+      "note": "Patch 16.23 match data (343,939 games)"
+    },
+    "gnar": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2501",
+        "3078",
+        "6333"
+      ],
+      "situational": [
+        "3071",
+        "3091",
+        "3053"
+      ],
+      "note": "Patch 16.23 match data (71,642 games)"
+    },
+    "gragas": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "3100",
+        "4646"
+      ],
+      "situational": [
+        "3135",
+        "3118",
+        "3084"
+      ],
+      "note": "Patch 16.23 match data (165,833 games)"
+    },
+    "graves": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "6696",
+        "3072"
+      ],
+      "situational": [
+        "126697",
+        "2517",
+        "6699"
+      ],
+      "note": "Patch 16.23 match data (770,232 games)"
+    },
+    "gwen": {
+      "boots": null,
+      "core": [
+        "2510",
+        "4645",
+        "3089",
+        "4633",
+        "3115"
+      ],
+      "situational": [
+        "3135",
+        "3065",
+        "3157"
+      ],
+      "note": "Patch 16.23 match data (38,892 games)"
+    },
+    "hecarim": {
+      "boots": null,
+      "core": [
+        "3161",
+        "3004",
+        "2517",
+        "6333",
+        "126697"
+      ],
+      "situational": [
+        "3065",
+        "6696",
+        "3071"
+      ],
+      "note": "Patch 16.23 match data (199,144 games)"
+    },
+    "heimerdinger": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "3089",
+        "3116",
+        "4645"
+      ],
+      "situational": [
+        "3118",
+        "3135",
+        "3157"
+      ],
+      "note": "Patch 16.23 match data (37,336 games)"
+    },
+    "hwei": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "3089",
+        "4645",
+        "3135"
+      ],
+      "situational": [
+        "3137",
+        "6655",
+        "3116"
+      ],
+      "note": "Patch 16.23 match data (111,148 games)"
+    },
+    "illaoi": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2501",
+        "3065",
+        "6333"
+      ],
+      "situational": [
+        "2502",
+        "6610",
+        "2517"
+      ],
+      "note": "Patch 16.23 match data (76,558 games)"
+    },
+    "irelia": {
+      "boots": null,
+      "core": [
+        "3153",
+        "6333",
+        "2517",
+        "3074",
+        "3091"
+      ],
+      "situational": [
+        "3078",
+        "6610",
+        "3748"
+      ],
+      "note": "Patch 16.23 match data (33,719 games)"
+    },
+    "ivern": {
+      "boots": null,
+      "core": [
+        "6617",
+        "6616",
+        "6621",
+        "3504",
+        "3107"
+      ],
+      "situational": [
+        "124011",
+        "3190",
+        "4005"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "janna": {
+      "boots": null,
+      "core": [
+        "6617",
+        "6621",
+        "6616",
+        "3504",
+        "4005"
+      ],
+      "situational": [
+        "124011",
+        "3107",
+        "3089"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "jarvaniv": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6696",
+        "6333",
+        "2517",
+        "6676"
+      ],
+      "situational": [
+        "3036",
+        "3031",
+        "3084"
+      ],
+      "note": "Patch 16.23 match data (80,124 games)"
+    },
+    "jax": {
+      "boots": null,
+      "core": [
+        "3078",
+        "6610",
+        "6333",
+        "2510",
+        "3153"
+      ],
+      "situational": [
+        "3161",
+        "2517",
+        "3146"
+      ],
+      "note": "Patch 16.23 match data (128,113 games)"
+    },
+    "jayce": {
+      "boots": null,
+      "core": [
+        "126697",
+        "3004",
+        "6694",
+        "2517",
+        "6699"
+      ],
+      "situational": [
+        "6676",
+        "3036",
+        "3031"
+      ],
+      "note": "Patch 16.23 match data (151,818 games)"
+    },
+    "jhin": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "126697",
+        "3094"
+      ],
+      "situational": [
+        "6696",
+        "3072",
+        "2523"
+      ],
+      "note": "Patch 16.23 match data (891,528 games)"
+    },
+    "jinx": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3085",
+        "3031",
+        "3036",
+        "3032"
+      ],
+      "situational": [
+        "3153",
+        "3072",
+        "2523"
+      ],
+      "note": "Patch 16.23 match data (374,308 games)"
+    },
+    "kaisa": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "2510",
+        "4628"
+      ],
+      "situational": [
+        "3135",
+        "3087",
+        "4646"
+      ],
+      "note": "Patch 16.23 match data (296,736 games)"
+    },
+    "kalista": {
+      "boots": null,
+      "core": [
+        "3087",
+        "3124",
+        "3302",
+        "3153",
+        "3085"
+      ],
+      "situational": [
+        "6665",
+        "3091",
+        "3072"
+      ],
+      "note": "Patch 16.23 match data (83,892 games)"
+    },
+    "karma": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "6617",
+        "6616"
+      ],
+      "situational": [
+        "6621",
+        "3504",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data (43,184 games)"
+    },
+    "karthus": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4645",
+        "3089",
+        "3118"
+      ],
+      "situational": [
+        "3135",
+        "4646",
+        "4628"
+      ],
+      "note": "Patch 16.23 match data (669,639 games)"
+    },
+    "kassadin": {
+      "boots": null,
+      "core": [
+        "6657",
+        "3003",
+        "3089",
+        "3118",
+        "4645"
+      ],
+      "situational": [
+        "3100",
+        "3119",
+        "3135"
+      ],
+      "note": "Patch 16.23 match data (72,519 games)"
+    },
+    "katarina": {
+      "boots": null,
+      "core": [
+        "6672",
+        "3153",
+        "3302",
+        "6333",
+        "3748"
+      ],
+      "situational": [
+        "2517",
+        "3073",
+        "3087"
+      ],
+      "note": "Patch 16.23 match data (981,015 games)"
+    },
+    "kayle": {
+      "boots": null,
+      "core": [
+        "3115",
+        "2510",
+        "3089",
+        "4645",
+        "3124"
+      ],
+      "situational": [
+        "3302",
+        "3087",
+        "3153"
+      ],
+      "note": "Patch 16.23 match data (121,502 games)"
+    },
+    "kayn": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "6696",
+        "3036"
+      ],
+      "situational": [
+        "3161",
+        "6676",
+        "6699"
+      ],
+      "note": "Patch 16.23 match data (106,036 games)"
+    },
+    "kennen": {
+      "boots": null,
+      "core": [
+        "4646",
+        "4645",
+        "3089",
+        "3135",
+        "3118"
+      ],
+      "situational": [
+        "3152",
+        "3157",
+        "3102"
+      ],
+      "note": "Patch 16.23 match data (46,873 games)"
+    },
+    "khazix": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6699",
+        "6694",
+        "6333",
+        "2517"
+      ],
+      "situational": [
+        "6676",
+        "3036",
+        "3814"
+      ],
+      "note": "Patch 16.23 match data (42,350 games)"
+    },
+    "kindred": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "3153",
+        "3085"
+      ],
+      "situational": [
+        "3072",
+        "3032",
+        "2523"
+      ],
+      "note": "Patch 16.23 match data (50,453 games)"
+    },
+    "kled": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3748",
+        "2501",
+        "3083",
+        "6333"
+      ],
+      "situational": [
+        "3053",
+        "6698",
+        "6610"
+      ],
+      "note": "Patch 16.23 match data (61,629 games)"
+    },
+    "kogmaw": {
+      "boots": null,
+      "core": [
+        "3153",
+        "3124",
+        "3085",
+        "4645",
+        "3089"
+      ],
+      "situational": [
+        "3302",
+        "6653",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data (130,511 games)"
+    },
+    "ksante": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "6665",
+        "6662",
+        "3083"
+      ],
+      "situational": [
+        "3065",
+        "2504",
+        "3075"
+      ],
+      "note": "Patch 16.23 match data (31,899 games)"
+    },
+    "leblanc": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "4646",
+        "3135"
+      ],
+      "situational": [
+        "3157",
+        "3102",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data (292,408 games)"
+    },
+    "leesin": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "6676",
+        "6692"
+      ],
+      "situational": [
+        "3036",
+        "6699",
+        "3031"
+      ],
+      "note": "Patch 16.23 match data (73,162 games)"
+    },
+    "leona": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6665",
+        "3065"
+      ],
+      "situational": [
+        "3075",
+        "6664",
+        "2504"
+      ],
+      "note": "Patch 16.23 match data (192,341 games)"
+    },
+    "lillia": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4633",
+        "3089",
+        "3116"
+      ],
+      "situational": [
+        "4645",
+        "8010",
+        "4629"
+      ],
+      "note": "Patch 16.23 match data (411,052 games)"
+    },
+    "lissandra": {
+      "boots": null,
+      "core": [
+        "3118",
+        "4645",
+        "3089",
+        "3157",
+        "6655"
+      ],
+      "situational": [
+        "4646",
+        "6653",
+        "3135"
+      ],
+      "note": "Patch 16.23 match data (71,665 games)"
+    },
+    "locke": {
+      "boots": null,
+      "core": [
+        "3100",
+        "4645",
+        "3089",
+        "3135",
+        "4646"
+      ],
+      "situational": [
+        "3157",
+        "3102",
+        "124011"
+      ],
+      "note": "Patch 16.23 match data (286,037 games)"
+    },
+    "lucian": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "6696",
+        "2517"
+      ],
+      "situational": [
+        "3814",
+        "2512",
+        "3142"
+      ],
+      "note": "Patch 16.23 match data (1,002,930 games)"
+    },
+    "lulu": {
+      "boots": null,
+      "core": [
+        "6617",
+        "3504",
+        "6621",
+        "6616",
+        "3107"
+      ],
+      "situational": [
+        "3109",
+        "3222",
+        "2065"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "lux": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "3118",
+        "4646"
+      ],
+      "situational": [
+        "2503",
+        "3135",
+        "4628"
+      ],
+      "note": "Patch 16.23 match data (409,952 games)"
+    },
+    "malphite": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "3083",
+        "3089",
+        "3118"
+      ],
+      "situational": [
+        "4645",
+        "4646",
+        "6655"
+      ],
+      "note": "Patch 16.23 match data (82,296 games)"
+    },
+    "malzahar": {
+      "boots": null,
+      "core": [
+        "2503",
+        "3116",
+        "6653",
+        "4645",
+        "3089"
+      ],
+      "situational": [
+        "8010",
+        "3118",
+        "3165"
+      ],
+      "note": "Patch 16.23 match data (254,298 games)"
+    },
+    "maokai": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6653",
+        "2503"
+      ],
+      "situational": [
+        "3118",
+        "3089",
+        "3065"
+      ],
+      "note": "Patch 16.23 match data (122,091 games)"
+    },
+    "masteryi": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "6333",
+        "2517"
+      ],
+      "situational": [
+        "3153",
+        "3508",
+        "126697"
+      ],
+      "note": "Patch 16.23 match data (211,322 games)"
+    },
+    "mel": {
+      "boots": null,
+      "core": [
+        "2503",
+        "4645",
+        "3089",
+        "6655",
+        "6653"
+      ],
+      "situational": [
+        "3135",
+        "4646",
+        "3157"
+      ],
+      "note": "Patch 16.23 match data (146,286 games)"
+    },
+    "milio": {
+      "boots": null,
+      "core": [
+        "6617",
+        "3504",
+        "6621",
+        "6616",
+        "3107"
+      ],
+      "situational": [
+        "6655",
+        "124011",
+        "6620"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "missfortune": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4645",
+        "3089",
+        "4628"
+      ],
+      "situational": [
+        "3116",
+        "6676",
+        "3031"
+      ],
+      "note": "Patch 16.23 match data (1,496,850 games)"
+    },
+    "monkeyking": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2501",
+        "6333",
+        "2517"
+      ],
+      "situational": [
+        "126697",
+        "3078",
+        "6610"
+      ],
+      "note": "Patch 16.23 match data (104,834 games)"
+    },
+    "mordekaiser": {
+      "boots": null,
+      "core": [
+        "3084",
+        "4633",
+        "3065",
+        "3116",
+        "6653"
+      ],
+      "situational": [
+        "2502",
+        "2510",
+        "3083"
+      ],
+      "note": "Patch 16.23 match data (89,601 games)"
+    },
+    "morgana": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4645",
+        "3116",
+        "3089"
+      ],
+      "situational": [
+        "8010",
+        "6655",
+        "3157"
+      ],
+      "note": "Patch 16.23 match data (241,103 games)"
+    },
+    "naafiri": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6696",
+        "6699",
+        "6333",
+        "2517"
+      ],
+      "situational": [
+        "6694",
+        "6676",
+        "3036"
+      ],
+      "note": "Patch 16.23 match data (39,279 games)"
+    },
+    "nami": {
+      "boots": null,
+      "core": [
+        "6617",
+        "6621",
+        "3504",
+        "6616",
+        "4005"
+      ],
+      "situational": [
+        "3089",
+        "3107",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "nasus": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "3116",
+        "3078",
+        "2517"
+      ],
+      "situational": [
+        "3065",
+        "6333",
+        "3110"
+      ],
+      "note": "Patch 16.23 match data (165,476 games)"
+    },
+    "nautilus": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "3065",
+        "6665"
+      ],
+      "situational": [
+        "3075",
+        "2504",
+        "6664"
+      ],
+      "note": "Patch 16.23 match data (263,789 games)"
+    },
+    "neeko": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "3118",
+        "4646"
+      ],
+      "situational": [
+        "3157",
+        "3135",
+        "6653"
+      ],
+      "note": "Patch 16.23 match data (96,767 games)"
+    },
+    "nidalee": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "4646",
+        "3135"
+      ],
+      "situational": [
+        "2503",
+        "4628",
+        "6653"
+      ],
+      "note": "Patch 16.23 match data (562,085 games)"
+    },
+    "nilah": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "6333",
+        "3072"
+      ],
+      "situational": [
+        "3032",
+        "2517",
+        "6675"
+      ],
+      "note": "Patch 16.23 match data (74,554 games)"
+    },
+    "nocturne": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6696",
+        "6676",
+        "3036",
+        "3031"
+      ],
+      "situational": [
+        "6333",
+        "6698",
+        "3073"
+      ],
+      "note": "Patch 16.23 match data (188,470 games)"
+    },
+    "nunu": {
+      "boots": null,
+      "core": [
+        "4646",
+        "4645",
+        "3089",
+        "3084",
+        "3083"
+      ],
+      "situational": [
+        "6655",
+        "2502",
+        "3135"
+      ],
+      "note": "Patch 16.23 match data (60,663 games)"
+    },
+    "olaf": {
+      "boots": null,
+      "core": [
+        "3073",
+        "6631",
+        "6333",
+        "2517",
+        "3153"
+      ],
+      "situational": [
+        "3065",
+        "3074",
+        "3053"
+      ],
+      "note": "Patch 16.23 match data (53,896 games)"
+    },
+    "orianna": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "2503",
+        "3135"
+      ],
+      "situational": [
+        "4646",
+        "3118",
+        "3157"
+      ],
+      "note": "Patch 16.23 match data (260,326 games)"
+    },
+    "ornn": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6665",
+        "2501"
+      ],
+      "situational": [
+        "2504",
+        "6664",
+        "3065"
+      ],
+      "note": "Patch 16.23 match data (205,364 games)"
+    },
+    "pantheon": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "6699",
+        "6676"
+      ],
+      "situational": [
+        "3036",
+        "3083",
+        "2501"
+      ],
+      "note": "Patch 16.23 match data (52,080 games)"
+    },
+    "poppy": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "3083",
+        "6665",
+        "3075"
+      ],
+      "situational": [
+        "3065",
+        "2504",
+        "2501"
+      ],
+      "note": "Patch 16.23 match data (96,297 games)"
+    },
+    "pyke": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6696",
+        "6699",
+        "6333",
+        "3142"
+      ],
+      "situational": [
+        "3814",
+        "2517",
+        "6676"
+      ],
+      "note": "Patch 16.23 match data (191,423 games)"
+    },
+    "qiyana": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6696",
+        "6699",
+        "6333",
+        "2517"
+      ],
+      "situational": [
+        "6694",
+        "3036",
+        "6676"
+      ],
+      "note": "Patch 16.23 match data (113,591 games)"
+    },
+    "quinn": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "3153",
+        "3072"
+      ],
+      "situational": [
+        "3032",
+        "6699",
+        "6672"
+      ],
+      "note": "Patch 16.23 match data (125,343 games)"
+    },
+    "rakan": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "3109",
+        "3050"
+      ],
+      "situational": [
+        "6665",
+        "2504",
+        "2065"
+      ],
+      "note": "Patch 16.23 match data (31,133 games)"
+    },
+    "rammus": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3075",
+        "3083",
+        "6665",
+        "2502"
+      ],
+      "situational": [
+        "2504",
+        "3143",
+        "4401"
+      ],
+      "note": "Patch 16.23 match data (84,828 games)"
+    },
+    "reksai": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "3065",
+        "3083",
+        "3748"
+      ],
+      "situational": [
+        "2501",
+        "6333",
+        "6657"
+      ],
+      "note": "Patch 16.23 match data (18,318 games)"
+    },
+    "rell": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6665",
+        "3065"
+      ],
+      "situational": [
+        "6664",
+        "3075",
+        "2504"
+      ],
+      "note": "Patch 16.23 match data (155,312 games)"
+    },
+    "renata": {
+      "boots": null,
+      "core": [
+        "4005",
+        "3118",
+        "2065",
+        "3504",
+        "6617"
+      ],
+      "situational": [
+        "6621",
+        "124011",
+        "6616"
+      ],
+      "note": "Patch 16.23 match data (23,436 games)"
+    },
+    "renekton": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "3161",
+        "6692"
+      ],
+      "situational": [
+        "3071",
+        "3065",
+        "3053"
+      ],
+      "note": "Patch 16.23 match data (42,075 games)"
+    },
+    "rengar": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6676",
+        "3031",
+        "3036",
+        "2517"
+      ],
+      "situational": [
+        "6333",
+        "6699",
+        "6696"
+      ],
+      "note": "Patch 16.23 match data (301,878 games)"
+    },
+    "riven": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "3161",
+        "6696"
+      ],
+      "situational": [
+        "6692",
+        "3156",
+        "3036"
+      ],
+      "note": "Patch 16.23 match data (88,132 games)"
+    },
+    "rumble": {
+      "boots": null,
+      "core": [
+        "6653",
+        "4645",
+        "3089",
+        "4633",
+        "3135"
+      ],
+      "situational": [
+        "8010",
+        "3118",
+        "3157"
+      ],
+      "note": "Patch 16.23 match data (354,190 games)"
+    },
+    "ryze": {
+      "boots": null,
+      "core": [
+        "6657",
+        "3003",
+        "3089",
+        "4633",
+        "2522"
+      ],
+      "situational": [
+        "3119",
+        "3135",
+        "4645"
+      ],
+      "note": "Patch 16.23 match data (1,107,059 games)"
+    },
+    "samira": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3031",
+        "3036",
+        "3072",
+        "6333"
+      ],
+      "situational": [
+        "6673",
+        "2517",
+        "126697"
+      ],
+      "note": "Patch 16.23 match data (454,605 games)"
+    },
+    "sejuani": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6665",
+        "3075"
+      ],
+      "situational": [
+        "2504",
+        "3065",
+        "6664"
+      ],
+      "note": "Patch 16.23 match data (162,090 games)"
+    },
+    "senna": {
+      "boots": null,
+      "core": [
+        "3087",
+        "6676",
+        "3031",
+        "124011",
+        "3504"
+      ],
+      "situational": [
+        "6621",
+        "6617",
+        "6616"
+      ],
+      "note": "Patch 16.23 match data (63,106 games)"
+    },
+    "seraphine": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "3116",
+        "3089",
+        "3118"
+      ],
+      "situational": [
+        "4645",
+        "6655",
+        "6617"
+      ],
+      "note": "Patch 16.23 match data (195,308 games)"
+    },
+    "sett": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2501",
+        "3083",
+        "3053",
+        "3748"
+      ],
+      "situational": [
+        "2517",
+        "2502",
+        "3065"
+      ],
+      "note": "Patch 16.23 match data (881,139 games)"
+    },
+    "shaco": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4645",
+        "3089",
+        "4005"
+      ],
+      "situational": [
+        "3118",
+        "3135",
+        "6655"
+      ],
+      "note": "Patch 16.23 match data (388,544 games)"
+    },
+    "shen": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "3083",
+        "3748",
+        "3065"
+      ],
+      "situational": [
+        "2501",
+        "6665",
+        "3075"
+      ],
+      "note": "Patch 16.23 match data (184,288 games)"
+    },
+    "shyvana": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2510",
+        "4633",
+        "6653",
+        "4645"
+      ],
+      "situational": [
+        "3089",
+        "3083",
+        "2501"
+      ],
+      "note": "Patch 16.23 match data (88,786 games)"
+    },
+    "singed": {
+      "boots": null,
+      "core": [
+        "6657",
+        "3116",
+        "6653",
+        "4633",
+        "3083"
+      ],
+      "situational": [
+        "4401",
+        "3742",
+        "8010"
+      ],
+      "note": "Patch 16.23 match data (393,143 games)"
+    },
+    "sion": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "3083",
+        "2501",
+        "6664"
+      ],
+      "situational": [
+        "3075",
+        "6665",
+        "3748"
+      ],
+      "note": "Patch 16.23 match data (192,590 games)"
+    },
+    "sivir": {
+      "boots": null,
+      "core": [
+        "3032",
+        "3031",
+        "3036",
+        "6675",
+        "6676"
+      ],
+      "situational": [
+        "3072",
+        "3153",
+        "3033"
+      ],
+      "note": "Patch 16.23 match data (57,756 games)"
+    },
+    "skarner": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6653",
+        "3065"
+      ],
+      "situational": [
+        "6665",
+        "2504",
+        "6621"
+      ],
+      "note": "Patch 16.23 match data (54,194 games)"
+    },
+    "smolder": {
+      "boots": null,
+      "core": [
+        "3508",
+        "3031",
+        "3036",
+        "3161",
+        "2517"
+      ],
+      "situational": [
+        "3072",
+        "3094",
+        "6676"
+      ],
+      "note": "Patch 16.23 match data (502,648 games)"
+    },
+    "sona": {
+      "boots": null,
+      "core": [
+        "6616",
+        "6621",
+        "6617",
+        "3504",
+        "124011"
+      ],
+      "situational": [
+        "3107",
+        "6620",
+        "3222"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "soraka": {
+      "boots": null,
+      "core": [
+        "6617",
+        "6621",
+        "6616",
+        "3504",
+        "3083"
+      ],
+      "situational": [
+        "3107",
+        "6657",
+        "124011"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "swain": {
+      "boots": null,
+      "core": [
+        "3084",
+        "2502",
+        "3065",
+        "4633",
+        "6657"
+      ],
+      "situational": [
+        "3116",
+        "3083",
+        "6653"
+      ],
+      "note": "Patch 16.23 match data (202,862 games)"
+    },
+    "sylas": {
+      "boots": null,
+      "core": [
+        "3508",
+        "123430",
+        "6333",
+        "3089",
+        "4645"
+      ],
+      "situational": [
+        "4633",
+        "3100",
+        "6657"
+      ],
+      "note": "Patch 16.23 match data (9,904 games)"
+    },
+    "syndra": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "2503",
+        "3135"
+      ],
+      "situational": [
+        "4646",
+        "3157",
+        "3102"
+      ],
+      "note": "Patch 16.23 match data (451,115 games)"
+    },
+    "tahmkench": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2510",
+        "4633",
+        "3089"
+      ],
+      "situational": [
+        "2502",
+        "3065",
+        "2501"
+      ],
+      "note": "Patch 16.23 match data (353,755 games)"
+    },
+    "taliyah": {
+      "boots": null,
+      "core": [
+        "2503",
+        "4645",
+        "3089",
+        "6653",
+        "6655"
+      ],
+      "situational": [
+        "3135",
+        "3116",
+        "4646"
+      ],
+      "note": "Patch 16.23 match data (74,137 games)"
+    },
+    "talon": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6696",
+        "6699",
+        "2517",
+        "6676"
+      ],
+      "situational": [
+        "6333",
+        "3036",
+        "3031"
+      ],
+      "note": "Patch 16.23 match data (84,893 games)"
+    },
+    "taric": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3119",
+        "2502",
+        "3065",
+        "3083"
+      ],
+      "situational": [
+        "6665",
+        "3075",
+        "3110"
+      ],
+      "note": "Patch 16.23 match data (29,680 games)"
+    },
+    "teemo": {
+      "boots": null,
+      "core": [
+        "3118",
+        "6653",
+        "3087",
+        "2503",
+        "3089"
+      ],
+      "situational": [
+        "4645",
+        "3115",
+        "3135"
+      ],
+      "note": "Patch 16.23 match data (134,365 games)"
+    },
+    "thresh": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3083",
+        "2502",
+        "6665",
+        "2504"
+      ],
+      "situational": [
+        "3065",
+        "3109",
+        "3075"
+      ],
+      "note": "Patch 16.23 match data (228,908 games)"
+    },
+    "tristana": {
+      "boots": null,
+      "core": [
+        "3032",
+        "3031",
+        "3036",
+        "3153",
+        "6676"
+      ],
+      "situational": [
+        "3072",
+        "6675",
+        "3085"
+      ],
+      "note": "Patch 16.23 match data (81,746 games)"
+    },
+    "trundle": {
+      "boots": null,
+      "core": [
+        "4005",
+        "2503",
+        "6653",
+        "3078",
+        "3153"
+      ],
+      "situational": [
+        "3084",
+        "6333",
+        "3065"
+      ],
+      "note": "Patch 16.23 match data (244,698 games)"
+    },
+    "tryndamere": {
+      "boots": null,
+      "core": [
+        "3153",
+        "3046",
+        "3031",
+        "3036",
+        "2512"
+      ],
+      "situational": [
+        "6676",
+        "6675",
+        "6696"
+      ],
+      "note": "Patch 16.23 match data (70,398 games)"
+    },
+    "twistedfate": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "2503",
+        "3100"
+      ],
+      "situational": [
+        "4646",
+        "6653",
+        "3135"
+      ],
+      "note": "Patch 16.23 match data (602,423 games)"
+    },
+    "twitch": {
+      "boots": null,
+      "core": [
+        "6676",
+        "3085",
+        "3031",
+        "3036",
+        "3153"
+      ],
+      "situational": [
+        "2512",
+        "3072",
+        "3032"
+      ],
+      "note": "Patch 16.23 match data (330,766 games)"
+    },
+    "udyr": {
+      "boots": null,
+      "core": [
+        "6653",
+        "4645",
+        "3089",
+        "3118",
+        "3135"
+      ],
+      "situational": [
+        "4646",
+        "2503",
+        "3031"
+      ],
+      "note": "Patch 16.23 match data (83,357 games)"
+    },
+    "urgot": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3748",
+        "2501",
+        "3083",
+        "6665"
+      ],
+      "situational": [
+        "2502",
+        "3071",
+        "2065"
+      ],
+      "note": "Patch 16.23 match data (104,019 games)"
+    },
+    "varus": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6676",
+        "3004",
+        "3087",
+        "3153"
+      ],
+      "situational": [
+        "3124",
+        "3302",
+        "3085"
+      ],
+      "note": "Patch 16.23 match data (299,795 games)"
+    },
+    "vayne": {
+      "boots": null,
+      "core": [
+        "3153",
+        "3124",
+        "3302",
+        "3031",
+        "3036"
+      ],
+      "situational": [
+        "6672",
+        "2512",
+        "3091"
+      ],
+      "note": "Patch 16.23 match data (288,148 games)"
+    },
+    "veigar": {
+      "boots": null,
+      "core": [
+        "6657",
+        "3003",
+        "3089",
+        "4645",
+        "6655"
+      ],
+      "situational": [
+        "3135",
+        "4646",
+        "3083"
+      ],
+      "note": "Patch 16.23 match data (329,873 games)"
+    },
+    "velkoz": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4645",
+        "3089",
+        "6655"
+      ],
+      "situational": [
+        "3118",
+        "3135",
+        "4646"
+      ],
+      "note": "Patch 16.23 match data (144,525 games)"
+    },
+    "vex": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "4646",
+        "2503"
+      ],
+      "situational": [
+        "3135",
+        "6653",
+        "3157"
+      ],
+      "note": "Patch 16.23 match data (189,935 games)"
+    },
+    "vi": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6676",
+        "3031",
+        "6333",
+        "2517"
+      ],
+      "situational": [
+        "3036",
+        "2501",
+        "3084"
+      ],
+      "note": "Patch 16.23 match data (118,058 games)"
+    },
+    "viego": {
+      "boots": null,
+      "core": [
+        "3036",
+        "3031",
+        "6676",
+        "6333",
+        "2517"
+      ],
+      "situational": [
+        "126697",
+        "3153",
+        "6673"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "viktor": {
+      "boots": null,
+      "core": [
+        "2503",
+        "4645",
+        "3089",
+        "6655",
+        "6653"
+      ],
+      "situational": [
+        "3135",
+        "3100",
+        "4646"
+      ],
+      "note": "Patch 16.23 match data (175,158 games)"
+    },
+    "vladimir": {
+      "boots": null,
+      "core": [
+        "4633",
+        "4629",
+        "3089",
+        "4645",
+        "3083"
+      ],
+      "situational": [
+        "3084",
+        "3135",
+        "2501"
+      ],
+      "note": "Patch 16.23 match data (112,241 games)"
+    },
+    "volibear": {
+      "boots": null,
+      "core": [
+        "3087",
+        "2510",
+        "4633",
+        "3084",
+        "3065"
+      ],
+      "situational": [
+        "4645",
+        "3115",
+        "3089"
+      ],
+      "note": "Patch 16.23 match data (106,149 games)"
+    },
+    "warwick": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3153",
+        "3065",
+        "6333",
+        "3748"
+      ],
+      "situational": [
+        "3091",
+        "2517",
+        "6610"
+      ],
+      "note": "Patch 16.23 match data (51,030 games)"
+    },
+    "xayah": {
+      "boots": null,
+      "core": [
+        "3032",
+        "6675",
+        "3031",
+        "3036",
+        "6676"
+      ],
+      "situational": [
+        "3072",
+        "3153",
+        "3033"
+      ],
+      "note": "Patch 16.23 match data (134,737 games)"
+    },
+    "xerath": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "4628",
+        "2503"
+      ],
+      "situational": [
+        "4646",
+        "3135",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data (456,931 games)"
+    },
+    "xinzhao": {
+      "boots": null,
+      "core": [
+        "3087",
+        "2510",
+        "6333",
+        "3065",
+        "3115"
+      ],
+      "situational": [
+        "4633",
+        "3084",
+        "3089"
+      ],
+      "note": "Patch 16.23 match data (522,504 games)"
+    },
+    "yasuo": {
+      "boots": null,
+      "core": [
+        "3032",
+        "123430",
+        "6333",
+        "3031",
+        "3153"
+      ],
+      "situational": [
+        "3065",
+        "3046",
+        "6665"
+      ],
+      "note": "Patch 16.23 match data (282,890 games)"
+    },
+    "yone": {
+      "boots": null,
+      "core": [
+        "3032",
+        "123430",
+        "6333",
+        "3031",
+        "3153"
+      ],
+      "situational": [
+        "3065",
+        "3072",
+        "3036"
+      ],
+      "note": "Patch 16.23 match data (427,808 games)"
+    },
+    "yorick": {
+      "boots": null,
+      "core": [
+        "3084",
+        "6610",
+        "6662",
+        "3083",
+        "3065"
+      ],
+      "situational": [
+        "3222",
+        "4004",
+        "6617"
+      ],
+      "note": "Patch 16.23 match data (17,096 games)"
+    },
+    "yunara": {
+      "boots": null,
+      "core": [
+        "3032",
+        "3085",
+        "3031",
+        "3036",
+        "3153"
+      ],
+      "situational": [
+        "6672",
+        "3072",
+        "6676"
+      ],
+      "note": "Patch 16.23 match data (364,772 games)"
+    },
+    "yuumi": {
+      "boots": null,
+      "core": [
+        "6617",
+        "6616",
+        "6621",
+        "3504",
+        "3222"
+      ],
+      "situational": [
+        "3107",
+        "3109",
+        "6620"
+      ],
+      "note": "Patch 16.23 match data"
+    },
+    "zaahen": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6333",
+        "2517",
+        "6610",
+        "3161"
+      ],
+      "situational": [
+        "3065",
+        "3084",
+        "2501"
+      ],
+      "note": "Patch 16.23 match data (87,592 games)"
+    },
+    "zac": {
+      "boots": null,
+      "core": [
+        "3084",
+        "3065",
+        "3083",
+        "2502",
+        "6665"
+      ],
+      "situational": [
+        "4633",
+        "6664",
+        "3075"
+      ],
+      "note": "Patch 16.23 match data (39,146 games)"
+    },
+    "zed": {
+      "boots": null,
+      "core": [
+        "126697",
+        "6696",
+        "6699",
+        "2517",
+        "6333"
+      ],
+      "situational": [
+        "3036",
+        "6676",
+        "6694"
+      ],
+      "note": "Patch 16.23 match data (314,584 games)"
+    },
+    "zeri": {
+      "boots": null,
+      "core": [
+        "3032",
+        "3085",
+        "3031",
+        "3036",
+        "3072"
+      ],
+      "situational": [
+        "2512",
+        "3087",
+        "3153"
+      ],
+      "note": "Patch 16.23 match data (134,185 games)"
+    },
+    "ziggs": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4645",
+        "3089",
+        "6655"
+      ],
+      "situational": [
+        "3135",
+        "3118",
+        "4628"
+      ],
+      "note": "Patch 16.23 match data (379,602 games)"
+    },
+    "zilean": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4645",
+        "3089",
+        "6657",
+        "2503"
+      ],
+      "situational": [
+        "4629",
+        "3118",
+        "3119"
+      ],
+      "note": "Patch 16.23 match data (115,161 games)"
+    },
+    "zoe": {
+      "boots": null,
+      "core": [
+        "6655",
+        "4646",
+        "3089",
+        "4645",
+        "3100"
+      ],
+      "situational": [
+        "3135",
+        "4628",
+        "6609"
+      ],
+      "note": "Patch 16.23 match data (23,150 games)"
+    },
+    "zyra": {
+      "boots": null,
+      "core": [
+        "2503",
+        "6653",
+        "4645",
+        "3116",
+        "3089"
+      ],
+      "situational": [
+        "8010",
+        "3165",
+        "3118"
+      ],
+      "note": "Patch 16.23 match data (96,817 games)"
+    }
+  },
   "overrides": [
     {
       "champion_id": "brand",

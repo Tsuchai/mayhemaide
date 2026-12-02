@@ -413,8 +413,10 @@ function renderChampionBuild(build: ChampionBuild | null): void {
   title.textContent = 'Generic Build';
 
   const sourceBadge = document.createElement('span');
-  sourceBadge.className = `build-source-badge${build.isCurated ? ' curated' : ''}`;
-  sourceBadge.textContent = build.isCurated ? 'Curated' : 'Auto';
+  const source = build.source ?? (build.isCurated ? 'curated' : 'auto');
+  sourceBadge.className = `build-source-badge${source === 'curated' ? ' curated' : source === 'empirical' ? ' empirical' : ''}`;
+  sourceBadge.textContent =
+    source === 'curated' ? 'Curated' : source === 'empirical' ? 'Match Data' : 'Auto';
 
   titleGroup.append(title, sourceBadge);
 
@@ -437,14 +439,27 @@ function renderChampionBuild(build: ChampionBuild | null): void {
   coreLabel.textContent = 'Core Build';
 
   const coreRow = document.createElement('div');
-  coreRow.className = 'build-items-row';
+  coreRow.className = 'build-items-row build-path-row';
 
+  const corePathItems: Array<{ item: ItemDefinition; badge?: string }> = [];
   if (build.boots) {
-    coreRow.appendChild(createBuildItemChip(build.boots, 'Boots'));
+    corePathItems.push({ item: build.boots, badge: 'Boots' });
   }
   for (const item of build.core) {
-    coreRow.appendChild(createBuildItemChip(item));
+    corePathItems.push({ item });
   }
+
+  corePathItems.forEach((entry, idx) => {
+    if (idx > 0) {
+      const arrow = document.createElement('span');
+      arrow.className = idx === 3 ? 'build-path-arrow build-path-arrow-break' : 'build-path-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.innerHTML =
+        '<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7.5M6.5 2.5L10 6l-3.5 3.5"/></svg>';
+      coreRow.appendChild(arrow);
+    }
+    coreRow.appendChild(createBuildItemChip(entry.item, entry.badge));
+  });
 
   coreGroup.append(coreLabel, coreRow);
   groupsRow.appendChild(coreGroup);

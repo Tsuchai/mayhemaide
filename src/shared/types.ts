@@ -31,6 +31,7 @@ export interface ChampionBuild {
   championId: string;
   championName: string;
   isCurated: boolean;
+  source?: string;
   boots?: ItemDefinition;
   core: ItemDefinition[];
   situational: ItemDefinition[];

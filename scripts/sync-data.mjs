@@ -1292,6 +1292,172 @@ async function syncAramhexAvailability(rawChampions, rawAugments, patch) {
   }
 }
 
+/**
+ * Sync empirical ordered item builds (boots + ordered 1->2->3 core path + 4->5 core + 3 situational)
+ * from `czgreat/aramhex-data` (`core_builds.json` + `hero_items.json`) into `data/raw/aramhex-builds.json`.
+ */
+async function syncAramhexBuilds(rawChampions, items, patch) {
+  const rawBuildsPath = path.join(RAW_DIR, 'aramhex-builds.json');
+  const fallback = { patch: 'unknown', builds: {} };
+
+  if (OFFLINE || SKIP_ARAMHEX || !rawChampions?.data || !Array.isArray(items)) {
+    return readJsonIfExists(rawBuildsPath, fallback);
+  }
+
+  try {
+    const cleanPatch = String(patch ?? '').replace(/-pbe$/, '');
+    const majorMinor = cleanPatch.split('.').slice(0, 2).join('.');
+    let targetPatch = USE_PBE && majorMinor ? `${majorMinor}-pbe` : majorMinor;
+
+    let coreBuildsByHero = null;
+    let heroItemsByHero = null;
+    try {
+      if (targetPatch) {
+        [coreBuildsByHero, heroItemsByHero] = await Promise.all([
+          fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/core_builds.json`),
+          fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/hero_items.json`)
+        ]);
+      }
+    } catch {
+      const dirs = await fetchJson(ARAMHEX_API_PATCHES_URL);
+      const candidates = (Array.isArray(dirs) ? dirs : [])
+        .map((d) => String(d?.name ?? ''))
+        .filter((name) => /^\d+\.\d+$/.test(name))
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      targetPatch = candidates.at(-1) ?? '';
+      if (!targetPatch) {
+        throw new Error('No valid patch directories found in aramhex-data');
+      }
+      [coreBuildsByHero, heroItemsByHero] = await Promise.all([
+        fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/core_builds.json`),
+        fetchJson(`${ARAMHEX_RAW_BASE}/patches/${targetPatch}/normal/hero_items.json`)
+      ]);
+    }
+
+    const itemById = new Map(items.map((it) => [String(it.id), it]));
+    const isValidBoot = (id) => {
+      const it = itemById.get(String(id));
+      return Boolean(it && it.is_boots && it.is_completed && it.purchasable && it.gold_total >= 900);
+    };
+    const isValidCoreItem = (id) => {
+      const it = itemById.get(String(id));
+      return Boolean(
+        it &&
+          it.is_completed &&
+          !it.is_boots &&
+          !it.is_starter &&
+          it.purchasable &&
+          it.gold_total >= 2000 &&
+          !(it.tags ?? []).some((t) => t === 'consumable' || t === 'trinket')
+      );
+    };
+
+    const scoreItemStat = (stat) => {
+      const games = Number(stat?.games ?? 0);
+      const wr = Number(stat?.win_rate ?? 0.5);
+      const lowSamplePenalty = stat?.low_sample ? -25 : 0;
+      return Math.log10(Math.max(1, games)) * 8 + (wr - 0.5) * 100 + lowSamplePenalty;
+    };
+
+    const scoreCorePath = (entry) => {
+      const games = Number(entry?.games ?? 0);
+      const wr = Number(entry?.win ?? 0.5);
+      const pick = Number(entry?.pick ?? 0);
+      return pick * 120 + Math.log10(Math.max(1, games)) * 6 + (wr - 0.5) * 80;
+    };
+
+    const champSlugByHeroId = new Map();
+    for (const champ of Object.values(rawChampions.data)) {
+      if (champ?.key) {
+        champSlugByHeroId.set(String(champ.key), slugify(champ.id || champ.name));
+      }
+    }
+
+    const builds = {};
+    for (const [heroId, champSlug] of [...champSlugByHeroId.entries()].sort((a, b) =>
+      a[1].localeCompare(b[1])
+    )) {
+      const heroItems = heroItemsByHero?.[heroId] ?? {};
+      const corePaths = Array.isArray(coreBuildsByHero?.[heroId]) ? coreBuildsByHero[heroId] : [];
+
+      // 1. Best boots from hero_items.json
+      const bootCandidates = Object.entries(heroItems)
+        .filter(([id, stat]) => isValidBoot(id) && Number(stat?.games ?? 0) > 0)
+        .sort((a, b) => scoreItemStat(b[1]) - scoreItemStat(a[1]));
+      const boots = bootCandidates[0]?.[0] ?? null;
+
+      // 2. Best ordered 3-item core path from core_builds.json
+      const validPaths = corePaths
+        .filter(
+          (p) =>
+            p?.ordered &&
+            Array.isArray(p.items) &&
+            p.items.length >= 3 &&
+            p.items.slice(0, 3).every((id) => isValidCoreItem(id))
+        )
+        .sort((a, b) => scoreCorePath(b) - scoreCorePath(a));
+
+      const core = [];
+      const usedNames = new Set();
+      const pushUnique = (id, target) => {
+        const it = itemById.get(String(id));
+        if (!it) return false;
+        const nameKey = slugify(it.name);
+        if (usedNames.has(nameKey)) return false;
+        usedNames.add(nameKey);
+        target.push(String(id));
+        return true;
+      };
+
+      const topPath = validPaths[0] ?? null;
+      if (topPath) {
+        for (const id of topPath.items.slice(0, 3)) {
+          pushUnique(id, core);
+        }
+      }
+
+      // 3. Fill remaining core slots (up to 5) + 3 situational slots from hero_items.json
+      const itemCandidates = Object.entries(heroItems)
+        .filter(([id, stat]) => isValidCoreItem(id) && Number(stat?.games ?? 0) > 0)
+        .sort((a, b) => scoreItemStat(b[1]) - scoreItemStat(a[1]));
+
+      const situational = [];
+      for (const [id] of itemCandidates) {
+        if (core.length < 5) {
+          pushUnique(id, core);
+        } else if (situational.length < 3) {
+          pushUnique(id, situational);
+        } else {
+          break;
+        }
+      }
+
+      if (boots || core.length > 0) {
+        builds[champSlug] = {
+          boots,
+          core,
+          situational,
+          note: topPath
+            ? `Patch ${targetPatch} match data (${Number(topPath.games ?? 0).toLocaleString()} games)`
+            : `Patch ${targetPatch} match data`
+        };
+      }
+    }
+
+    const payload = { patch: targetPatch, builds };
+    await fs.writeFile(rawBuildsPath, JSON.stringify(payload, null, 2));
+    console.log(
+      `[sync-data] Updated data/raw/aramhex-builds.json from patch ${targetPatch} (${Object.keys(builds).length} champions).`
+    );
+    return payload;
+  } catch (err) {
+    console.warn(
+      `[sync-data] Empirical builds sync skipped (${err.message}); using local data/raw/aramhex-builds.json.`
+    );
+    return readJsonIfExists(rawBuildsPath, fallback);
+  }
+}
+
 async function syncCdragonItemTooltips(rawItems) {
   const cachePath = path.join(RAW_DIR, 'item-tooltips.json');
   if (OFFLINE || !rawItems?.data) {
@@ -1831,6 +1997,7 @@ async function main() {
   );
   const augments = buildAugments(rawAugments, curatedAugments, availabilityMatrix, iconTasks);
   const items = buildItems(rawItems, rawItemTooltips, curatedItems, patch, iconTasks);
+  const empiricalBuildsData = await syncAramhexBuilds(rawChampions, items, patch);
   const availableIcons = await syncIcons(iconTasks);
 
   for (const champ of champions) {
@@ -1874,13 +2041,14 @@ async function main() {
     augments,
     items,
     builds,
+    empirical_builds: empiricalBuildsData.builds ?? {},
     overrides,
     stats: empiricalStats.stats ?? {}
   };
 
   await fs.writeFile(BUNDLE_PATH, JSON.stringify(bundle, null, 2));
   console.log(
-    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${items.length} items, ${Object.keys(builds).length} curated builds, ${overrides.length} overrides)`
+    `[sync-data] Wrote data/bundle.json (${champions.length} champions, ${augments.length} augments, ${items.length} items, ${Object.keys(builds).length} curated builds, ${Object.keys(bundle.empirical_builds).length} empirical builds, ${overrides.length} overrides)`
   );
 }
 

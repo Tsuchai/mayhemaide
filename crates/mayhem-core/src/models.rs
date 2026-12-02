@@ -124,8 +124,10 @@ pub struct ItemDefinition {
 pub struct ChampionBuild {
     pub champion_id: String,
     pub champion_name: String,
-    /// True when sourced from curated overrides, false when auto-generated from tags.
+    /// True when sourced from curated overrides, false when empirical or auto-generated.
     pub is_curated: bool,
+    /// Build provenance: "curated", "empirical" (match data), or "auto" (tag heuristic).
+    pub source: String,
     pub boots: Option<ItemDefinition>,
     /// 5 core completed items (combined with boots = 6-slot build).
     pub core: Vec<ItemDefinition>,

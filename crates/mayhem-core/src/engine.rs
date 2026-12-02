@@ -19,6 +19,8 @@ struct DataBundle {
     #[serde(default)]
     builds: HashMap<String, CuratedBuild>,
     #[serde(default)]
+    empirical_builds: HashMap<String, CuratedBuild>,
+    #[serde(default)]
     overrides: Vec<AugmentOverride>,
     #[serde(default)]
     stats: HashMap<String, ChampionStats>,
@@ -382,41 +384,75 @@ pub fn recommend_build_for_champion(champion_name: &str) -> ChampionBuild {
         .map(|item| (item.id.as_str(), item))
         .collect();
 
+    let best_auto_boots = || -> Option<ItemDefinition> {
+        let mut boot_candidates: Vec<(&ItemDefinition, f64)> = bundle
+            .items
+            .iter()
+            .filter(|item| {
+                item.is_boots && item.is_completed && item.purchasable && item.gold_total >= 900
+            })
+            .map(|item| (item, score_boots_for_champion(item, champ)))
+            .collect();
+
+        boot_candidates.sort_by(|a, b| {
+            b.1.total_cmp(&a.1)
+                .then_with(|| b.0.gold_total.cmp(&a.0.gold_total))
+                .then_with(|| a.0.name.cmp(&b.0.name))
+        });
+        boot_candidates.first().map(|(item, _)| (*item).clone())
+    };
+
+    let resolve_precomputed =
+        |entry: &CuratedBuild, is_curated: bool, source: &str| -> ChampionBuild {
+            let boots = entry
+                .boots
+                .as_deref()
+                .and_then(|id| item_by_id.get(id).copied().cloned())
+                .or_else(|| if is_curated { None } else { best_auto_boots() });
+            let core: Vec<ItemDefinition> = entry
+                .core
+                .iter()
+                .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
+                .take(5)
+                .collect();
+            let situational: Vec<ItemDefinition> = entry
+                .situational
+                .iter()
+                .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
+                .take(3)
+                .collect();
+            let total_gold = boots.as_ref().map_or(0, |b| b.gold_total)
+                + core.iter().map(|i| i.gold_total).sum::<u32>();
+
+            ChampionBuild {
+                champion_id: champion_id.clone(),
+                champion_name: champion_display.clone(),
+                is_curated,
+                source: source.to_string(),
+                boots,
+                core,
+                situational,
+                total_gold,
+                note: entry.note.clone(),
+            }
+        };
+
     // 1. Check curated override first.
     if let Some((_, curated)) = bundle
         .builds
         .iter()
         .find(|(k, _)| normalize(k) == normalize(&champion_id))
     {
-        let boots = curated
-            .boots
-            .as_deref()
-            .and_then(|id| item_by_id.get(id).copied().cloned());
-        let core: Vec<ItemDefinition> = curated
-            .core
-            .iter()
-            .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
-            .take(5)
-            .collect();
-        let situational: Vec<ItemDefinition> = curated
-            .situational
-            .iter()
-            .filter_map(|id| item_by_id.get(id.as_str()).copied().cloned())
-            .take(3)
-            .collect();
-        let total_gold = boots.as_ref().map_or(0, |b| b.gold_total)
-            + core.iter().map(|i| i.gold_total).sum::<u32>();
+        return resolve_precomputed(curated, true, "curated");
+    }
 
-        return ChampionBuild {
-            champion_id,
-            champion_name: champion_display,
-            is_curated: true,
-            boots,
-            core,
-            situational,
-            total_gold,
-            note: curated.note.clone(),
-        };
+    // 2. Check empirical match-data build path (ordered 1->2->3 core + 4->5 + situational).
+    if let Some((_, empirical)) = bundle
+        .empirical_builds
+        .iter()
+        .find(|(k, _)| normalize(k) == normalize(&champion_id))
+    {
+        return resolve_precomputed(empirical, false, "empirical");
     }
 
     // 2. Auto-generate generic build from champion & item tags.
@@ -480,6 +516,7 @@ pub fn recommend_build_for_champion(champion_name: &str) -> ChampionBuild {
         champion_id,
         champion_name: champion_display,
         is_curated: false,
+        source: "auto".to_string(),
         boots,
         core,
         situational,
