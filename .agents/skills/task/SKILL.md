@@ -30,13 +30,13 @@ Before editing code, inspect the relevant files and classify the task into one o
 ## 2. TDD Build (Tests First / Verified)
 Every task—regardless of level—must include automated verification:
 1. **Write or update tests first** (Red → Green → Refactor):
-   - **Rust core (`crates/mayhem-core`):** Add unit tests in `engine.rs` (or the relevant module) covering the new behavior and edge cases.
+   - **Rust core (`rust/mayhem-core`):** Add unit tests in `engine.rs` (or the relevant module) covering the new behavior and edge cases.
    - **TypeScript / scripts:** Add or run targeted verification scripts/checks where applicable.
 2. **Implement the minimal clean change** respecting `AGENTS.md` architecture boundaries (Main / Preload / Renderer / Rust Core).
 3. **Run verification:**
    ```powershell
-   cargo test --manifest-path crates/mayhem-core/Cargo.toml
-   cargo clippy --manifest-path crates/mayhem-core/Cargo.toml -- -D warnings
+   cargo test --manifest-path rust/Cargo.toml
+   cargo clippy --manifest-path rust/Cargo.toml -- -D warnings
    npm run build:ts
    ```
    *(If Rust code changed and Electron isn't locking the `.node` file, also run `npm run build:native`.)*

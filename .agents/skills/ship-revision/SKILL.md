@@ -11,8 +11,8 @@ Use this workflow when a code revision looks good and is ready to commit and pus
 Run all quality checks before staging anything:
 1. **Rust tests & linter:**
    ```powershell
-   cargo test --manifest-path crates/mayhem-core/Cargo.toml
-   cargo clippy --manifest-path crates/mayhem-core/Cargo.toml -- -D warnings
+   cargo test --manifest-path rust/Cargo.toml
+   cargo clippy --manifest-path rust/Cargo.toml -- -D warnings
    ```
 2. **TypeScript & assets build:**
    ```powershell

@@ -1,0 +1,17 @@
+[package]
+name = "mayhem-napi"
+version = "0.1.0"
+edition = "2021"
+description = "Node-API (napi-rs) bindings for mayhem-core"
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+
+[dependencies]
+mayhem-core = { path = "../mayhem-core" }
+napi = { version = "2", default-features = false, features = ["napi8", "serde-json"] }
+napi-derive = "2"
+
+[build-dependencies]
+napi-build = "2"

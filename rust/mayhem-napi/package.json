@@ -1,5 +1,5 @@
 {
-  "name": "mayhem-core",
+  "name": "mayhem-napi",
   "version": "0.1.0",
   "private": true,
   "main": "index.js",
@@ -12,7 +12,7 @@
     "@napi-rs/cli": "^2.18.4"
   },
   "napi": {
-    "name": "mayhem-core",
+    "name": "mayhem-napi",
     "triples": {
       "defaults": false,
       "additional": [

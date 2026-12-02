@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/mayhem-core"]
+members = ["mayhem-core", "mayhem-napi"]
 
 [profile.release]
 lto = true

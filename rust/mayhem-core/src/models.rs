@@ -1,9 +1,7 @@
-use napi_derive::napi;
 use serde::{Deserialize, Serialize};
 
 /// Augment rarity tier in ARAM: Mayhem.
-#[napi(string_enum)]
-#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AugmentTier {
     Silver,
     Gold,
@@ -11,8 +9,7 @@ pub enum AugmentTier {
 }
 
 /// Filter for champion augment availability.
-#[napi(string_enum)]
-#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum AvailabilityFilter {
     Available,
     Unavailable,
@@ -21,7 +18,6 @@ pub enum AvailabilityFilter {
 }
 
 /// Static definition of an augment in the curated dataset.
-#[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AugmentDefinition {
     pub id: String,
@@ -37,7 +33,6 @@ pub struct AugmentDefinition {
 }
 
 /// Curated champion profile describing preferred synergy tags and capabilities.
-#[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChampionProfile {
     pub id: String,
@@ -51,7 +46,6 @@ pub struct ChampionProfile {
 }
 
 /// Scored augment recommendation returned to the Electron UI.
-#[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AugmentRecommendation {
     pub id: String,
@@ -72,7 +66,6 @@ pub struct AugmentRecommendation {
 }
 
 /// Normalized snapshot parsed from Riot's local Live Client Data API or Overwolf GEP.
-#[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LiveMatchSnapshot {
     pub champion_name: String,
@@ -84,7 +77,6 @@ pub struct LiveMatchSnapshot {
 }
 
 /// Static definition of a League item available in ARAM: Mayhem.
-#[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ItemDefinition {
     /// Riot DDragon numeric item ID as a string (e.g. "3089") or curated slug.
@@ -119,7 +111,6 @@ pub struct ItemDefinition {
 }
 
 /// Generic recommended item build for a champion in ARAM: Mayhem.
-#[napi(object)]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ChampionBuild {
     pub champion_id: String,

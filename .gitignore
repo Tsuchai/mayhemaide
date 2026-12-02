@@ -1,14 +1,17 @@
 # Dependencies
 node_modules/
-crates/*/node_modules/
+app/node_modules/
+rust/*/node_modules/
 
 # Build outputs
 dist/
+app/dist/
 target/
+rust/target/
 *.node
-crates/mayhem-core/index.js
-crates/mayhem-core/index.d.ts
-crates/mayhem-core/npm/
+rust/mayhem-napi/index.js
+rust/mayhem-napi/index.d.ts
+rust/mayhem-napi/npm/
 
 # Overwolf / Electron packaging
 release/

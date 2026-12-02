@@ -33,19 +33,19 @@ Preventing account bans and staying 100% compliant with Riot Vanguard and Riot's
 
 ### Stack
 - **Shell & Overlay Runtime:** `@overwolf/ow-electron` (TypeScript, Chromium/Electron main + preload + renderer)
-- **Native Core:** Rust (`crates/mayhem-core`) compiled to a Node native addon (`.node`) via **`napi-rs`**
+- **Native Core:** Rust (`rust/mayhem-core`) compiled to a Node native addon (`.node`) via **`napi-rs`**
 - **Data Sources:** Overwolf GEP (`gep` package, Game ID `5426`), local Live Client Data API, curated JSON/SQLite augment database
 
 ### Process Separation Rules
-1. **Electron Main Process (`src/main/`)**
+1. **Electron Main Process (`app/src/main/`)**
    - Owns Overwolf package lifecycle (`overlay`, `gep`), window management, hotkeys, and loading the Rust `napi-rs` addon.
    - Only process allowed to call Rust native functions or talk to local HTTP endpoints (`127.0.0.1:2999` / LCU).
-2. **Preload Script (`src/preload/`)**
+2. **Preload Script (`app/src/preload/`)**
    - Must enforce `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true` (or strict preload-only IPC).
    - Expose a minimal, typed `window.mayhemApi` surface via `contextBridge`.
-3. **Renderer UI (`src/renderer/`)**
+3. **Renderer UI (`app/src/renderer/`)**
    - Pure HTML/CSS/TS (or framework of choice later). Zero direct Node.js, filesystem, or native addon access.
-4. **Rust Native Core (`crates/mayhem-core/`)**
+4. **Rust Native Core (`rust/mayhem-core/`)**
    - Owns all domain logic: champion/augment models, synergy scoring, build/augment filtering, Live Client Data JSON parsing, and local state transitions.
    - Must remain pure, deterministic, and unit-tested (`cargo test`) with **zero** OS process injection, window hooking, or unsafe memory tricks.
 
@@ -85,6 +85,6 @@ ARAM: Mayhem combines ARAM's fast pace with Arena-style **Augments**, creating c
 
 ## 4. Coding & Repo Conventions
 - **Open-Source Safety:** Never commit API keys, `.env`, or Overwolf developer credentials (`OW_CLI_EMAIL`, `OW_CLI_API_KEY`).
-- **Rust Quality:** Run `cargo test` and `cargo clippy` on `crates/mayhem-core` for every change to core scoring/parsing logic.
-- **TypeScript Quality:** Keep IPC channels strongly typed in `src/shared/types.ts`.
-- **Modularity:** Keep Overwolf-specific calls isolated in `src/main/overwolf-bridge.ts` so business logic stays testable without launching League.
+- **Rust Quality:** Run `cargo test` and `cargo clippy` on `rust/mayhem-core` for every change to core scoring/parsing logic.
+- **TypeScript Quality:** Keep IPC channels strongly typed in `app/src/shared/types.ts`.
+- **Modularity:** Keep Overwolf-specific calls isolated in `app/src/main/overwolf-bridge.ts` so business logic stays testable without launching League.

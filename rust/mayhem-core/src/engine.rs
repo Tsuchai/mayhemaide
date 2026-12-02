@@ -110,9 +110,11 @@ fn embedded_bundle() -> &'static DataBundle {
 /// falling back to the compile-time embedded bundle if missing or invalid.
 fn load_bundle() -> Cow<'static, DataBundle> {
     if cfg!(debug_assertions) {
-        if let Ok(raw) = std::fs::read_to_string("data/bundle.json") {
-            if let Ok(parsed) = serde_json::from_str::<DataBundle>(&raw) {
-                return Cow::Owned(parsed);
+        for candidate in ["data/bundle.json", "../data/bundle.json"] {
+            if let Ok(raw) = std::fs::read_to_string(candidate) {
+                if let Ok(parsed) = serde_json::from_str::<DataBundle>(&raw) {
+                    return Cow::Owned(parsed);
+                }
             }
         }
     }

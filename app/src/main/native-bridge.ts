@@ -31,7 +31,7 @@ export class NativeBridge {
 
   private tryLoad(): void {
     try {
-      const addonPath = path.resolve(__dirname, '..', '..', 'crates', 'mayhem-core');
+      const addonPath = path.resolve(__dirname, '..', '..', '..', 'rust', 'mayhem-napi');
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       this.core = require(addonPath) as MayhemCoreModule;
       this.loadError = null;

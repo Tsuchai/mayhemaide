@@ -8,10 +8,10 @@ A compliant, open-source in-game overlay for **League of Legends — ARAM: Mayhe
 
 ## Architecture
 
-- **`src/main/`** — Electron + `@overwolf/ow-electron` main process (lifecycle, overlay window injection, GEP listeners, IPC handlers).
-- **`src/preload/`** — Locked-down `contextBridge` preload script (`contextIsolation: true`, `nodeIntegration: false`).
-- **`src/renderer/`** — Desktop companion view (`desktop/`) and in-game HUD overlay (`overlay/`).
-- **`crates/mayhem-core/`** — Rust `napi-rs` native addon providing champion/augment data models, synergy scoring, and Live Client Data parsing.
+- **`app/src/main/`** — Electron + `@overwolf/ow-electron` main process (lifecycle, overlay window injection, GEP listeners, IPC handlers).
+- **`app/src/preload/`** — Locked-down `contextBridge` preload script (`contextIsolation: true`, `nodeIntegration: false`).
+- **`app/src/renderer/`** — Desktop companion view (`desktop/`) and in-game HUD overlay (`overlay/`).
+- **`rust/mayhem-core/`** — Rust `napi-rs` native addon providing champion/augment data models, synergy scoring, and Live Client Data parsing.
 - **`AGENTS.md`** — High-level rules, anti-ban/Vanguard compliance policy, and MVP PRD.
 
 ---
@@ -31,7 +31,7 @@ A compliant, open-source in-game overlay for **League of Legends — ARAM: Mayhe
    npm install
    ```
 
-2. **Build the Rust native addon (`crates/mayhem-core`):**
+2. **Build the Rust native addon (`rust/mayhem-core`):**
    ```powershell
    npm run build:native
    ```
@@ -66,12 +66,12 @@ A compliant, open-source in-game overlay for **League of Legends — ARAM: Mayhe
 | --- | --- | --- |
 | New League patch / icons / `data/curated/*.json` | `npm run sync:data` | Fetches DDragon/CDragon data, downloads missing icons to `assets/icons/`, and rebuilds `data/bundle.json`. |
 | `data/curated/*.json` (no internet) | `npm run sync:data:offline` | Rebuilds `data/bundle.json` from cached `data/raw/*.json` without network calls. |
-| `src/` (TypeScript, HTML, CSS) | `npm run build:ts` | Compiles main/preload/renderer TS and copies HTML/CSS/icons to `dist/renderer/`. |
-| `crates/mayhem-core/` (Rust) | `npm run build:native` | Recompiles the `.node` native addon *(close the running app first on Windows to avoid `EPERM` lock)*. |
+| `app/src/` (TypeScript, HTML, CSS) | `npm run build:ts` | Compiles main/preload/renderer TS and copies HTML/CSS/icons to `app/dist/renderer/`. |
+| `rust/mayhem-core/` (Rust) | `npm run build:native` | Recompiles the `.node` native addon *(close the running app first on Windows to avoid `EPERM` lock)*. |
 | Both Rust + TypeScript | `npm run build` | Runs `build:native` followed by `build:ts`. |
-| Iterating on `src/` or `data/curated/` | `npm run dev` | Watches `src/` and `data/curated/` and auto-runs `build:ts` / `sync:data:offline` on save. |
-| Before committing Rust changes | `cargo test --manifest-path crates/mayhem-core/Cargo.toml` | Runs Rust unit tests (scoring, filtering, Live Client parsing). |
-| Before committing Rust changes | `cargo clippy --manifest-path crates/mayhem-core/Cargo.toml -- -D warnings` | Runs Rust linter with warnings as errors. |
+| Iterating on `app/src/` or `data/curated/` | `npm run dev` | Watches `app/src/` and `data/curated/` and auto-runs `build:ts` / `sync:data:offline` on save. |
+| Before committing Rust changes | `npm run test:rust` | Runs Rust unit tests (scoring, filtering, Live Client parsing). |
+| Before committing Rust changes | `npm run clippy` | Runs Rust linter with warnings as errors. |
 
 ---
 

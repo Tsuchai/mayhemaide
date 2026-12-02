@@ -16,7 +16,7 @@ for (const [srcRel, destRel] of assetPairs) {
   cpSync(resolve(root, srcRel), dest);
 }
 
-const iconsSrc = resolve(root, 'assets/icons');
+const iconsSrc = resolve(root, '..', 'assets/icons');
 if (existsSync(iconsSrc)) {
   const iconsDest = resolve(root, 'dist/renderer/assets/icons');
   mkdirSync(dirname(iconsDest), { recursive: true });

@@ -62,11 +62,18 @@ dependencies = [
 name = "mayhem-core"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mayhem-napi"
+version = "0.1.0"
+dependencies = [
+ "mayhem-core",
  "napi",
  "napi-build",
  "napi-derive",
- "serde",
- "serde_json",
 ]
 
 [[package]]
