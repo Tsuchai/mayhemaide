@@ -45,7 +45,7 @@ pub struct ChampionProfile {
     pub capabilities: Vec<String>,
 }
 
-/// Scored augment recommendation returned to the Electron UI.
+/// Scored augment recommendation returned to the web or desktop/overlay UI.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AugmentRecommendation {
     pub id: String,

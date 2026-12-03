@@ -1,6 +1,6 @@
 # AGENTS.md — Mayhem Aide
 
-High-level engineering rules, Riot/Vanguard compliance guardrails, architecture boundaries, and MVP/PRD specification for **Mayhem Aide** (an ARAM: Mayhem overlay built on `@overwolf/ow-electron` + Rust via `napi-rs`).
+High-level engineering rules, Riot/Vanguard compliance guardrails, architecture boundaries, and dual-track product specification for **Mayhem Aide** — an ARAM: Mayhem companion shipping **Web-First** (`web/` + Rust/WebAssembly via `wasm-bindgen`) alongside an **In-Game Overlay & Desktop App** (`app/` on `@overwolf/ow-electron` + Rust via `napi-rs`).
 
 > **Note:** Treat this document as the source of truth for any contributor or AI coding agent working in this repository. Do not violate Section 1 or Section 2 under any circumstances.
 
@@ -8,83 +8,95 @@ High-level engineering rules, Riot/Vanguard compliance guardrails, architecture 
 
 ## 1. Anti-Ban & Riot Games Compliance Rules (NON-NEGOTIABLE)
 
-Preventing account bans and staying 100% compliant with Riot Vanguard and Riot's Third-Party Application Policies is the highest priority of this project.
+Preventing account bans and staying 100% compliant with Riot Vanguard and Riot's Third-Party Application Policies across both the Web App and the Overwolf Overlay is the highest priority of this project.
 
 ### Strictly Forbidden
-- **NO Memory Reading or Process Injection:** Never read, scan, or write League of Legends process memory (`League of Legends.exe`, `LeagueClientUx.exe`), and never write custom DirectX/DXGI/OpenGL hooks or DLL injectors. All overlay rendering MUST go through `@overwolf/ow-electron` (`packages.overlay`).
+- **NO Memory Reading or Process Injection:** Never read, scan, or write League of Legends process memory (`League of Legends.exe`, `LeagueClientUx.exe`), and never write custom DirectX/DXGI/OpenGL hooks or DLL injectors. All in-game overlay rendering MUST go through `@overwolf/ow-electron` (`packages.overlay`).
 - **NO Gameplay Automation:** Never simulate mouse clicks, keystrokes, auto-accept queue, auto-pick champions/augments, auto-buy items, or auto-cast abilities.
 - **NO Hidden Information or Cooldown Tracking:** Never track or display enemy ability cooldowns, summoner spell timers, ultimate timers, or fog-of-war / hidden state data.
 - **NO Live Tactical Callouts:** Never emit real-time combat instructions or power-spike alerts (e.g., *"Enemy hit level 6"*, *"Engage now"*).
 - **NO Champ Select De-anonymization:** Never attempt to unmask anonymized teammates (`Ally 1`, `Ally 2`, etc.) where Riot enforces lobby anonymity.
+- **NO Unauthorized SGP / Client Scraping:** Never scrape undocumented Riot Service Gateway (`*.pp.sgp.pvp.net`) endpoints or extract League Client entitlement tokens to crawl match histories for either the web app or desktop app.
 - **NO Unapproved Local Probing Outside Official Surfaces:** Only consume:
-  1. Overwolf Game Events Provider (`packages.gep` for Game ID `5426`).
-  2. Riot's documented local Live Client Data API (`https://127.0.0.1:2999/liveclientdata/*`).
-  3. Riot's local LCU API (strictly read-only for local champion select / end-of-game state, never modifying game client behavior).
-  4. Static/curated or user-consented aggregate augment datasets.
+  1. Overwolf Game Events Provider (`packages.gep` for Game ID `5426`, desktop/overlay target only).
+  2. Riot's documented local Live Client Data API (`https://127.0.0.1:2999/liveclientdata/*`, desktop/overlay target only).
+  3. Riot's local LCU API (strictly read-only for local champion select / end-of-game state in the desktop target, never modifying game client behavior).
+  4. Static Data Dragon / CommunityDragon assets and curated or user-consented aggregate datasets (respecting third-party dataset licenses such as `CC BY-NC 4.0`).
 
 ### Required Compliance & UX Standards
-- **Non-Endorsement Disclaimer:** Display Riot Games' standard non-endorsement notice in the desktop app and about/settings screen (*"Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties..."*).
-- **Non-Intrusive Overlay:** In-game HUD must be toggleable via hotkey, support click-through/passthrough when not interacted with, and never flash or steal input focus during active gameplay.
-- **Riot Developer Portal Approval:** Before any public release, register and obtain formal Riot Games Third-Party App approval (required even without public Riot REST API usage) and pass Overwolf Appstore review.
+- **Non-Endorsement Disclaimer:** Display Riot Games' standard non-endorsement notice in **both** the public Web App footer and the desktop app / settings screen (*"Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties..."*).
+- **Non-Intrusive Overlay (`app/`):** In-game HUD must be toggleable via hotkey, support click-through/passthrough when not interacted with, and never flash or steal input focus during active gameplay.
+- **Release & Approval Gates (Web vs. Overlay):**
+  - **Public Web App (`web/`):** Pure static client-side tool consuming Data Dragon / CommunityDragon static data and curated rules (zero Riot REST API keys, zero local game-client probing). Can release publicly under Riot's *Legal Jibber Jabber* policy while desktop app approval is pending, provided the disclaimer is visible, dataset attribution/licensing is honored, and raw global empirical `Win Rate %` is kept disabled so the shared `Mayhem Aide` brand/domain stays compliant during Riot review.
+  - **Desktop & In-Game Overlay (`app/`):** Before any public desktop binary release, register and obtain formal Riot Games Third-Party App approval on the Riot Developer Portal (required even without public Riot REST API usage) and pass Overwolf Appstore review.
 
 ---
 
 ## 2. Tech Stack & Architecture Boundaries
 
 ### Stack
-- **Shell & Overlay Runtime:** `@overwolf/ow-electron` (TypeScript, Chromium/Electron main + preload + renderer)
-- **Native Core:** Rust (`rust/mayhem-core`) compiled to a Node native addon (`.node`) via **`napi-rs`**
-- **Data Sources:** Overwolf GEP (`gep` package, Game ID `5426`), local Live Client Data API, curated JSON/SQLite augment database
+- **Shared Domain Core:** Pure Rust (`rust/mayhem-core`) + compiled `data/bundle.json` & `assets/icons/` generated by `scripts/sync-data.mjs`
+- **Web App Runtime (Primary Release Target):** Vite + Vanilla TypeScript (`web/`) + Rust compiled to WebAssembly (`wasm32-unknown-unknown`) via **`wasm-bindgen` / `wasm-pack`** (`rust/mayhem-wasm`)
+- **Shell & Overlay Runtime (Parallel Target):** `@overwolf/ow-electron` (TypeScript, Chromium/Electron main + preload + renderer in `app/`) + Node native addon (`.node`) via **`napi-rs`** (`rust/mayhem-napi`)
+- **Data Sources:** Data Dragon & CommunityDragon (`kiwi` Mayhem data), curated JSON rules (`data/curated/`), and—on desktop only—Overwolf GEP (`5426`) + local Live Client Data API
 
-### Process Separation Rules
-1. **Electron Main Process (`app/src/main/`)**
-   - Owns Overwolf package lifecycle (`overlay`, `gep`), window management, hotkeys, and loading the Rust `napi-rs` addon.
-   - Only process allowed to call Rust native functions or talk to local HTTP endpoints (`127.0.0.1:2999` / LCU).
-2. **Preload Script (`app/src/preload/`)**
+### Process & Target Separation Rules
+1. **Rust Shared Domain Core (`rust/mayhem-core/`)**
+   - Owns all domain logic: champion/augment/item models, synergy scoring, capability pool filtering, build recommendations, and Live Client Data JSON parsing.
+   - Must remain pure, deterministic, `wasm32-unknown-unknown` compatible, and unit-tested (`cargo test`) with **zero** OS process injection, window hooking, or unsafe memory tricks.
+2. **Rust WASM Bindings (`rust/mayhem-wasm/`)**
+   - Thin `wasm-bindgen` + `serde-wasm-bindgen` adapter over `rust/mayhem-core` exporting camelCase DTOs for the browser. Must contain zero OS filesystem or network assumptions.
+3. **Standalone Web App (`web/`)**
+   - Static browser client (`index.html`, `src/`) consuming `mayhem-wasm` and static icon assets. Zero runtime backend required, zero Node.js/Electron runtime dependencies, and no imports from `app/`.
+4. **Rust Native Addon (`rust/mayhem-napi/`) & Electron Main Process (`app/src/main/`)**
+   - `app/src/main/` owns Overwolf package lifecycle (`overlay`, `gep`), window management, hotkeys, and loading the `rust/mayhem-napi` `.node` addon.
+   - Only process allowed to call native `.node` functions or talk to local HTTP endpoints (`127.0.0.1:2999` / LCU).
+5. **Preload Script (`app/src/preload/`)**
    - Must enforce `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true` (or strict preload-only IPC).
    - Expose a minimal, typed `window.mayhemApi` surface via `contextBridge`.
-3. **Renderer UI (`app/src/renderer/`)**
-   - Pure HTML/CSS/TS (or framework of choice later). Zero direct Node.js, filesystem, or native addon access.
-4. **Rust Native Core (`rust/mayhem-core/`)**
-   - Owns all domain logic: champion/augment models, synergy scoring, build/augment filtering, Live Client Data JSON parsing, and local state transitions.
-   - Must remain pure, deterministic, and unit-tested (`cargo test`) with **zero** OS process injection, window hooking, or unsafe memory tricks.
+6. **Electron Renderer UI (`app/src/renderer/`)**
+   - Pure HTML/CSS/TS (`desktop/` and `overlay/`). Zero direct Node.js, filesystem, or native addon access.
 
 ---
 
-## 3. Product Requirements Document (PRD) — MVP
+## 3. Product Requirements Document (PRD) — Dual-Track Strategy
 
 ### Problem Statement
-ARAM: Mayhem combines ARAM's fast pace with Arena-style **Augments**, creating constant mid-match decision overload under a short selection timer. Because Riot does not expose ARAM: Mayhem match history in the public Riot API, major companion apps have poor or missing Mayhem-specific augment guidance.
+ARAM: Mayhem combines ARAM's fast pace with Arena-style **Augments**, creating constant mid-match decision overload under a short selection timer. Because Riot does not expose ARAM: Mayhem match history in the public Riot API, major companion apps have poor or missing Mayhem-specific augment guidance—and formal Riot + Overwolf approval for a desktop overlay can take several months.
 
 ### Target Audience
-- Regular and semi-casual ARAM: Mayhem players who alt-tab to tier lists or guess augment synergies mid-game.
-- Players who play in Exclusive Fullscreen (why `ow-electron` is chosen over a borderless-only overlay).
+- Regular and semi-casual ARAM: Mayhem players looking up champion augment pools, synergies, and item builds between queues or on a second monitor / phone / browser tab mid-game.
+- Players in Exclusive Fullscreen who want an in-game HUD once the `@overwolf/ow-electron` overlay completes Riot & Overwolf review.
 
-### MVP Scope (v0.1)
+### Phase 1 (Primary Focus — v0.1): Public Web App (`web/`)
+1. **Instant Client-Side Champion, Augment & Build Explorer**
+   - Runs `mayhem-core` in-browser via WebAssembly (`< 1ms` filtering/scoring, zero backend server cost or latency).
+   - Displays **Top Augments by Tier** (`Prismatic` / `Gold` / `Silver`), composite synergy grades (`S / A / B / C`), **Generic Item Builds** (Boots + 5 Core + 3 Situational with ARAM-accurate tooltips), and per-champion capability filtering (`Available`, `Events`, `Unavailable`).
+2. **Fast Mid-Match Lookup & Shareability**
+   - Instant **Quick-Search** by augment name or synergy tag (e.g., *On-Hit*, *Burn*, *Crit*, *Heal/Shield*, *Ability Haste*) plus explicit anti-synergy/mechanic warnings.
+   - Shareable champion URLs (`?champ=<id>`) and responsive desktop/second-screen/mobile layout.
+3. **Compliance & Transparency**
+   - Clear Riot Games non-endorsement notice and proper dataset attribution in the web footer.
+
+### Phase 2 (Parallel Track — v0.2): Overwolf Desktop & In-Game Overlay (`app/`)
 1. **Automatic Game Detection & Mode Filtering**
-   - Detect League of Legends (`5426`) via Overwolf `overlay` + `gep`.
-   - Detect current game mode and champion (via GEP `gameMode` / `live_client_data` or `127.0.0.1:2999`).
-   - Gracefully stand down or show minimal status when not in ARAM / ARAM: Mayhem.
+   - Detect League of Legends (`5426`) via Overwolf `overlay` + `gep` and active champion/mode via GEP or `127.0.0.1:2999`, standing down outside ARAM / ARAM: Mayhem.
 2. **In-Game Overlay HUD (Hotkey Toggleable)**
-   - Compact, unobtrusive overlay showing your current champion's **Top Augments by Tier** (Prismatic / Gold / Silver) and **Synergy Tags** (e.g., *On-Hit*, *Burn*, *Crit*, *Heal/Shield*, *Ability Haste*).
-   - Fast **Augment Quick-Search / Filter** when an augment selection round pops up: type 2–3 letters (or filter by tier) to instantly check how a specific augment scores on your champion and what it combos with.
-   - Note anti-synergies / warnings (e.g., *"Does not proc on DoT ticks"* or *"Conflicts with X"*).
+   - Compact, click-through Exclusive-Fullscreen HUD (`Alt+M`) with top augments, compact core build strip, and quick-search.
 3. **Desktop Companion Window**
-   - Status indicator (Overwolf Overlay active, GEP connected, Rust core loaded).
-   - Offline/pre-game Champion & Augment explorer so users can theorycraft between queues.
-   - Clear compliance & privacy notice + Riot legal disclaimer.
+   - Live connection status indicators (Overwolf active, GEP connected, Rust `.node` core loaded) alongside the offline Champion & Augment explorer.
 
-### Out of Scope for MVP (Post-MVP Ideas)
-- Crowdsourced opt-in post-game telemetry backend (to compute real empirical win rates).
+### Out of Scope for Initial Release (Post-MVP Ideas)
+- Crowdsourced opt-in post-game telemetry backend (to compute first-party empirical weights).
 - Multi-archetype Bayesian build pivots & offline-trained Factorization Machine synergy embeddings — see [`docs/ml-and-data-roadmap.md`](./docs/ml-and-data-roadmap.md) for the full technical design, GEP keys, cold-start data roadmap, and compliance matrix.
 - Enemy/ally augment combo summaries (only from visible in-game scoreboard data).
-- Auto-updating remote augment data bundle (CDN JSON with version checks).
+- Remote CDN `bundle.json` hot-loading decoupled from the `.wasm` binary.
 - Monetization / Overwolf `<owadview/>` (strictly opt-in and compliant if ever added).
 
 ---
 
 ## 4. Coding & Repo Conventions
 - **Open-Source Safety:** Never commit API keys, `.env`, or Overwolf developer credentials (`OW_CLI_EMAIL`, `OW_CLI_API_KEY`).
-- **Rust Quality:** Run `cargo test` and `cargo clippy` on `rust/mayhem-core` for every change to core scoring/parsing logic.
-- **TypeScript Quality:** Keep IPC channels strongly typed in `app/src/shared/types.ts`.
+- **Rust & WASM Quality:** Run `cargo test --manifest-path rust/Cargo.toml` and `cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings` on every Rust change, keeping `rust/mayhem-core` compatible with `wasm32-unknown-unknown`.
+- **TypeScript & Web Quality:** Verify web changes with `npm run build:web` (WASM + `web/` typecheck & Vite bundle) and Electron changes with `npm run build:ts`. Keep DTO shapes synchronized across `rust/mayhem-wasm`, `rust/mayhem-napi`, `web/src/types.ts`, and `app/src/shared/types.ts`.
 - **Modularity:** Keep Overwolf-specific calls isolated in `app/src/main/overwolf-bridge.ts` so business logic stays testable without launching League.

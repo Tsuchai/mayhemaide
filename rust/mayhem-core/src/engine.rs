@@ -106,10 +106,10 @@ fn embedded_bundle() -> &'static DataBundle {
     })
 }
 
-/// In debug builds, prefer `data/bundle.json` on disk for instant curated-data iteration,
-/// falling back to the compile-time embedded bundle if missing or invalid.
+/// In debug builds on native targets, prefer `data/bundle.json` on disk for instant
+/// curated-data iteration, falling back to the compile-time embedded bundle if missing or invalid.
 fn load_bundle() -> Cow<'static, DataBundle> {
-    if cfg!(debug_assertions) {
+    if cfg!(all(debug_assertions, not(target_arch = "wasm32"))) {
         for candidate in ["data/bundle.json", "../data/bundle.json"] {
             if let Ok(raw) = std::fs::read_to_string(candidate) {
                 if let Ok(parsed) = serde_json::from_str::<DataBundle>(&raw) {
@@ -536,7 +536,7 @@ fn normalize(value: &str) -> String {
         .collect()
 }
 
-/// Convert a numeric score into a quick-read overlay grade.
+/// Convert a numeric score into a quick-read composite synergy grade.
 fn score_to_grade(score: f64) -> String {
     if score >= 85.0 {
         "S".into()

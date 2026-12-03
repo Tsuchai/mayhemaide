@@ -21,13 +21,13 @@ Design specification and reference notes for evolving **Mayhem Aide** from stati
 
 ---
 
-## 2. "Light ML" Architecture (Offline Training → `< 0.1ms` Rust Inference)
+## 2. "Light ML" Architecture (Offline Training → `< 0.1ms` Rust/WASM Inference)
 
-No Python/ONNX runtime is ever shipped in the Electron app. All learning runs **offline** in a build/pipeline script, exporting `~30 KB` of weights into `data/bundle.json` for pure deterministic math in `crates/mayhem-core`.
+No Python/ONNX runtime is ever shipped in the WebAssembly bundle (`web/`) or Electron app (`app/`). All learning runs **offline** in a build/pipeline script, exporting `~30 KB` of weights into `data/bundle.json` for pure deterministic math in `rust/mayhem-core` (compiled identically to `mayhem-wasm` and `mayhem-napi`).
 
 ### 2.1 Multi-Archetype Champion Profiles & Bayesian Softmax Pivot
 
-Instead of a single flat `preferred_tags: Vec<String>` on `ChampionProfile` (`crates/mayhem-core/src/models.rs`), model each champion with **1–3 Build Archetypes** seeded from CommunityDragon spell scaling ratios (AD, AP, bonus HP, heal/shield, CC, on-hit) and refined via item-build clustering:
+Instead of a single flat `preferred_tags: Vec<String>` on `ChampionProfile` (`rust/mayhem-core/src/models.rs`), model each champion with **1–3 Build Archetypes** seeded from CommunityDragon spell scaling ratios (AD, AP, bonus HP, heal/shield, CC, on-hit) and refined via item-build clustering:
 
 ```json
 {
@@ -106,7 +106,7 @@ Before full FM training (or alongside it when sample counts are small), pool emp
 
 $$\text{Blended}(c, a) = \frac{n_{c,a} \cdot \widehat{\text{WR}}_{c,a} + k \cdot \text{Prior}_{\text{archetype}, a}}{n_{c,a} + k}$$
 
-*(Note: When computing `Win Rate Diff` on raw stats in `crates/mayhem-core/src/engine.rs`, prefer $WR(A) - WR(\neg A)$ shrunk toward `0` when $\neg A$ is tiny, rather than $WR(A) - WR_{\text{all}}$, so 30%+ pick-rate augments aren't compared against themselves.)*
+*(Note: When computing `Win Rate Diff` on raw stats in `rust/mayhem-core/src/engine.rs`, prefer $WR(A) - WR(\neg A)$ shrunk toward `0` when $\neg A$ is tiny, rather than $WR(A) - WR_{\text{all}}$, so 30%+ pick-rate augments aren't compared against themselves.)*
 
 ---
 
@@ -118,14 +118,15 @@ $$\text{Blended}(c, a) = \frac{n_{c,a} \cdot \widehat{\text{WR}}_{c,a} + k \cdot
 - **~25–30 daily active users** (`~1,500+` matches/patch) is enough to fit **Global + Archetype-level weights ($w_i$)**.
 - **~250–300 daily active users** (`~17,500+` deduplicated matches/patch) yields `~1,000` games per champion, making first-party telemetry completely self-sustaining.
 
-### 3.2 `czgreat/aramhex-data` & Overwolf Monetization Catch
-- `github.com/czgreat/aramhex-data` publishes clean `patches/<patch>/normal/{heroes,hero_augments,augments}.json` snapshots mapped by Riot numeric IDs under **`CC BY-NC 4.0` (NonCommercial)**.
-- **Overwolf Appstore Catch:** Overwolf **mandates monetization** (Overwolf Ads `<owadview/>` or Tebex subscriptions) on all public Appstore apps; unmonetized public store apps are rejected. A monetized Overwolf Appstore app is considered **commercial use**, so you **cannot** bundle `CC BY-NC 4.0` win-rate tables in a public Overwolf release unless you:
+### 3.2 `czgreat/aramhex-data` Licensing: Web App vs. Overwolf Appstore Catch
+- `github.com/czgreat/aramhex-data` publishes clean `patches/<patch>/normal/{heroes,hero_augments,augments,core_builds,hero_items}.json` snapshots mapped by Riot numeric IDs under **`CC BY-NC 4.0` (NonCommercial)**.
+- **Public Web App (`web/` — Primary Focus):** A free, ad-free standalone web app qualifies as **NonCommercial** under `CC BY-NC 4.0`, allowing immediate public launch while Riot/Overwolf desktop review is pending—**provided** visible attribution to `czgreat/aramhex-data` (`CC BY-NC 4.0`) is displayed in the site footer/about notice and no commercial ads/subscriptions are placed on the site without explicit permission.
+- **Overwolf Appstore Catch (`app/` — Parallel Track):** Overwolf **mandates monetization** (Overwolf Ads `<owadview/>` or Tebex subscriptions) on all public Appstore apps; unmonetized public store apps are rejected. A monetized Overwolf Appstore app is considered **commercial use**, so you **cannot** bundle `CC BY-NC 4.0` derived tables in a public Overwolf release unless you:
   1. Obtain explicit written permission from `czgreat` (recommended — simple GitHub issue/email request with attribution), **OR**
   2. Use it strictly offline during dev to verify uncopyrightable game-mechanic facts (e.g., validating per-champion `0`-pick `unavailable` pools alongside CommunityDragon `kiwi` capability rules), **OR**
-  3. Run a free, ad-free, non-Overwolf standalone borderless beta on GitHub first (with `CC BY-NC 4.0` attribution) to collect ~250 opt-in users' first-party telemetry, then switch 100% to first-party weights before publishing on Overwolf with ads.
+  3. Ship on the free, ad-free Web App (and/or an ad-free GitHub beta with `CC BY-NC 4.0` attribution) first while building up first-party opt-in telemetry, then switch Overwolf builds 100% to first-party weights before enabling Overwolf ads.
 
-### 3.3 First-Party Opt-In Post-Game Collector (Post-MVP)
+### 3.3 First-Party Opt-In Post-Game Collector (Post-MVP, Desktop Track)
 1. **User Value Hook:** Offer a **Personal ARAM: Mayhem Match History & Champion/Augment Tracker** in the Desktop Companion window (since Riot hides games past the last 20 in-client and blocks OP.GG web profiles).
 2. **Strictly Local End-of-Game Read:** On match completion, read `GET /lol-end-of-game/v1/eog-stats-block` from the local LCU (read-only, 1 request per finished game; **never** query other PUUIDs or SGP endpoints).
 3. **Zero-PII Opt-In Upload:** Only if the user explicitly opts in, strip all player identifiers (`puuid`, `riotId`, `summonerName`) on the client, compute `game_hash = SHA256(platformId + ":" + gameId)` for server-side deduplication (`ON CONFLICT (game_hash) DO NOTHING`), and upload only anonymous participant tuples `{ champion_id, win, augments[], items[] }`.
@@ -134,24 +135,24 @@ $$\text{Blended}(c, a) = \frac{n_{c,a} \cdot \widehat{\text{WR}}_{c,a} + k \cdot
 
 ## 4. Overwolf GEP Scanning & Riot Compliance Reference
 
-### 4.1 Overwolf GEP Runtime & Keys
+### 4.1 Overwolf GEP Runtime & Keys (`app/` Desktop Track)
 - **Distribution Requirement:** Unpacked `ow-electron` runs `packages.gep` and `packages.overlay` locally via whitelisted Dev Mode credentials (`OW_CLI_EMAIL` / `OW_CLI_API_KEY` obtained after submitting an initial concept pitch to Overwolf DevRel). Packaged `.exe` builds disable Dev Mode and **require** Overwolf Console signing (`OW_BUILD_KEY`) + Riot approval for `gep`/`overlay` to load on end-user machines.
-- **Augment GEP Events (`src/main/overwolf-bridge.ts`):**
+- **Augment GEP Events (`app/src/main/overwolf-bridge.ts`):**
   - Under `feature: "augments"`, listen in `gep.on('new-info-update')` for `category === "me"`:
     - `key === "augments"` → Offered augment cards currently on screen (`{"augment_1":{"name":"..."}, ...}`).
     - `key === "picked_augment"` → Locked-in player slots (`{"slot_1":{"name":"..."}, "slot_2":{"name":"..."}, ...}`).
-  - Check `https://game-events-status.overwolf.com/5426_prod.json` (and verify LoL `5426` vs. Arena sub-ID `21556` behavior in live Dev Mode). Always keep manual search / 1-click *"Lock as My Augment"* in the overlay UI as a patch-day fallback when GEP offsets are updating.
+  - Check `https://game-events-status.overwolf.com/5426_prod.json` (and verify LoL `5426` vs. Arena sub-ID `21556` behavior in live Dev Mode). Always keep manual search / 1-click *"Lock as My Augment"* in the UI as a patch-day fallback when GEP offsets are updating.
 
-### 4.2 Feature Compliance Matrix (Riot Developer Portal + Overwolf Review)
+### 4.2 Feature Compliance Matrix (Web App + Riot Developer Portal + Overwolf Review)
 
 Precedents on Overwolf: **LoLTheory** (approved dynamic Top-3 next-item overlay adapting to current items & visible scoreboard), **Mobalytics / Blitz** (approved composite `S / A / B / C` augment grades + synergy badges), and **TFTAcademy** (visual item/comp planner).
 
-| Feature / Metric | In-Game Overlay | Desktop Companion App | Compliance Status & Design Rule |
-| :--- | :--- | :--- | :--- |
-| **Composite Synergy Grade (`S / A / B / C`)** | Yes | Yes | **Safe** — must be a composite model (tags + archetype fit + weights), not a raw 1:1 alias for win rate. |
-| **Evolving Item Build Strip (Top 2–3 options)** | Yes | Yes | **Safe** (LoLTheory precedent) — update quietly in place as augments/items change; never auto-click shop. |
-| **Round 2–4 Augment Synergy Badges & Warnings** | Yes | Yes | **Safe** — frame as build compatibility (`Combos with Heartsteel`, `Unlocks AP Drain`), never `"CLICK THIS CARD"`. |
-| **`Available` / `Unavailable` Champion Filter** | Yes | Yes | **Safe** — objective game-mechanic pool filtering. |
-| **Player's *Own* Personal Win Rates & History** | No | Yes | **Safe** — Riot encourages post-game personal stats reflection. |
-| **Global Empirical `Win Rate %` / `WR Diff`** | **No** | **Avoid** | **High rejection risk** in modes where Riot blocks `match-v5` (second-monitor rule applies to Desktop window too). |
-| **Reactive Toast Alerts on Enemy Purchases/Spikes** | **No** | **No** | **Forbidden** — violates Riot's "no live tactical callouts / power-spike alerts" rule. |
+| Feature / Metric | Public Web App (`web/`) | In-Game Overlay (`app/`) | Desktop Companion (`app/`) | Compliance Status & Design Rule |
+| :--- | :---: | :---: | :---: | :--- |
+| **Composite Synergy Grade (`S / A / B / C`)** | Yes | Yes | Yes | **Safe** — must be a composite model (tags + archetype fit + weights), not a raw 1:1 alias for win rate. |
+| **Generic / Evolving Item Build Strip** | Yes | Yes | Yes | **Safe** (LoLTheory precedent) — update quietly in place as augments/items change; never auto-click shop. |
+| **Round 2–4 Augment Synergy Badges & Warnings** | Yes | Yes | Yes | **Safe** — frame as build compatibility (`Combos with Heartsteel`, `Unlocks AP Drain`), never `"CLICK THIS CARD"`. |
+| **`Available` / `Unavailable` Champion Filter** | Yes | Yes | Yes | **Safe** — objective game-mechanic pool filtering. |
+| **Player's *Own* Personal Win Rates & History** | N/A | No | Yes | **Safe** — Riot encourages post-game personal stats reflection. |
+| **Global Empirical `Win Rate %` / `WR Diff`** | **Avoid** | **No** | **Avoid** | **High rejection risk** in modes where Riot blocks `match-v5` (Riot reviews companion websites sharing the app's brand/domain too). |
+| **Reactive Toast Alerts on Enemy Purchases/Spikes** | **N/A** | **No** | **No** | **Forbidden** — violates Riot's "no live tactical callouts / power-spike alerts" rule. |

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["mayhem-core", "mayhem-napi"]
+members = ["mayhem-core", "mayhem-napi", "mayhem-wasm"]
 
 [profile.release]
 lto = true

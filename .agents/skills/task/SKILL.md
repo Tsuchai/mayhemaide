@@ -30,16 +30,17 @@ Before editing code, inspect the relevant files and classify the task into one o
 ## 2. TDD Build (Tests First / Verified)
 Every task—regardless of level—must include automated verification:
 1. **Write or update tests first** (Red → Green → Refactor):
-   - **Rust core (`rust/mayhem-core`):** Add unit tests in `engine.rs` (or the relevant module) covering the new behavior and edge cases.
-   - **TypeScript / scripts:** Add or run targeted verification scripts/checks where applicable.
-2. **Implement the minimal clean change** respecting `AGENTS.md` architecture boundaries (Main / Preload / Renderer / Rust Core).
+   - **Rust core & bindings (`rust/mayhem-core`, `rust/mayhem-wasm`):** Add unit tests in `engine.rs` (or `mayhem-wasm/src/lib.rs` for DTO wiring) covering the new behavior and edge cases.
+   - **Web / TypeScript / scripts:** Add or run targeted verification scripts/checks where applicable.
+2. **Implement the minimal clean change** respecting `AGENTS.md` architecture boundaries across both **Web (`web/` + `rust/mayhem-wasm`)** and **Desktop/Overlay (`app/` + `rust/mayhem-napi`)** sharing `rust/mayhem-core`.
 3. **Run verification:**
    ```powershell
    cargo test --manifest-path rust/Cargo.toml
-   cargo clippy --manifest-path rust/Cargo.toml -- -D warnings
+   cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+   npm run build:web
    npm run build:ts
    ```
-   *(If Rust code changed and Electron isn't locking the `.node` file, also run `npm run build:native`.)*
+   *(If Rust or `mayhem-napi` code changed and Electron isn't locking the `.node` file, also run `npm run build:native`.)*
 
 If a premise breaks mid-build (e.g., a Level 1 task turns out to require a Level 3 refactor), **stop** and surface the finding instead of silently expanding scope.
 

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mayhem Aide — ARAM: Mayhem Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Mayhem Aide</span>
+          <span class="brand-divider">·</span>
+          <span class="brand-sub">ARAM: Mayhem Explorer</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-strip" id="status-grid">
+            <span class="status-pill" id="pill-engine">Engine: loading...</span>
+            <span class="status-pill" id="pill-pool">Pool: —</span>
+          </div>
+          <button id="share-btn" class="action-btn" type="button" title="Copy direct link to this champion">
+            <span id="share-btn-label">Copy Link</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dual-Column Explorer -->
+      <div id="desktop-body" class="desktop-body">
+        <div class="sidebar-wrap">
+          <aside id="champion-sidebar" class="sidebar" aria-label="Champion Selector">
+            <div class="sidebar-section-label">Champions</div>
+            <input
+              id="champion-input"
+              class="search-box sidebar-search"
+              type="text"
+              placeholder="Filter or type champion..."
+              autocomplete="off"
+            />
+            <nav id="champion-list" class="champion-list" aria-label="Available champions"></nav>
+          </aside>
+
+          <button
+            id="toggle-sidebar-btn"
+            class="sidebar-edge-tab"
+            type="button"
+            aria-expanded="true"
+            aria-controls="champion-sidebar"
+            title="Minimize champions sidebar"
+          >
+            <svg
+              class="sidebar-toggle-icon"
+              width="12"
+              height="12"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 3.5L5.5 8L10 12.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <main class="desktop-main">
+          <section class="champion-header">
+            <div class="champion-heading">
+              <div id="active-champion-icon-slot" class="champion-header-icon-slot hidden"></div>
+              <div class="champion-heading-info">
+                <div class="champion-title-row">
+                  <h1 id="active-champion-name">Brand</h1>
+                </div>
+                <div id="active-champion-tags" class="tag-row"></div>
+              </div>
+            </div>
+
+            <div class="tier-filters" role="group" aria-label="Filter by augment tier">
+              <button class="pill-btn active" type="button" data-tier="">All</button>
+              <button class="pill-btn tier-filter-prismatic" type="button" data-tier="Prismatic">
+                Prismatic
+              </button>
+              <button class="pill-btn tier-filter-gold" type="button" data-tier="Gold">Gold</button>
+              <button class="pill-btn tier-filter-silver" type="button" data-tier="Silver">
+                Silver
+              </button>
+              <button
+                class="pill-btn tier-filter-event"
+                type="button"
+                data-availability="Event"
+                title="Guest of Honor event augments (Pentakill Q/W/E/R ability empowerments)"
+              >
+                Events
+              </button>
+              <button
+                class="pill-btn tier-filter-unavailable"
+                type="button"
+                data-availability="Unavailable"
+                title="Augments disabled or unavailable on this champion"
+              >
+                Unavailable
+              </button>
+            </div>
+          </section>
+
+          <section id="champion-build" class="build-strip hidden" aria-label="Generic Build"></section>
+
+          <section class="search-bar-row">
+            <input
+              id="search-input"
+              class="search-box"
+              type="text"
+              placeholder="Quick-search augments by name or synergy tag (e.g. 'burn', 'on-hit', 'mystic')..."
+              autocomplete="off"
+            />
+            <span id="results-meta" class="results-meta">0 augments</span>
+          </section>
+
+          <section class="results" id="results" aria-live="polite"></section>
+        </main>
+      </div>
+
+      <!-- Required Riot Games Non-Endorsement Disclaimer -->
+      <footer class="disclaimer">
+        Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot
+        Games or anyone officially involved in producing or managing Riot Games properties. Riot
+        Games, and all associated properties are trademarks or registered trademarks of Riot Games,
+        Inc.
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

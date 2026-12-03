@@ -1,11 +1,14 @@
 # Dependencies
 node_modules/
 app/node_modules/
+web/node_modules/
 rust/*/node_modules/
 
 # Build outputs
 dist/
 app/dist/
+web/dist/
+web/src/wasm/
 target/
 rust/target/
 *.node
