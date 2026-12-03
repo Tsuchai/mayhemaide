@@ -1,6 +1,8 @@
 import initWasm, {
   core_version,
+  get_item,
   list_champions,
+  list_items,
   recommend_augments,
   recommend_build
 } from './wasm/mayhem_wasm';
@@ -8,6 +10,7 @@ import type {
   AugmentRecommendation,
   ChampionBuild,
   ChampionProfile,
+  ItemDefinition,
   RecommendRequest
 } from './types';
 
@@ -24,6 +27,24 @@ export async function ensureWasmReady(): Promise<string> {
 export async function listChampions(): Promise<ChampionProfile[]> {
   await ensureWasmReady();
   return list_champions() as ChampionProfile[];
+}
+
+export async function listItems(
+  searchQuery?: string,
+  tagFilter?: string,
+  completedOnly?: boolean
+): Promise<ItemDefinition[]> {
+  await ensureWasmReady();
+  return list_items(
+    searchQuery ?? undefined,
+    tagFilter ?? undefined,
+    completedOnly ?? undefined
+  ) as ItemDefinition[];
+}
+
+export async function getItem(itemId: string): Promise<ItemDefinition | null> {
+  await ensureWasmReady();
+  return (get_item(itemId) as ItemDefinition | null | undefined) ?? null;
 }
 
 export async function recommendAugments(req: RecommendRequest): Promise<AugmentRecommendation[]> {

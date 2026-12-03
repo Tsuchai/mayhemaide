@@ -56,9 +56,13 @@ pub struct AugmentRecommendation {
     pub summary: String,
     pub score: f64,
     pub grade: String,
+    #[serde(default)]
+    pub tags: Vec<String>,
     pub matched_tags: Vec<String>,
     pub warnings: Vec<String>,
     pub available: bool,
+    #[serde(default)]
+    pub is_event: bool,
     pub pick_rate: Option<f64>,
     pub win_rate: Option<f64>,
     pub win_rate_diff: Option<f64>,

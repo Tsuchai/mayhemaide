@@ -47,9 +47,11 @@ export interface AugmentRecommendation {
   summary: string;
   score: number;
   grade: string;
+  tags: string[];
   matchedTags: string[];
   warnings: string[];
   available: boolean;
+  isEvent: boolean;
   pickRate?: number;
   winRate?: number;
   winRateDiff?: number;

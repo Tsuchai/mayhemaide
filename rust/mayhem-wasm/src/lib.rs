@@ -40,9 +40,11 @@ pub struct AugmentRecommendationDto {
     pub summary: String,
     pub score: f64,
     pub grade: String,
+    pub tags: Vec<String>,
     pub matched_tags: Vec<String>,
     pub warnings: Vec<String>,
     pub available: bool,
+    pub is_event: bool,
     pub pick_rate: Option<f64>,
     pub win_rate: Option<f64>,
     pub win_rate_diff: Option<f64>,
@@ -59,9 +61,11 @@ impl From<core::AugmentRecommendation> for AugmentRecommendationDto {
             summary: a.summary,
             score: a.score,
             grade: a.grade,
+            tags: a.tags,
             matched_tags: a.matched_tags,
             warnings: a.warnings,
             available: a.available,
+            is_event: a.is_event,
             pick_rate: a.pick_rate,
             win_rate: a.win_rate,
             win_rate_diff: a.win_rate_diff,
@@ -208,6 +212,31 @@ pub fn recommend_augments(
     to_js(&recs)
 }
 
+/// Return ARAM: Mayhem items from the compiled data bundle, with optional filtering.
+#[wasm_bindgen]
+pub fn list_items(
+    search_query: Option<String>,
+    tag_filter: Option<String>,
+    completed_only: Option<bool>,
+) -> Result<JsValue, JsValue> {
+    let items: Vec<ItemDefinitionDto> = engine::list_items(
+        search_query.as_deref(),
+        tag_filter.as_deref(),
+        completed_only.unwrap_or(false),
+    )
+    .into_iter()
+    .map(Into::into)
+    .collect();
+    to_js(&items)
+}
+
+/// Look up a single ARAM: Mayhem item by ID.
+#[wasm_bindgen]
+pub fn get_item(item_id: String) -> Result<JsValue, JsValue> {
+    let item: Option<ItemDefinitionDto> = engine::get_item_by_id(&item_id).map(Into::into);
+    to_js(&item)
+}
+
 /// Recommend a generic ARAM: Mayhem item build (boots + 5 core + 3 situational) for a champion.
 #[wasm_bindgen]
 pub fn recommend_build(champion_name: String) -> Result<JsValue, JsValue> {
@@ -247,12 +276,15 @@ mod tests {
 
         let first_aug = serde_json::to_value(&augs[0]).expect("serialize augment");
         let aug_obj = first_aug.as_object().expect("augment object");
+        assert!(aug_obj.contains_key("tags"));
         assert!(aug_obj.contains_key("matchedTags"));
+        assert!(aug_obj.contains_key("isEvent"));
         assert!(aug_obj.contains_key("pickRate"));
         assert!(aug_obj.contains_key("winRate"));
         assert!(aug_obj.contains_key("winRateDiff"));
         assert!(aug_obj.contains_key("sampleGames"));
         assert!(!aug_obj.contains_key("matched_tags"));
+        assert!(!aug_obj.contains_key("is_event"));
 
         let build: ChampionBuildDto = engine::recommend_build_for_champion("Brand").into();
         let build_val = serde_json::to_value(&build).expect("serialize build");

@@ -800,9 +800,11 @@ pub fn score_augments_for_champion(
                 summary: aug.summary.clone(),
                 score: clamped,
                 grade: score_to_grade(clamped),
+                tags: aug.tags.clone(),
                 matched_tags,
                 warnings,
                 available,
+                is_event: aug.is_event,
                 pick_rate,
                 win_rate,
                 win_rate_diff,
@@ -811,10 +813,27 @@ pub fn score_augments_for_champion(
         })
         .collect();
 
+    let availability_rank = |rec: &AugmentRecommendation| -> u8 {
+        if availability_filter != AvailabilityFilter::All {
+            return 0;
+        }
+        if rec.available && !rec.is_event {
+            2
+        } else if rec.is_event {
+            1
+        } else {
+            0
+        }
+    };
+
     results.sort_by(|a, b| {
-        b.win_rate
-            .partial_cmp(&a.win_rate)
-            .unwrap_or(std::cmp::Ordering::Equal)
+        availability_rank(b)
+            .cmp(&availability_rank(a))
+            .then_with(|| {
+                b.win_rate
+                    .partial_cmp(&a.win_rate)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            })
             .then_with(|| {
                 b.score
                     .partial_cmp(&a.score)
@@ -1437,5 +1456,99 @@ mod tests {
                 item.summary
             );
         }
+    }
+
+    #[test]
+    fn all_availability_ranks_standard_above_event_above_unavailable() {
+        let garen_all = score_augments_for_champion(
+            "Garen",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::All,
+        );
+        assert!(!garen_all.is_empty());
+
+        let bucket = |rec: &AugmentRecommendation| -> u8 {
+            if rec.available && !rec.is_event {
+                2
+            } else if rec.is_event {
+                1
+            } else {
+                0
+            }
+        };
+
+        for pair in garen_all.windows(2) {
+            assert!(
+                bucket(&pair[0]) >= bucket(&pair[1]),
+                "expected standard available >= event >= unavailable under All filter, got {} (avail={}, event={}) before {} (avail={}, event={})",
+                pair[0].id,
+                pair[0].available,
+                pair[0].is_event,
+                pair[1].id,
+                pair[1].available,
+                pair[1].is_event
+            );
+        }
+
+        // Quick-search fail-safe: searching an event augment ("thrash") or unavailable augment ("overflow")
+        // under `AvailabilityFilter::All` returns it with accurate `is_event` / `available` flags.
+        let thrash = score_augments_for_champion(
+            "Garen",
+            Some("thrash"),
+            None,
+            &[],
+            AvailabilityFilter::All,
+        );
+        assert!(thrash.iter().any(|a| a.id == "thrash" && a.is_event));
+
+        let overflow = score_augments_for_champion(
+            "Garen",
+            Some("overflow"),
+            None,
+            &[],
+            AvailabilityFilter::All,
+        );
+        assert!(overflow.iter().any(|a| a.id == "overflow" && !a.available && !a.is_event));
+    }
+
+    #[test]
+    fn already_picked_tags_boost_compounding_synergy_and_expose_full_tags() {
+        let base_recs = score_augments_for_champion(
+            "Brand",
+            None,
+            None,
+            &[],
+            AvailabilityFilter::Available,
+        );
+        let crit_aug = base_recs
+            .iter()
+            .find(|a| a.tags.iter().any(|t| t == "crit") && a.score < 90.0)
+            .expect("expected at least one non-capped crit-tagged augment on Brand");
+        assert!(
+            !crit_aug.matched_tags.iter().any(|t| t == "crit"),
+            "Brand does not prefer crit by default"
+        );
+
+        let boosted_recs = score_augments_for_champion(
+            "Brand",
+            None,
+            None,
+            &["crit".to_string()],
+            AvailabilityFilter::Available,
+        );
+        let boosted = boosted_recs
+            .iter()
+            .find(|a| a.id == crit_aug.id)
+            .expect("same augment present");
+        assert!(
+            (boosted.score - (crit_aug.score + 8.0)).abs() < 1e-6,
+            "expected +8.0 compounding synergy boost on {}, got {} -> {}",
+            crit_aug.id,
+            crit_aug.score,
+            boosted.score
+        );
+        assert!(boosted.matched_tags.iter().any(|t| t == "crit"));
     }
 }

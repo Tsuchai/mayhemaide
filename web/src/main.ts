@@ -25,14 +25,26 @@ const activeChampionTagsEl = document.getElementById('active-champion-tags')!;
 
 const searchInput = document.getElementById('search-input') as HTMLInputElement;
 const buildStripEl = document.getElementById('champion-build')!;
+const lockedBarEl = document.getElementById('locked-augments-bar')!;
 const resultsMetaEl = document.getElementById('results-meta')!;
 const resultsEl = document.getElementById('results')!;
 const tierButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.tier-filters .pill-btn'));
+
+const MAX_LOCKED_AUGMENTS = 4;
+
+interface LockedAugment {
+  id: string;
+  name: string;
+  tier: AugmentTier;
+  icon: string;
+  tags: string[];
+}
 
 let champions: ChampionProfile[] = [];
 let selectedChampion = 'Brand';
 let selectedTier: AugmentTier | '' = '';
 let selectedAvailability: AvailabilityFilter = 'Available';
+let lockedAugments: LockedAugment[] = [];
 let shareResetTimer: number | undefined;
 
 function normalizeKey(value: string): string {
@@ -51,16 +63,141 @@ function findChampionProfile(query: string): ChampionProfile | undefined {
   return champions.find((c) => normalizeKey(c.id) === key || normalizeKey(c.name) === key);
 }
 
-function syncChampionUrl(championNameOrId: string): void {
+function syncChampionUrl(championNameOrId: string, mode: 'push' | 'replace' = 'replace'): void {
   const profile = findChampionProfile(championNameOrId);
   const paramValue = profile ? profile.id : championNameOrId.trim();
   const url = new URL(window.location.href);
+  const prevValue = url.searchParams.get('champ') ?? '';
   if (paramValue) {
     url.searchParams.set('champ', paramValue);
   } else {
     url.searchParams.delete('champ');
   }
-  window.history.replaceState(null, '', url.toString());
+  if (mode === 'push' && normalizeKey(paramValue) !== normalizeKey(prevValue)) {
+    window.history.pushState(null, '', url.toString());
+  } else {
+    window.history.replaceState(null, '', url.toString());
+  }
+}
+
+function getAlreadyPickedTags(): string[] {
+  const seen = new Set<string>();
+  for (const aug of lockedAugments) {
+    for (const tag of aug.tags) {
+      seen.add(tag);
+    }
+  }
+  return Array.from(seen);
+}
+
+function renderLockedAugmentsBar(): void {
+  lockedBarEl.replaceChildren();
+  if (lockedAugments.length === 0) {
+    lockedBarEl.classList.add('hidden');
+    return;
+  }
+
+  lockedBarEl.classList.remove('hidden');
+
+  const header = document.createElement('div');
+  header.className = 'locked-bar-header';
+
+  const leftInfo = document.createElement('div');
+  leftInfo.className = 'tag-row';
+
+  const title = document.createElement('span');
+  title.className = 'locked-bar-title';
+  title.textContent = `Locked Augments (${lockedAugments.length}/${MAX_LOCKED_AUGMENTS})`;
+
+  const activeTags = getAlreadyPickedTags();
+  const sub = document.createElement('span');
+  sub.className = 'locked-bar-sub';
+  sub.textContent =
+    activeTags.length > 0
+      ? `Boosting synergy tags: ${activeTags.join(', ')}`
+      : 'No compounding synergy tags on locked augments';
+
+  leftInfo.append(title, sub);
+
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'locked-clear-btn';
+  clearBtn.textContent = 'Clear';
+  clearBtn.addEventListener('click', () => {
+    lockedAugments = [];
+    renderLockedAugmentsBar();
+    void refreshRecommendations();
+  });
+
+  header.append(leftInfo, clearBtn);
+
+  const chipsRow = document.createElement('div');
+  chipsRow.className = 'locked-chips-row';
+
+  for (const aug of lockedAugments) {
+    const chip = document.createElement('div');
+    chip.className = 'locked-chip';
+
+    const iconEl = createIconElement(aug.icon, aug.name, 'locked-chip-icon');
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = aug.name;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'locked-chip-remove';
+    removeBtn.setAttribute('aria-label', `Unlock ${aug.name}`);
+    removeBtn.title = `Unlock ${aug.name}`;
+    removeBtn.textContent = '×';
+    removeBtn.addEventListener('click', () => {
+      lockedAugments = lockedAugments.filter((a) => a.id !== aug.id);
+      renderLockedAugmentsBar();
+      void refreshRecommendations();
+    });
+
+    if (iconEl) {
+      chip.append(iconEl, nameSpan, removeBtn);
+    } else {
+      chip.append(nameSpan, removeBtn);
+    }
+    chipsRow.appendChild(chip);
+  }
+
+  lockedBarEl.append(header, chipsRow);
+}
+
+function toggleLockAugment(item: AugmentRecommendation): void {
+  const exists = lockedAugments.some((a) => a.id === item.id);
+  if (exists) {
+    lockedAugments = lockedAugments.filter((a) => a.id !== item.id);
+  } else if (lockedAugments.length < MAX_LOCKED_AUGMENTS) {
+    lockedAugments = [
+      ...lockedAugments,
+      {
+        id: item.id,
+        name: item.name,
+        tier: item.tier,
+        icon: item.icon,
+        tags: item.tags.length > 0 ? item.tags : item.matchedTags
+      }
+    ];
+  } else {
+    return;
+  }
+  renderLockedAugmentsBar();
+  void refreshRecommendations();
+}
+
+function selectChampion(nextChampion: string, historyMode: 'push' | 'replace'): void {
+  const changed = normalizeKey(nextChampion) !== normalizeKey(selectedChampion);
+  selectedChampion = nextChampion;
+  if (changed && lockedAugments.length > 0) {
+    lockedAugments = [];
+    renderLockedAugmentsBar();
+  }
+  syncChampionUrl(nextChampion, historyMode);
+  renderChampionList();
+  renderChampionHeader();
+  void refreshRecommendations();
 }
 
 function renderChampionHeader(): void {
@@ -139,11 +276,7 @@ function renderChampionList(): void {
       btn.append(textWrap);
     }
     btn.addEventListener('click', () => {
-      selectedChampion = champ.name;
-      syncChampionUrl(champ.id);
-      renderChampionList();
-      renderChampionHeader();
-      void refreshRecommendations();
+      selectChampion(champ.name, 'push');
     });
 
     championListEl.appendChild(btn);
@@ -166,10 +299,7 @@ function renderChampionList(): void {
 
     customBtn.append(nameEl, tagsEl);
     customBtn.addEventListener('click', () => {
-      selectedChampion = rawTyped;
-      syncChampionUrl(rawTyped);
-      renderChampionHeader();
-      void refreshRecommendations();
+      selectChampion(rawTyped, 'push');
     });
     championListEl.appendChild(customBtn);
   }
@@ -196,8 +326,9 @@ function renderRecommendations(items: AugmentRecommendation[]): void {
   }
 
   for (const item of items) {
+    const isLocked = lockedAugments.some((a) => a.id === item.id);
     const card = document.createElement('article');
-    card.className = 'augment-card';
+    card.className = `augment-card${!item.available ? ' is-unavailable' : ''}${isLocked ? ' is-locked' : ''}`;
 
     const head = document.createElement('div');
     head.className = 'augment-head';
@@ -219,11 +350,26 @@ function renderRecommendations(items: AugmentRecommendation[]): void {
       title.append(badge, nameSpan);
     }
 
+    const headRight = document.createElement('div');
+    headRight.className = 'augment-head-right';
+
     const score = document.createElement('span');
     score.className = 'score-pill';
     score.textContent = `${item.grade} · ${Math.round(item.score)}`;
 
-    head.append(title, score);
+    const lockBtn = document.createElement('button');
+    lockBtn.type = 'button';
+    lockBtn.className = `lock-aug-btn${isLocked ? ' active' : ''}`;
+    lockBtn.setAttribute('aria-pressed', String(isLocked));
+    lockBtn.textContent = isLocked ? 'Locked' : '+ Lock';
+    lockBtn.disabled = !isLocked && lockedAugments.length >= MAX_LOCKED_AUGMENTS;
+    lockBtn.title = isLocked
+      ? 'Unlock augment from your active match build'
+      : 'Lock augment to boost Round 2–4 compounding synergy scores';
+    lockBtn.addEventListener('click', () => toggleLockAugment(item));
+
+    headRight.append(score, lockBtn);
+    head.append(title, headRight);
 
     const desc = document.createElement('p');
     desc.className = 'augment-desc';
@@ -231,9 +377,21 @@ function renderRecommendations(items: AugmentRecommendation[]): void {
 
     card.append(head, desc);
 
-    if (item.pickRate != null || item.winRate != null || item.available === false) {
+    if (
+      item.pickRate != null ||
+      item.winRate != null ||
+      item.available === false ||
+      item.isEvent === true
+    ) {
       const statsRow = document.createElement('div');
       statsRow.className = 'augment-stats';
+
+      if (item.isEvent === true) {
+        const evt = document.createElement('span');
+        evt.className = 'stat-chip event';
+        evt.textContent = 'Event';
+        statsRow.appendChild(evt);
+      }
 
       if (item.available === false) {
         const unavail = document.createElement('span');
@@ -484,12 +642,20 @@ function renderChampionBuild(build: ChampionBuild | null): void {
 
 async function refreshRecommendations(): Promise<void> {
   const championName = selectedChampion || 'Brand';
+  const rawQuery = searchInput.value.trim();
+  const pickedTags = getAlreadyPickedTags();
+  // Quick-Search fail-safe: when searching from the default Available view, query 'All'
+  // so Event or newly-adjusted patch-day augments still surface (ranked below Available).
+  const effectiveAvailability: AvailabilityFilter =
+    rawQuery && selectedAvailability === 'Available' ? 'All' : selectedAvailability;
+
   const [items, build] = await Promise.all([
     recommendAugments({
       championName,
-      searchQuery: searchInput.value.trim() || undefined,
+      searchQuery: rawQuery || undefined,
       tierFilter: selectedTier || undefined,
-      availabilityFilter: selectedAvailability
+      alreadyPickedTags: pickedTags.length > 0 ? pickedTags : undefined,
+      availabilityFilter: effectiveAvailability
     }),
     recommendBuild(championName)
   ]);
@@ -511,7 +677,7 @@ function setSidebarCollapsed(collapsed: boolean): void {
 }
 
 async function copyShareLink(): Promise<void> {
-  syncChampionUrl(selectedChampion);
+  syncChampionUrl(selectedChampion, 'replace');
   try {
     await navigator.clipboard.writeText(window.location.href);
     shareBtnLabel.textContent = 'Copied!';
@@ -524,6 +690,15 @@ async function copyShareLink(): Promise<void> {
   shareResetTimer = window.setTimeout(() => {
     shareBtnLabel.textContent = 'Copy Link';
   }, 1500);
+}
+
+function resolveChampionFromUrl(): string {
+  const requestedChamp = new URLSearchParams(window.location.search).get('champ')?.trim();
+  if (requestedChamp) {
+    const matched = findChampionProfile(requestedChamp);
+    return matched ? matched.name : requestedChamp;
+  }
+  return champions[0]?.name ?? 'Brand';
 }
 
 async function init(): Promise<void> {
@@ -549,25 +724,38 @@ async function init(): Promise<void> {
     pillPool.textContent = `${champions.length} champions`;
     pillPool.className = 'status-pill ok';
 
-    const requestedChamp = new URLSearchParams(window.location.search).get('champ')?.trim();
-    if (requestedChamp) {
-      const matched = findChampionProfile(requestedChamp);
-      selectedChampion = matched ? matched.name : requestedChamp;
-    } else if (champions.length > 0) {
-      selectedChampion = champions[0].name;
-    }
-
-    syncChampionUrl(selectedChampion);
+    selectedChampion = resolveChampionFromUrl();
+    syncChampionUrl(selectedChampion, 'replace');
     renderChampionList();
     renderChampionHeader();
+
+    window.addEventListener('popstate', () => {
+      const nextChamp = resolveChampionFromUrl();
+      const changed = normalizeKey(nextChamp) !== normalizeKey(selectedChampion);
+      selectedChampion = nextChamp;
+      championInput.value = '';
+      if (changed && lockedAugments.length > 0) {
+        lockedAugments = [];
+        renderLockedAugmentsBar();
+      }
+      renderChampionList();
+      renderChampionHeader();
+      void refreshRecommendations();
+    });
 
     championInput.addEventListener('input', () => {
       const typed = championInput.value.trim();
       renderChampionList();
       if (typed) {
         const exact = findChampionProfile(typed);
-        selectedChampion = exact ? exact.name : typed;
-        syncChampionUrl(selectedChampion);
+        const nextChamp = exact ? exact.name : typed;
+        const changed = normalizeKey(nextChamp) !== normalizeKey(selectedChampion);
+        selectedChampion = nextChamp;
+        if (changed && lockedAugments.length > 0) {
+          lockedAugments = [];
+          renderLockedAugmentsBar();
+        }
+        syncChampionUrl(selectedChampion, 'replace');
         renderChampionHeader();
         void refreshRecommendations();
       }
