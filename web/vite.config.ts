@@ -54,12 +54,17 @@ function sharedIconsPlugin(): Plugin {
       if (fs.existsSync(SHARED_ICONS_DIR)) {
         fs.mkdirSync(path.dirname(DIST_ICONS_DIR), { recursive: true });
         fs.cpSync(SHARED_ICONS_DIR, DIST_ICONS_DIR, { recursive: true });
+      } else if (process.env.CI) {
+        throw new Error(
+          'Missing assets/icons directory during CI build. Run `npm run sync:icons` before `npm run build:web`.'
+        );
       }
     }
   };
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || './',
   plugins: [sharedIconsPlugin()],
   build: {
     outDir: 'dist',

@@ -37,10 +37,11 @@ No Overwolf account or game client is required to develop or build the web app.
    npm --prefix web install
    ```
 
-2. **Sync icons & data bundle** *(needed once on a fresh clone since `assets/icons/` is gitignored)*:
+2. **Sync icons** *(needed once on a fresh clone since `assets/icons/` is gitignored)*:
    ```powershell
-   npm run sync:data
+   npm run sync:icons
    ```
+   *(Use `npm run sync:data` when updating `data/bundle.json` for a new League patch.)*
 
 3. **Compile Rust → WASM and start the Vite dev server:**
    ```powershell
@@ -48,6 +49,10 @@ No Overwolf account or game client is required to develop or build the web app.
    npm run dev:web
    ```
    *(Or build and preview the production static bundle with `npm run build:web` followed by `npm run preview:web`.)*
+
+### Deployment (GitHub Pages)
+Pushes to `main` trigger [`.github/workflows/deploy-web.yml`](./.github/workflows/deploy-web.yml), which syncs bundle icons, runs Rust/script tests + Clippy, compiles `mayhem-wasm` + Vite (`base: './'`), and deploys `web/dist/` to **GitHub Pages**.
+- One-time repo setting on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ---
 

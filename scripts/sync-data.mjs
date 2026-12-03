@@ -11,6 +11,7 @@ const BUNDLE_PATH = path.join(DATA_DIR, 'bundle.json');
 const ICONS_DIR = path.join(ROOT, 'assets', 'icons');
 
 const OFFLINE = process.argv.includes('--offline');
+const ICONS_ONLY = process.argv.includes('--icons-only');
 const SKIP_ICONS = process.argv.includes('--no-icons');
 const USE_PBE = process.argv.includes('--pbe');
 const SKIP_ARAMHEX = process.argv.includes('--no-aramhex');
@@ -1958,7 +1959,101 @@ function buildItems(rawItems, rawItemTooltips, curatedItems, patch, iconTasks) {
   return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/**
+ * Build icon download tasks strictly for the entities already present in `data/bundle.json`
+ * without mutating `bundle.json` or hitting GitHub API / heavy item bin tables (ideal for CI).
+ */
+export function buildIconTasksForBundle(bundle, rawChampions, rawItems, rawAugments, patch) {
+  const tasks = [];
+  const cleanPatch = String(patch ?? '').replace(/-pbe$/, '');
+  const hasValidPatch = Boolean(cleanPatch && cleanPatch !== 'unknown' && cleanPatch !== 'offline');
+
+  const rawChampBySlug = new Map();
+  for (const rc of Object.values(rawChampions?.data ?? {})) {
+    rawChampBySlug.set(slugify(rc.id || rc.name), rc);
+  }
+
+  for (const champ of bundle?.champions ?? []) {
+    if (!champ?.icon) continue;
+    const rc = rawChampBySlug.get(champ.id);
+    const url =
+      hasValidPatch && rc?.image?.full
+        ? `https://ddragon.leagueoflegends.com/cdn/${cleanPatch}/img/champion/${rc.image.full}`
+        : '';
+    tasks.push({ iconKey: champ.icon, url });
+  }
+
+  const rawAugBySlug = new Map();
+  for (const ra of rawAugments?.augments ?? []) {
+    if (ra?.name) {
+      rawAugBySlug.set(slugify(ra.idSlug || ra.name), ra);
+    }
+  }
+
+  for (const aug of bundle?.augments ?? []) {
+    if (!aug?.icon) continue;
+    const ra = rawAugBySlug.get(aug.id);
+    const rawIconPath = ra?.iconSmall || ra?.iconLarge || '';
+    const url = rawIconPath
+      ? `${CDRAGON_GAME_BASE}${String(rawIconPath).replace(/^\/+/, '').toLowerCase()}`
+      : '';
+    tasks.push({ iconKey: aug.icon, url });
+  }
+
+  const rawItemsMap = rawItems?.data ?? {};
+  for (const item of bundle?.items ?? []) {
+    if (!item?.icon) continue;
+    const ri = rawItemsMap[String(item.id)];
+    const url =
+      hasValidPatch && ri?.image?.full
+        ? `https://ddragon.leagueoflegends.com/cdn/${cleanPatch}/img/item/${ri.image.full}`
+        : '';
+    tasks.push({ iconKey: item.icon, url });
+  }
+
+  return tasks;
+}
+
+async function syncIconsOnly() {
+  const bundle = await readJsonIfExists(BUNDLE_PATH, null);
+  if (!bundle) {
+    throw new Error('data/bundle.json not found; run `npm run sync:data` first.');
+  }
+
+  await fs.mkdir(RAW_DIR, { recursive: true });
+  let patch = String(bundle.version ?? '').replace(/-pbe$/, '');
+  if (!patch || patch === 'unknown' || patch === 'offline') {
+    const versions = await fetchJson(DDRAGON_VERSIONS_URL);
+    patch = versions[0] ?? 'unknown';
+  }
+
+  console.log(`[sync-data] Syncing icons only for bundle patch ${patch}...`);
+  const [rawChampions, rawItems, rawAugments] = await Promise.all([
+    OFFLINE
+      ? readJsonIfExists(path.join(RAW_DIR, 'champions.json'), null)
+      : fetchJson(`https://ddragon.leagueoflegends.com/cdn/${patch}/data/en_US/champion.json`).catch(
+          () => readJsonIfExists(path.join(RAW_DIR, 'champions.json'), null)
+        ),
+    OFFLINE
+      ? readJsonIfExists(path.join(RAW_DIR, 'items.json'), null)
+      : fetchJson(`https://ddragon.leagueoflegends.com/cdn/${patch}/data/en_US/item.json`).catch(() =>
+          readJsonIfExists(path.join(RAW_DIR, 'items.json'), null)
+        ),
+    syncKiwiAugments()
+  ]);
+
+  const iconTasks = buildIconTasksForBundle(bundle, rawChampions, rawItems, rawAugments, patch);
+  const availableIcons = await syncIcons(iconTasks);
+  console.log(
+    `[sync-data] Verified ${availableIcons.size}/${iconTasks.length} bundle icons in assets/icons/.`
+  );
+}
+
 async function main() {
+  if (ICONS_ONLY) {
+    await syncIconsOnly();
+    return;
+  }
   const curatedChampions = await readJsonIfExists(
     path.join(CURATED_DIR, 'champions.json'),
     { champions: {} }

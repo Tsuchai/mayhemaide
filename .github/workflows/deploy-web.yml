@@ -1,0 +1,93 @@
+name: Deploy Web App to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test & Build Web App (Rust/WASM + Vite)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Setup Rust toolchain (wasm32-unknown-unknown + clippy)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+
+      - name: Cache Cargo build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Install wasm-pack
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+
+      - name: Install web dependencies
+        run: npm --prefix web ci
+
+      - name: Cache synced game icons
+        uses: actions/cache@v4
+        with:
+          path: assets/icons
+          key: icons-${{ hashFiles('data/bundle.json') }}
+          restore-keys: |
+            icons-
+
+      - name: Sync game icons for committed data bundle
+        run: npm run sync:icons
+
+      - name: Verify data-sync scripts & Rust workspace
+        run: |
+          npm run test:scripts
+          npm run test:rust
+          npm run clippy
+
+      - name: Build production Web App (WASM + Vite)
+        env:
+          CI: 'true'
+        run: npm run build:web
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

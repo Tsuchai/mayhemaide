@@ -4,13 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mayhem Aide — ARAM: Mayhem Explorer</title>
+    <meta
+      name="description"
+      content="Fast, client-side ARAM: Mayhem champion, augment synergy, capability pool, and item build explorer for League of Legends — powered by Rust and WebAssembly."
+    />
+    <meta name="theme-color" content="#091420" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mayhem Aide" />
+    <meta property="og:title" content="Mayhem Aide — ARAM: Mayhem Augment & Build Explorer" />
+    <meta
+      property="og:description"
+      content="Instant ARAM: Mayhem augment synergy grades, per-champion availability pools, Round 2–4 combo tracking, and item builds."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Mayhem Aide — ARAM: Mayhem Augment & Build Explorer" />
+    <meta
+      name="twitter:description"
+      content="Instant ARAM: Mayhem augment synergy grades, per-champion availability pools, Round 2–4 combo tracking, and item builds."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -139,14 +158,36 @@
         </main>
       </div>
 
-      <!-- Required Riot Games Non-Endorsement Disclaimer -->
+      <!-- Required Riot Games Non-Endorsement Disclaimer & Dataset Attribution -->
       <footer class="disclaimer">
-        Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot
-        Games or anyone officially involved in producing or managing Riot Games properties. Riot
-        Games, and all associated properties are trademarks or registered trademarks of Riot Games,
-        Inc.
+        <p>
+          Mayhem Aide isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot
+          Games or anyone officially involved in producing or managing Riot Games properties. Riot
+          Games, and all associated properties are trademarks or registered trademarks of Riot
+          Games, Inc.
+        </p>
+        <p class="disclaimer-credits">
+          Game data &amp; icons via Riot Data Dragon and
+          <a href="https://www.communitydragon.org/" target="_blank" rel="noopener noreferrer"
+            >CommunityDragon</a
+          >. Per-champion augment availability &amp; match build paths adapted from
+          <a
+            href="https://github.com/czgreat/aramhex-data"
+            target="_blank"
+            rel="noopener noreferrer"
+            >czgreat/aramhex-data</a
+          >
+          under
+          <a
+            href="https://creativecommons.org/licenses/by-nc/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY-NC 4.0</a
+          >
+          (normalized IDs &amp; pre-scored slots; free non-commercial tool).
+        </p>
       </footer>
     </div>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

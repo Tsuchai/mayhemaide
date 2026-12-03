@@ -17,8 +17,8 @@ cargo install wasm-pack
 npm install
 npm --prefix web install
 
-# 3. Sync Riot static data & download icons to assets/icons/ (once on fresh clone)
-npm run sync:data
+# 3. Download icons for the committed data/bundle.json (once on fresh clone)
+npm run sync:icons
 
 # 4. Compile Rust -> WebAssembly (outputs to web/src/wasm/)
 npm run build:wasm
@@ -45,8 +45,10 @@ npm run dev:web
 | Command | Purpose |
 | --- | --- |
 | `npm run sync:data` | Fetches live DDragon/CDragon data, downloads missing icons to `assets/icons/`, and rebuilds `data/bundle.json`. |
+| `npm run sync:icons` | Downloads missing `assets/icons/` strictly for the committed `data/bundle.json` without mutating `bundle.json` (used in CI & fresh clones). |
 | `npm run sync:data:pbe` | Syncs against CommunityDragon `pbe` branch for upcoming patch testing. |
 | `npm run sync:data:offline` | Rebuilds `data/bundle.json` from cached `data/raw/*.json` and `data/curated/*.json` without network calls. |
+| `npm run test:scripts` | Runs Node unit tests for `scripts/sync-data.mjs`. |
 
 > **Note for Web App:** Because `mayhem-wasm` embeds `data/bundle.json` at compile time, run `npm run build:wasm` after updating `data/bundle.json` so the browser picks up the new bundle.
 

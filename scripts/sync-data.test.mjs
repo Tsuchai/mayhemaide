@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatItemDescription, resolveCdragonItemTooltip } from './sync-data.mjs';
+import {
+  buildIconTasksForBundle,
+  formatItemDescription,
+  resolveCdragonItemTooltip
+} from './sync-data.mjs';
 
 test('formatItemDescription formats multi-line stats, passives, and punctuation cleanly', () => {
   const blackfireHtml =
@@ -123,4 +127,47 @@ test('resolveCdragonItemTooltip resolves Cryptbloom cooldown/heal and ARAM DataV
       'Damaging Abilities burn enemies for 1.8% max Health magic damage per second for 3 seconds.'
     ].join('\n')
   );
+});
+
+test('buildIconTasksForBundle maps champion, augment, and item icons deterministically from bundle', () => {
+  const bundle = {
+    version: '16.23.1',
+    champions: [{ id: 'ahri', icon: 'champions/ahri.png' }],
+    augments: [{ id: 'infernal-conduit', icon: 'augments/infernal-conduit.png' }],
+    items: [{ id: '3089', icon: 'items/3089.png' }]
+  };
+  const rawChampions = {
+    data: {
+      Ahri: { id: 'Ahri', name: 'Ahri', image: { full: 'Ahri.png' } }
+    }
+  };
+  const rawAugments = {
+    augments: [
+      {
+        name: 'Infernal Conduit',
+        iconSmall: 'assets/ux/cherry/augments/icons/infernalconduit_small.png'
+      }
+    ]
+  };
+  const rawItems = {
+    data: {
+      3089: { name: "Rabadon's Deathcap", image: { full: '3089.png' } }
+    }
+  };
+
+  const tasks = buildIconTasksForBundle(bundle, rawChampions, rawItems, rawAugments, '16.23.1');
+  assert.deepEqual(tasks, [
+    {
+      iconKey: 'champions/ahri.png',
+      url: 'https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Ahri.png'
+    },
+    {
+      iconKey: 'augments/infernal-conduit.png',
+      url: 'https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/infernalconduit_small.png'
+    },
+    {
+      iconKey: 'items/3089.png',
+      url: 'https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3089.png'
+    }
+  ]);
 });

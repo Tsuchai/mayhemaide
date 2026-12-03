@@ -830,12 +830,28 @@ body {
 /* Footer Disclaimer */
 .disclaimer {
   flex-shrink: 0;
-  padding: 10px 18px;
+  padding: 9px 18px;
   font-size: 11px;
   color: var(--text-muted);
-  background: rgba(6, 13, 20, 0.6);
+  background: rgba(6, 13, 20, 0.65);
   border-top: 1px solid var(--border-subtle);
   line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.disclaimer-credits a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: rgba(156, 176, 194, 0.35);
+  text-underline-offset: 2px;
+  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+.disclaimer-credits a:hover {
+  color: var(--gold-bright);
+  text-decoration-color: var(--gold);
 }
 
 .champ-item-text {
